@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 260" width="1200" height="260" fill="none">
+  <title>LLM Serving Papers</title>
+  <defs>
+    <linearGradient id="top" x2="0.8" y2="0.9">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#cbdffd"/>
+    </linearGradient>
+    <linearGradient id="front" x2="1" y2="0.2">
+      <stop stop-color="#336fe3"/><stop offset="1" stop-color="#13398a"/>
+    </linearGradient>
+    <linearGradient id="glow" x2="0.9" y2="0.5">
+      <stop stop-color="#9eeafa"/><stop offset="1" stop-color="#4287ef"/>
+    </linearGradient>
+    <pattern id="plane" width="60" height="30" patternUnits="userSpaceOnUse">
+      <path d="M0 0 60 30M0 30 60 0" stroke="#709ce5" stroke-width=".85"/>
+    </pattern>
+    <radialGradient id="halo"><stop stop-color="white"/><stop offset="1"/></radialGradient>
+    <mask id="fade"><ellipse cx="910" cy="132" rx="301" ry="130" fill="url(#halo)"/></mask>
+    <g id="unit" stroke="#1b50a6" stroke-linejoin="round" stroke-width="1.4">
+      <path d="M-74 0 0 37 74 0 74 19 0 56 -74 19Z" fill="#98bcff"/>
+      <path d="M0 37 74 0 74 19 0 56Z" fill="url(#front)"/>
+      <path d="M-74 0 0 -37 74 0 0 37Z" fill="url(#top)"/>
+      <path d="M-65 0 0 -32.5 65 0 0 32.5Z" stroke="white"/>
+      <path d="M-63 12 -27 30" stroke="#2d60b4" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#fff" stroke="none"><circle cx="-17" cy="35" r="2.7"/><circle cx="-9" cy="39" r="2.7" fill="#23f5e1"/></g>
+      <path stroke="#8dbdff" stroke-width="2" d="M10 38v9m5-11v9m5-12v9m5-11v9m5-12v9m5-11v9m5-12v9m5-11v9m5-12v9m5-11v9m5-12v9m5-11v9"/>
+    </g>
+    <g id="chip" stroke="#2452ae" stroke-linejoin="round" stroke-width="1.3">
+      <path d="M-35 0 0 17.5 35 0v6L0 23.5 -35 6Z" fill="#1646a7"/>
+      <path d="M-35 0 0 -17.5 35 0 0 17.5Z" fill="url(#glow)"/>
+      <path d="m-26 0 26-13 26 13-26 13z" stroke="#e8faff"/>
+      <path d="M-14 0 0 -7 14 0 0 7Z" fill="#e3f6ff" stroke="none"/>
+    </g>
+    <g id="stack">
+      <path d="M-84 88 0 46 84 88 0 130Z" fill="#7295eb" opacity=".2"/>
+      <use xlink:href="#unit" y="66"/><use xlink:href="#unit" y="41"/>
+      <path d="M-74 30 0 67 74 30 74 37 0 74 -74 37Z" fill="#41decd" stroke="#1678ae"/>
+      <use xlink:href="#unit" y="10"/>
+      <use xlink:href="#chip" y="3"/>
+    </g>
+    <g id="token" stroke="#166598" stroke-linejoin="round" stroke-width="1.2">
+      <path d="M-10 0 0 -5 10 0 10 11 0 16 -10 11Z" fill="#54dcca"/>
+      <path d="M0 5 10 0v11L0 16Z" fill="#1595b9"/>
+      <path d="m-10 0 10-5 10 5-10 5Z" fill="#a4f7e4"/>
+    </g>
+    <g id="path">
+      <path d="M0 0h58l75-37.5h112l87 43.5h79l69-34.5h50"/>
+      <circle r="3.8" fill="white"/><circle cx="530" cy="-28.5" r="3.8" fill="white"/>
+    </g>
+  </defs>
+  <rect width="1200" height="260" rx="18" fill="#f6f9ff"/>
+  <text x="44" y="150" textLength="520" lengthAdjust="spacingAndGlyphs" fill="#112956" font-family="Georgia,serif" font-weight="bold" font-size="53" letter-spacing="-2">LLM Serving Papers</text>
+  <rect x="600" width="600" height="260" fill="url(#plane)" mask="url(#fade)" opacity=".62"/>
+  <g stroke="#588beb" stroke-width="1.65" stroke-linejoin="round">
+    <use xlink:href="#path" x="645" y="135"/>
+    <use xlink:href="#path" x="630" y="149"/>
+    <use xlink:href="#path" x="616" y="163"/>
+    <path d="M690 58h56l62 31m-64 122 72-36H1030l60 30h57M780 36l56 28h154l60-30h55"/>
+    <circle cx="690" cy="58" r="4" fill="#4779ea"/><circle cx="1105" cy="34" r="4" fill="#4779ea"/>
+    <circle cx="1147" cy="205" r="4" fill="#4779ea"/><circle cx="744" cy="211" r="4" fill="#4779ea"/>
+    <path d="m700 190 95-47h197l85-42h80" stroke-dasharray="5 5"/>
+  </g>
+  <use xlink:href="#stack" transform="translate(786 92) scale(.74)"/>
+  <use xlink:href="#stack" transform="translate(1048 85) scale(.82)"/>
+  <g transform="translate(913 81)">
+    <use xlink:href="#unit" y="93"/>
+    <use xlink:href="#stack"/>
+  </g>
+  <use xlink:href="#token" x="691" y="128"/>
+  <use xlink:href="#token" x="720" y="114"/>
+  <use xlink:href="#token" x="1114" y="58"/>
+  <use xlink:href="#token" x="1139" y="70"/>
+  <use xlink:href="#token" x="811" y="194"/>
+  <use xlink:href="#token" x="1020" y="190"/>
+</svg>

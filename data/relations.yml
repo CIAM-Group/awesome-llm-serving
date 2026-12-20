@@ -1,0 +1,137 @@
+relations:
+  - from: orca
+    to: vllm
+    type: contrasts
+    dimension: memory
+    description: >-
+      Orca reserves cache slots up to a request's length limit on admission. vLLM allocates blocks as the sequence grows, allowing larger batches at the cost of possible preemption when free blocks run out.
+  - from: orca
+    to: sarathi-serve
+    type: extends
+    dimension: scheduling
+    description: >-
+      Orca lets new prompts join active decodes at an iteration boundary. Sarathi-Serve keeps that boundary and splits a long prompt across iterations to limit delays for streaming requests.
+  - from: vllm
+    to: sarathi-serve
+    type: extends
+    dimension: scheduling
+    description: >-
+      Sarathi-Serve extends vLLM with paged chunked prefill. It reserves space for each active decode and spends the remaining token budget on prompt chunks.
+  - from: splitwise
+    to: distserve
+    type: concurrent-work
+    dimension: disaggregation
+    description: >-
+      Both systems independently place prefill and decoding on separate resources. Splitwise examines hardware and power choices while DistServe searches for placements that meet both latency targets at the highest request rate per GPU.
+  - from: sarathi-serve
+    to: distserve
+    type: contrasts
+    dimension: disaggregation
+    description: >-
+      Sarathi-Serve limits interference by slicing prompts into shared batches. DistServe assigns the phases to separate GPUs, trading a cache handoff for independent placement and parallelism choices.
+  - from: vllm
+    to: splitwise
+    type: adapts
+    dimension: memory
+    description: >-
+      Splitwise uses vLLM's paged KV blocks as transfer units between prompt
+      and decode workers. It groups contiguous blocks and overlaps layer
+      transfers with later prompt computation.
+  - from: splitwise
+    to: mooncake
+    type: extends
+    dimension: memory
+    description: >-
+      Mooncake retains separate phase workers and asynchronous layer transfers.
+      Its distributed store also keeps prefixes for subsequent requests, so the
+      scheduler can weigh retrieval time against recomputation.
+  - from: vllm
+    to: aibrix
+    type: generalizes
+    dimension: memory
+    description: >-
+      vLLM maps requests to KV blocks within an engine. AIBrix coordinates
+      reuse across engine instances with a shared cache and a gateway that
+      can send requests to replicas holding matching prefixes.
+  - from: mooncake
+    to: heteroscale
+    type: contrasts
+    dimension: scaling
+    description: >-
+      Mooncake normally keeps a fixed worker split and changes roles after
+      large load shifts. HeteroScale adjusts the size of both pools from
+      token throughput while preserving a workload-specific ratio.
+  - from: aibrix
+    to: heteroscale
+    type: contrasts
+    dimension: scaling
+    description: >-
+      AIBrix uses predeployment profiles to choose a cost-effective GPU mix
+      under latency targets. HeteroScale uses decode throughput to resize
+      both phases together and checks network locality before placement.
+  - from: orca
+    to: specinfer
+    type: adapts
+    dimension: decoding
+    description: >-
+      SpecInfer reuses Orca’s iteration boundary to admit waiting requests. Each running request now contributes a tree verification step that can commit several tokens.
+  - from: vllm
+    to: llumnix
+    type: extends
+    dimension: scheduling
+    description: >-
+      Llumnix adds live migration to a vLLM backend. It collects scattered KV blocks into larger messages while the source replica continues decoding.
+  - from: llumnix
+    to: distserve
+    type: contrasts
+    dimension: disaggregation
+    description: >-
+      Llumnix moves a growing sequence when load shifts during decoding. DistServe schedules the cache handoff at a known phase boundary, allowing the destination to pull state once it is ready.
+  - from: orca
+    to: serving-survey
+    type: contextualizes
+    dimension: scheduling
+    description: >-
+      Section IV places Orca’s iteration scheduling alongside prompt chunking. Changing which requests enter a batch and bounding the amount of prompt work address different sources of delay.
+  - from: vllm
+    to: serving-survey
+    type: contextualizes
+    dimension: memory
+    description: >-
+      Section III compares PagedAttention’s explicit block table to virtual memory paging, including the trade between allocator control and attention kernel complexity.
+  - from: distserve
+    to: serving-survey
+    type: contextualizes
+    dimension: disaggregation
+    description: >-
+      The survey uses DistServe to explain why the bandwidth between machines constrains independent placement of prefill and decoding.
+  - from: vllm
+    to: sglang
+    type: adapts
+    dimension: memory
+    description: >-
+      SGLang combines noncontiguous KV pages with a radix tree. A new call can find a matching prefix after the original request has finished, without declaring a shared prompt beforehand.
+  - from: sglang
+    to: mooncake
+    type: generalizes
+    dimension: routing
+    description: >-
+      RadixAttention schedules against prefixes visible in a local cache. Mooncake brings prefix locality into cluster routing by estimating transfer, queue and recomputation time across workers.
+  - from: cachegen
+    to: mooncake
+    type: contrasts
+    dimension: memory
+    description: >-
+      CacheGen adapts the encoding of each chunk to the available bandwidth. Mooncake weighs the cost of fetching cached blocks against computing the missing prefix at a candidate worker.
+  - from: sglang
+    to: strata
+    type: extends
+    dimension: memory
+    description: >-
+      Strata extends SGLang’s radix tree with host locations and pending computations, letting the scheduler distinguish a prefix being built from one ready to load.
+  - from: aibrix
+    to: lmetric
+    type: contrasts
+    dimension: routing
+    description: >-
+      The AIBrix policy examined in Figure 13 of LMetric switches between prefix reuse and load balancing. LMetric instead multiplies outstanding prefill work by the projected batch size and checks for hotspots.

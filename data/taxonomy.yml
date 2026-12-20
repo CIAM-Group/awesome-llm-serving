@@ -1,0 +1,69 @@
+# Controlled vocabulary: contributors must select from these values.
+# If none fits, propose a taxonomy change in an issue instead of inventing a new ID.
+relation_types:
+  concurrent-work:
+    label: Concurrent work
+    description: Independent papers from the same research period.
+    use_when: The papers are contemporaneous and neither builds on the other.
+    avoid_when: A later paper explicitly extends, adapts, or evaluates the earlier work.
+    direction: undirected
+  extends:
+    label: Extended by
+    description: The later paper strengthens a core part of the earlier method.
+    use_when: The later paper preserves the main framework and adds a clear capability.
+    avoid_when: The earlier paper is only cited or used as a baseline.
+    direction: directed
+  generalizes:
+    label: Generalized by
+    description: The later paper broadens the earlier method's scope.
+    use_when: The change expands workloads, memory tiers, or cluster scale.
+    avoid_when: The papers only share a broad idea.
+    direction: directed
+  adapts:
+    label: Adapted by
+    description: The later paper transfers a recognizable method to a new setting.
+    use_when: A method is reused for a different runtime or serving workload.
+    avoid_when: The new setting is only another routine experiment.
+    direction: directed
+  contrasts:
+    label: Alternative path
+    description: The later paper takes a different design route on the same question.
+    use_when: The link reveals a concrete trade-off in latency, throughput, or resource cost.
+    avoid_when: The earlier paper is merely a benchmark baseline.
+    direction: directed
+  contextualizes:
+    label: Discussed in
+    description: A survey, benchmark, or adjacent paper places a serving system in a broader research context.
+    use_when: The later paper analyzes the earlier system but no method inheritance claim.
+    avoid_when: The papers have a direct method extension, adaptation, or concrete alternative path.
+    direction: directed
+
+dimensions:
+  scheduling:
+    label: Scheduling
+    description: Batch formation and scheduling work over time.
+    prompt: Which requests or tokens make progress next?
+  memory:
+    label: KV cache
+    description: Allocation, prefix reuse, compression, storage and transfer of state.
+    prompt: Where is the KV cache kept and how is it reused?
+  disaggregation:
+    label: Disaggregation
+    description: Partitioning inference phases across resources.
+    prompt: Which workers execute each phase?
+  scaling:
+    label: Scaling
+    description: Capacity planning, hardware mixes and elastic worker pools.
+    prompt: When should the cluster change its capacity?
+  decoding:
+    label: Decoding
+    description: Token proposal, verification and structured generation.
+    prompt: How much output can one iteration produce?
+  routing:
+    label: Routing
+    description: Placement of requests across replicas.
+    prompt: Which replica should receive a request?
+  evaluation:
+    label: Evaluation
+    description: Benchmarks, surveys and service quality metrics.
+    prompt: What workload and service target make a comparison meaningful?
