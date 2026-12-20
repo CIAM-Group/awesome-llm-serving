@@ -1,0 +1,1019 @@
+{
+  "version": 1,
+  "taxonomy": {
+    "relation_types": {
+      "concurrent-work": {
+        "label": "Concurrent work",
+        "description": "Independent papers from the same research period.",
+        "use_when": "The papers are contemporaneous and neither builds on the other.",
+        "avoid_when": "A later paper explicitly extends, adapts, or evaluates the earlier work.",
+        "direction": "undirected"
+      },
+      "extends": {
+        "label": "Extended by",
+        "description": "The later paper strengthens a core part of the earlier method.",
+        "use_when": "The later paper preserves the main framework and adds a clear capability.",
+        "avoid_when": "The earlier paper is only cited or used as a baseline.",
+        "direction": "directed"
+      },
+      "generalizes": {
+        "label": "Generalized by",
+        "description": "The later paper broadens the earlier method's scope.",
+        "use_when": "The change expands workloads, memory tiers, or cluster scale.",
+        "avoid_when": "The papers only share a broad idea.",
+        "direction": "directed"
+      },
+      "adapts": {
+        "label": "Adapted by",
+        "description": "The later paper transfers a recognizable method to a new setting.",
+        "use_when": "A method is reused for a different runtime or serving workload.",
+        "avoid_when": "The new setting is only another routine experiment.",
+        "direction": "directed"
+      },
+      "contrasts": {
+        "label": "Alternative path",
+        "description": "The later paper takes a different design route on the same question.",
+        "use_when": "The link reveals a concrete trade-off in latency, throughput, or resource cost.",
+        "avoid_when": "The earlier paper is merely a benchmark baseline.",
+        "direction": "directed"
+      },
+      "contextualizes": {
+        "label": "Discussed in",
+        "description": "A survey, benchmark, or adjacent paper places a serving system in a broader research context.",
+        "use_when": "The later paper analyzes the earlier system but no method inheritance claim.",
+        "avoid_when": "The papers have a direct method extension, adaptation, or concrete alternative path.",
+        "direction": "directed"
+      }
+    },
+    "dimensions": {
+      "scheduling": {
+        "label": "Scheduling",
+        "description": "Batch formation and scheduling work over time.",
+        "prompt": "Which requests or tokens make progress next?"
+      },
+      "memory": {
+        "label": "KV cache",
+        "description": "Allocation, prefix reuse, compression, storage and transfer of state.",
+        "prompt": "Where is the KV cache kept and how is it reused?"
+      },
+      "disaggregation": {
+        "label": "Disaggregation",
+        "description": "Partitioning inference phases across resources.",
+        "prompt": "Which workers execute each phase?"
+      },
+      "scaling": {
+        "label": "Scaling",
+        "description": "Capacity planning, hardware mixes and elastic worker pools.",
+        "prompt": "When should the cluster change its capacity?"
+      },
+      "decoding": {
+        "label": "Decoding",
+        "description": "Token proposal, verification and structured generation.",
+        "prompt": "How much output can one iteration produce?"
+      },
+      "routing": {
+        "label": "Routing",
+        "description": "Placement of requests across replicas.",
+        "prompt": "Which replica should receive a request?"
+      },
+      "evaluation": {
+        "label": "Evaluation",
+        "description": "Benchmarks, surveys and service quality metrics.",
+        "prompt": "What workload and service target make a comparison meaningful?"
+      }
+    }
+  },
+  "institutions": {
+    "alibaba": {
+      "name": "Alibaba Group",
+      "short_name": "Alibaba",
+      "initials": "Ali",
+      "accent": "#ee781c"
+    },
+    "bytedance-seed": {
+      "name": "ByteDance Seed",
+      "short_name": "ByteDance Seed",
+      "initials": "Seed",
+      "accent": "#1d62bf"
+    },
+    "bytedance": {
+      "name": "ByteDance",
+      "short_name": "ByteDance",
+      "initials": "BD",
+      "accent": "#147dbe"
+    },
+    "cmu": {
+      "name": "Carnegie Mellon University",
+      "short_name": "CMU",
+      "initials": "CMU",
+      "accent": "#c32849"
+    },
+    "cu-boulder": {
+      "name": "University of Colorado Boulder",
+      "short_name": "CU Boulder",
+      "initials": "CU",
+      "accent": "#b69c60"
+    },
+    "daocloud": {
+      "name": "DaoCloud",
+      "short_name": "DaoCloud",
+      "initials": "Dao",
+      "accent": "#3866ae"
+    },
+    "friendliai": {
+      "name": "FriendliAI",
+      "short_name": "FriendliAI",
+      "initials": "FAI",
+      "accent": "#46917a"
+    },
+    "georgia-tech": {
+      "name": "Georgia Institute of Technology",
+      "short_name": "Georgia Tech",
+      "initials": "GT",
+      "accent": "#b19353"
+    },
+    "independent": {
+      "name": "Independent Researcher",
+      "short_name": "Independent",
+      "initials": "Ind",
+      "accent": "#63849e"
+    },
+    "michigan": {
+      "name": "University of Michigan",
+      "short_name": "Michigan",
+      "initials": "UM",
+      "accent": "#1a4986"
+    },
+    "microsoft-research-india": {
+      "name": "Microsoft Research India",
+      "short_name": "MSR India",
+      "initials": "MSRI",
+      "accent": "#43945d"
+    },
+    "microsoft": {
+      "name": "Microsoft",
+      "short_name": "Microsoft",
+      "initials": "MS",
+      "accent": "#2475d4"
+    },
+    "mit": {
+      "name": "Massachusetts Institute of Technology",
+      "short_name": "MIT",
+      "initials": "MIT",
+      "accent": "#ac263e"
+    },
+    "moonshot": {
+      "name": "Moonshot AI",
+      "short_name": "Moonshot AI",
+      "initials": "Moon",
+      "accent": "#23355c"
+    },
+    "northeastern": {
+      "name": "Northeastern University",
+      "short_name": "Northeastern",
+      "initials": "NEU",
+      "accent": "#d82b31"
+    },
+    "nus": {
+      "name": "National University of Singapore",
+      "short_name": "NUS",
+      "initials": "NUS",
+      "accent": "#ef7c23"
+    },
+    "nvidia": {
+      "name": "NVIDIA",
+      "short_name": "NVIDIA",
+      "initials": "NV",
+      "accent": "#72a725"
+    },
+    "pku": {
+      "name": "Peking University",
+      "short_name": "PKU",
+      "initials": "PKU",
+      "accent": "#b42d39"
+    },
+    "sjtu": {
+      "name": "Shanghai Jiao Tong University",
+      "short_name": "SJTU",
+      "initials": "SJTU",
+      "accent": "#bf3426"
+    },
+    "snu": {
+      "name": "Seoul National University",
+      "short_name": "SNU",
+      "initials": "SNU",
+      "accent": "#3861b6"
+    },
+    "stanford": {
+      "name": "Stanford University",
+      "short_name": "Stanford",
+      "initials": "SU",
+      "accent": "#ad3343"
+    },
+    "stepfun": {
+      "name": "StepFun",
+      "short_name": "StepFun",
+      "initials": "Step",
+      "accent": "#1575e6"
+    },
+    "tamu": {
+      "name": "Texas A&M University",
+      "short_name": "Texas A&M",
+      "initials": "TAMU",
+      "accent": "#65242e"
+    },
+    "tsinghua": {
+      "name": "Tsinghua University",
+      "short_name": "Tsinghua",
+      "initials": "THU",
+      "accent": "#862ca6"
+    },
+    "uc-berkeley": {
+      "name": "University of California, Berkeley",
+      "short_name": "Berkeley",
+      "initials": "UCB",
+      "accent": "#d9a338"
+    },
+    "uchicago": {
+      "name": "University of Chicago",
+      "short_name": "UChicago",
+      "initials": "UChi",
+      "accent": "#902746"
+    },
+    "ucsd": {
+      "name": "University of California San Diego",
+      "short_name": "UCSD",
+      "initials": "UCSD",
+      "accent": "#2079a1"
+    },
+    "uiuc": {
+      "name": "University of Illinois Urbana-Champaign",
+      "short_name": "UIUC",
+      "initials": "UIUC",
+      "accent": "#ff7331"
+    },
+    "washington": {
+      "name": "University of Washington",
+      "short_name": "UW",
+      "initials": "UW",
+      "accent": "#674495"
+    }
+  },
+  "relations": [
+    {
+      "from": "orca",
+      "to": "vllm",
+      "type": "contrasts",
+      "dimension": "memory",
+      "description": "Orca reserves cache slots up to a request's length limit on admission. vLLM allocates blocks as the sequence grows, allowing larger batches at the cost of possible preemption when free blocks run out."
+    },
+    {
+      "from": "orca",
+      "to": "sarathi-serve",
+      "type": "extends",
+      "dimension": "scheduling",
+      "description": "Orca lets new prompts join active decodes at an iteration boundary. Sarathi-Serve keeps that boundary and splits a long prompt across iterations to limit delays for streaming requests."
+    },
+    {
+      "from": "vllm",
+      "to": "sarathi-serve",
+      "type": "extends",
+      "dimension": "scheduling",
+      "description": "Sarathi-Serve extends vLLM with paged chunked prefill. It reserves space for each active decode and spends the remaining token budget on prompt chunks."
+    },
+    {
+      "from": "splitwise",
+      "to": "distserve",
+      "type": "concurrent-work",
+      "dimension": "disaggregation",
+      "description": "Both systems independently place prefill and decoding on separate resources. Splitwise examines hardware and power choices while DistServe searches for placements that meet both latency targets at the highest request rate per GPU."
+    },
+    {
+      "from": "sarathi-serve",
+      "to": "distserve",
+      "type": "contrasts",
+      "dimension": "disaggregation",
+      "description": "Sarathi-Serve limits interference by slicing prompts into shared batches. DistServe assigns the phases to separate GPUs, trading a cache handoff for independent placement and parallelism choices."
+    },
+    {
+      "from": "vllm",
+      "to": "splitwise",
+      "type": "adapts",
+      "dimension": "memory",
+      "description": "Splitwise uses vLLM's paged KV blocks as transfer units between prompt and decode workers. It groups contiguous blocks and overlaps layer transfers with later prompt computation."
+    },
+    {
+      "from": "splitwise",
+      "to": "mooncake",
+      "type": "extends",
+      "dimension": "memory",
+      "description": "Mooncake retains separate phase workers and asynchronous layer transfers. Its distributed store also keeps prefixes for subsequent requests, so the scheduler can weigh retrieval time against recomputation."
+    },
+    {
+      "from": "vllm",
+      "to": "aibrix",
+      "type": "generalizes",
+      "dimension": "memory",
+      "description": "vLLM maps requests to KV blocks within an engine. AIBrix coordinates reuse across engine instances with a shared cache and a gateway that can send requests to replicas holding matching prefixes."
+    },
+    {
+      "from": "mooncake",
+      "to": "heteroscale",
+      "type": "contrasts",
+      "dimension": "scaling",
+      "description": "Mooncake normally keeps a fixed worker split and changes roles after large load shifts. HeteroScale adjusts the size of both pools from token throughput while preserving a workload-specific ratio."
+    },
+    {
+      "from": "aibrix",
+      "to": "heteroscale",
+      "type": "contrasts",
+      "dimension": "scaling",
+      "description": "AIBrix uses predeployment profiles to choose a cost-effective GPU mix under latency targets. HeteroScale uses decode throughput to resize both phases together and checks network locality before placement."
+    },
+    {
+      "from": "orca",
+      "to": "specinfer",
+      "type": "adapts",
+      "dimension": "decoding",
+      "description": "SpecInfer reuses Orca’s iteration boundary to admit waiting requests. Each running request now contributes a tree verification step that can commit several tokens."
+    },
+    {
+      "from": "vllm",
+      "to": "llumnix",
+      "type": "extends",
+      "dimension": "scheduling",
+      "description": "Llumnix adds live migration to a vLLM backend. It collects scattered KV blocks into larger messages while the source replica continues decoding."
+    },
+    {
+      "from": "llumnix",
+      "to": "distserve",
+      "type": "contrasts",
+      "dimension": "disaggregation",
+      "description": "Llumnix moves a growing sequence when load shifts during decoding. DistServe schedules the cache handoff at a known phase boundary, allowing the destination to pull state once it is ready."
+    },
+    {
+      "from": "orca",
+      "to": "serving-survey",
+      "type": "contextualizes",
+      "dimension": "scheduling",
+      "description": "Section IV places Orca’s iteration scheduling alongside prompt chunking. Changing which requests enter a batch and bounding the amount of prompt work address different sources of delay."
+    },
+    {
+      "from": "vllm",
+      "to": "serving-survey",
+      "type": "contextualizes",
+      "dimension": "memory",
+      "description": "Section III compares PagedAttention’s explicit block table to virtual memory paging, including the trade between allocator control and attention kernel complexity."
+    },
+    {
+      "from": "distserve",
+      "to": "serving-survey",
+      "type": "contextualizes",
+      "dimension": "disaggregation",
+      "description": "The survey uses DistServe to explain why the bandwidth between machines constrains independent placement of prefill and decoding."
+    },
+    {
+      "from": "vllm",
+      "to": "sglang",
+      "type": "adapts",
+      "dimension": "memory",
+      "description": "SGLang combines noncontiguous KV pages with a radix tree. A new call can find a matching prefix after the original request has finished, without declaring a shared prompt beforehand."
+    },
+    {
+      "from": "sglang",
+      "to": "mooncake",
+      "type": "generalizes",
+      "dimension": "routing",
+      "description": "RadixAttention schedules against prefixes visible in a local cache. Mooncake brings prefix locality into cluster routing by estimating transfer, queue and recomputation time across workers."
+    },
+    {
+      "from": "cachegen",
+      "to": "mooncake",
+      "type": "contrasts",
+      "dimension": "memory",
+      "description": "CacheGen adapts the encoding of each chunk to the available bandwidth. Mooncake weighs the cost of fetching cached blocks against computing the missing prefix at a candidate worker."
+    },
+    {
+      "from": "sglang",
+      "to": "strata",
+      "type": "extends",
+      "dimension": "memory",
+      "description": "Strata extends SGLang’s radix tree with host locations and pending computations, letting the scheduler distinguish a prefix being built from one ready to load."
+    },
+    {
+      "from": "aibrix",
+      "to": "lmetric",
+      "type": "contrasts",
+      "dimension": "routing",
+      "description": "The AIBrix policy examined in Figure 13 of LMetric switches between prefix reuse and load balancing. LMetric instead multiplies outstanding prefill work by the projected batch size and checks for hotspots."
+    }
+  ],
+  "papers": [
+    {
+      "id": "orca",
+      "short_title": "Orca",
+      "title": "Orca: A Distributed Serving System for Transformer-Based Generative Models",
+      "authors": [
+        "Gyeong-In Yu",
+        "Joo Seong Jeong",
+        "Geon-Woo Kim",
+        "Soojeong Kim",
+        "Byung-Gon Chun"
+      ],
+      "year": 2022,
+      "date": "2022-07-01",
+      "venue": "OSDI",
+      "paper_url": "https://www.usenix.org/system/files/osdi22-yu.pdf",
+      "institutions": [
+        "snu",
+        "friendliai"
+      ],
+      "primary_dimension": "scheduling",
+      "dimensions": [
+        "scheduling",
+        "memory"
+      ],
+      "problems": [
+        "Continuous batching",
+        "Variable sequence lengths"
+      ],
+      "featured": true,
+      "summary": "Orca changes batch membership after each model iteration so completed requests can leave and waiting prompts can join while other sequences keep decoding.",
+      "body_html": "<h2>Why it matters</h2>\n<p>Imagine two requests in a batch. One needs one output token and the other needs a hundred. If the engine returns control only when both finish, the short answer waits through 99 unnecessary steps. A new arrival also waits for the batch to drain.</p>\n<h2>Core method</h2>\n<p>Orca gives the scheduler control after each forward pass. The engine processes a new request's prompt or the latest token of a continuing request. It returns one generated token per scheduled request. The scheduler returns completed answers, updates the remaining sequences and considers waiting arrivals for the next iteration.</p>\n<p>The requests can have different history lengths. <a href=\"https://www.usenix.org/system/files/osdi22-yu.pdf#page=7\">Figure 5</a> shows how Orca concatenates token rows for shared linear projections, separates attention by request so each sequence sees only its own history, then combines the results for the next projection.</p>\n<p><a href=\"https://www.usenix.org/system/files/osdi22-yu.pdf#page=9\">Algorithm 1</a> considers eligible requests in arrival order. On admission it reserves enough key and value slots for the request's maximum total length. That guarantees space for future tokens, but a conservative limit can keep another request waiting.</p>\n<h2>Contributions</h2>\n<ul>\n<li>Defines an iteration as the point where the serving system can change batch membership.</li>\n<li>Shows how selective batching lets prompt processing and decoding share a forward pass.</li>\n</ul>\n<h2>Strengths and limitations</h2>\n<p>In the <a href=\"https://www.usenix.org/system/files/osdi22-yu.pdf#page=13\">175B experiment</a>, Orca handled 6.81 requests per second versus 0.185 for FasterTransformer at roughly 190 ms of median end-to-end latency per generated token. The test used synthetic Poisson arrivals and forced each request to reach its sampled output limit. The experiment measures normalized completion latency. Individual gaps between streamed tokens can still vary.</p>\n<h2>What to improve</h2>\n<p>Replay the same arrivals with different declared length limits while holding actual output lengths fixed. Measure how often memory reservations block admission and how that changes first-token latency.</p>\n<h2>Connections</h2>\n<p><a href=\"../vllm/index.md\">PagedAttention</a> allocates cache blocks as sequences grow. <a href=\"../sarathi-serve/index.md\">Sarathi-Serve</a> changes how much prompt work a running batch accepts at each iteration.</p>\n"
+    },
+    {
+      "id": "vllm",
+      "short_title": "PagedAttention",
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "authors": [
+        "Woosuk Kwon",
+        "Zhuohan Li",
+        "Siyuan Zhuang",
+        "Ying Sheng",
+        "Lianmin Zheng",
+        "Cody Hao Yu",
+        "Joseph E. Gonzalez",
+        "Hao Zhang",
+        "Ion Stoica"
+      ],
+      "year": 2023,
+      "date": "2023-10-01",
+      "venue": "SOSP",
+      "paper_url": "https://arxiv.org/pdf/2309.06180v1",
+      "code_url": "https://github.com/vllm-project/vllm",
+      "institutions": [
+        "uc-berkeley",
+        "stanford",
+        "independent",
+        "ucsd"
+      ],
+      "primary_dimension": "memory",
+      "dimensions": [
+        "memory",
+        "scheduling",
+        "decoding"
+      ],
+      "problems": [
+        "KV cache allocation",
+        "Prefix sharing",
+        "Request preemption"
+      ],
+      "featured": true,
+      "summary": "The vLLM engine uses PagedAttention to read a sequence's KV cache from scattered GPU blocks, allocate space on demand and share common prefixes.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A scheduler may have enough work to fill the GPU while much of its key and value (KV) cache memory sits idle. Reserving a contiguous range for every possible future token leaves space unavailable to other requests, especially when output lengths vary widely.</p>\n<h2>Core method</h2>\n<p>vLLM divides a sequence into fixed-size logical blocks. A block table maps each one to a physical block in GPU memory. <a href=\"https://arxiv.org/pdf/2309.06180v1#page=6\">Figure 6</a> follows a growing sequence. When the last block fills, the allocator can take any free block. The attention kernel follows the table to read earlier tokens in order. Only the last block can have unused token slots.</p>\n<p>When several samples branch from a prompt, their tables can point to the same physical blocks. A reference count tracks each block's users. If a sample needs to append to a partially filled shared block, <a href=\"https://arxiv.org/pdf/2309.06180v1#page=7\">copy-on-write</a> gives it a private copy. Under memory pressure, vLLM can preempt a sequence group and later restore its state from CPU memory or recompute it.</p>\n<h2>Contributions</h2>\n<ul>\n<li>Connects the cache allocator, attention kernel and scheduler through a common block table.</li>\n<li>Supports sharing across parallel samples, beam candidates and predefined shared prompts.</li>\n</ul>\n<h2>Strengths and limitations</h2>\n<p>On <a href=\"https://arxiv.org/pdf/2309.06180v1#page=11\">ShareGPT traces</a> with single-sequence generation, vLLM sustained 1.7 to 2.7 times the request rate of the authors' Orca reimplementation with perfect length information at similar normalized latency. The <a href=\"https://arxiv.org/pdf/2309.06180v1#page=12\">kernel study</a> found that paged attention itself took 20% to 26% longer than FasterTransformer's attention kernel. The system benefits when improved memory use enables larger batches.</p>\n<h2>What to improve</h2>\n<p>Vary block size under short and long workloads. Record wasted slots, preemption frequency and token latency alongside throughput to locate the point where smaller blocks stop helping.</p>\n<h2>Connections</h2>\n<p><a href=\"../orca/index.md\">Orca</a> makes batch membership flexible. Paging changes how many sequences fit. <a href=\"../sarathi-serve/index.md\">Sarathi-Serve</a> builds on vLLM and controls prompt work within those batches.</p>\n"
+    },
+    {
+      "id": "splitwise",
+      "short_title": "Splitwise",
+      "title": "Splitwise: Efficient Generative LLM Inference Using Phase Splitting",
+      "authors": [
+        "Pratyush Patel",
+        "Esha Choukse",
+        "Chaojie Zhang",
+        "Aashaka Shah",
+        "Íñigo Goiri",
+        "Saeed Maleki",
+        "Ricardo Bianchini"
+      ],
+      "year": 2024,
+      "date": "2024-03-01",
+      "venue": "ISCA",
+      "paper_url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2023/12/Splitwise_ISCA24.pdf",
+      "code_url": "https://github.com/Mutinifni/splitwise-sim",
+      "institutions": [
+        "washington",
+        "microsoft"
+      ],
+      "primary_dimension": "disaggregation",
+      "dimensions": [
+        "disaggregation",
+        "scheduling",
+        "memory"
+      ],
+      "problems": [
+        "Phase placement",
+        "KV cache transfer",
+        "Cluster provisioning"
+      ],
+      "featured": true,
+      "summary": "Splitwise assigns prompt processing and token generation to separate machine pools and overlaps KV transfers with computation to keep the second token from stalling.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A prompt exposes many tokens to parallel computation. Once generation begins, each sequence contributes just one new token per step. An accelerator that excels at the first phase can spend much of the second waiting on memory. Splitwise asks how much a service could save by choosing hardware and batch sizes separately for each phase.</p>\n<h2>Core method</h2>\n<p>The cluster scheduler assigns both workers at admission, comparing queue lengths in pending tokens. This gives the prompt worker a destination for its key and value tensors before it starts computing. Prompt workers cap the number of tokens in each batch. Generation workers batch requests until memory pressure forces them to queue. When a pool backs up, machines can temporarily serve mixed batches.</p>\n<p><a href=\"https://www.microsoft.com/en-us/research/wp-content/uploads/2023/12/Splitwise_ISCA24.pdf#page=6\">Figure 11</a> shows why the transfer schedule matters. Waiting for the full cache puts the entire copy between the first and second output tokens. For long prompts, Splitwise sends each layer's cache as soon as it is ready while subsequent layers compute. Short prompts use a single transfer to avoid repeated synchronization.</p>\n<h2>Contributions</h2>\n<ul>\n<li>Combines phase placement with a mechanism for sharing spare capacity during traffic spikes.</li>\n<li>Uses hardware profiles and trace simulation to compare cluster designs under latency, power and cost constraints.</li>\n</ul>\n<h2>Strengths and limitations</h2>\n<p>In the unbatched coding experiment, <a href=\"https://www.microsoft.com/en-us/research/wp-content/uploads/2023/12/Splitwise_ISCA24.pdf#page=9\">Section VI-A</a> reports 16.5% extra latency for the second token relative to one machine, compared with 64% for serialized transfer. The larger cluster comparisons use <a href=\"https://github.com/Mutinifni/splitwise-sim\">SplitwiseSim</a>. Their economics depend on the assumed interconnect, hardware prices and traffic mix.</p>\n<h2>What to improve</h2>\n<p>Replay bursts of long prompts over a shared fabric. Measure second-token delay separately from average latency to expose congestion during simultaneous cache transfers.</p>\n<h2>Connections</h2>\n<p>The <a href=\"../vllm/index.md\">vLLM</a> prototype transfers its paged cache blocks between workers. <a href=\"../distserve/index.md\">DistServe</a> independently studies the same phase split, choosing parallelism and placement for the request rate each GPU can sustain within both latency targets.</p>\n"
+    },
+    {
+      "id": "specinfer",
+      "short_title": "SpecInfer",
+      "title": "SpecInfer: Accelerating Large Language Model Serving with Tree-based Speculative Inference and Verification",
+      "authors": [
+        "Xupeng Miao",
+        "Gabriele Oliaro",
+        "Zhihao Zhang",
+        "Xinhao Cheng",
+        "Zeyu Wang",
+        "Zhengxin Zhang",
+        "Rae Ying Yee Wong",
+        "Alan Zhu",
+        "Lijie Yang",
+        "Xiaoxiang Shi",
+        "Chunan Shi",
+        "Zhuoming Chen",
+        "Daiyaan Arfeen",
+        "Reyna Abhyankar",
+        "Zhihao Jia"
+      ],
+      "year": 2024,
+      "date": "2024-04-01",
+      "venue": "ASPLOS",
+      "paper_url": "https://arxiv.org/pdf/2305.09781v4",
+      "code_url": "https://github.com/flexflow/FlexFlow",
+      "institutions": [
+        "cmu",
+        "tsinghua",
+        "stanford",
+        "sjtu",
+        "pku",
+        "ucsd"
+      ],
+      "primary_dimension": "decoding",
+      "dimensions": [
+        "decoding",
+        "scheduling"
+      ],
+      "problems": [
+        "Speculative decoding",
+        "Tree verification"
+      ],
+      "featured": false,
+      "summary": "SpecInfer checks a tree of proposed continuations in one target model pass and combines verification across requests.",
+      "body_html": "<h2>Why it matters</h2>\n<p>For a small batch, reading model weights can take longer than computing the next token. A draft model can propose several tokens to verify together. With a single draft sequence, an early error makes every later guess useless.</p>\n<h2>Core method</h2>\n<p>SpecInfer can merge proposals from several small models or expand promising branches from one. Two continuations that start with the same tokens share the corresponding nodes. The large model processes the flattened tree in parallel. A <a href=\"https://arxiv.org/pdf/2305.09781v4#page=7\">tree mask</a> lets each node attend to its own history while preventing it from reading a sibling's guesses.</p>\n<p>Under greedy decoding, the verifier follows the path that agrees with the target model until it needs a token outside the tree. For stochastic decoding, the paper derives a sampling correction that preserves the target distribution. After verification the runtime updates request state, returns completed results and admits new work for the next round.</p>\n<h2>Contributions</h2>\n<ul>\n<li>Combines branching proposals with a single verification pass over shared nodes.</li>\n<li>Separates the correctness of sampling from the performance of the draft models.</li>\n</ul>\n<h2>Strengths and limitations</h2>\n<p>The <a href=\"https://arxiv.org/pdf/2305.09781v4#page=11\">distributed tests</a> report a further 1.2 to 1.5 times speedup over sequence speculation. Gains over incremental decoding shrink as concurrency increases. A busy GPU has less spare capacity for verifying speculative branches. The offloading experiments address a different constraint, the cost of moving weights from CPU memory.</p>\n<h2>What to improve</h2>\n<p>Vary tree width with queue depth. Report accepted tokens per verifier pass alongside tail latency for other requests sharing the GPU.</p>\n<h2>Connections</h2>\n<p>SpecInfer explicitly adapts <a href=\"../orca/index.md\">Orca</a> in Section 5. It still reconsiders the batch after each iteration, but a request can now advance by multiple verified tokens.</p>\n"
+    },
+    {
+      "id": "distserve",
+      "short_title": "DistServe",
+      "title": "DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving",
+      "authors": [
+        "Yinmin Zhong",
+        "Shengyu Liu",
+        "Junda Chen",
+        "Jianbo Hu",
+        "Yibo Zhu",
+        "Xuanzhe Liu",
+        "Xin Jin",
+        "Hao Zhang"
+      ],
+      "year": 2024,
+      "date": "2024-07-01",
+      "venue": "OSDI",
+      "paper_url": "https://www.usenix.org/system/files/osdi24-zhong-yinmin.pdf",
+      "code_url": "https://github.com/LLMServe/DistServe",
+      "institutions": [
+        "pku",
+        "ucsd",
+        "stepfun"
+      ],
+      "primary_dimension": "disaggregation",
+      "dimensions": [
+        "disaggregation",
+        "scheduling",
+        "scaling",
+        "evaluation"
+      ],
+      "problems": [
+        "Prefill and decode disaggregation",
+        "GPU placement",
+        "Per-GPU goodput"
+      ],
+      "featured": true,
+      "summary": "DistServe separates prefill and decoding across GPUs and searches placement plans for the highest request rate per GPU that meets both latency targets.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A customer may get a fast first token but find the rest of an answer slow to arrive. DistServe measures per-GPU goodput as the highest request rate per GPU at which a required fraction of requests meet both time to first token and average time per output token targets.</p>\n<h2>Core method</h2>\n<p>DistServe assigns prefill and decoding to separate GPU pools. Its <a href=\"https://www.usenix.org/system/files/osdi24-zhong-yinmin.pdf#page=8\">placement algorithms</a> use arrival and sequence length distributions to simulate candidate parallelism plans. A binary search estimates the maximum sustainable rate for a plan. With fast links between machines, the system can optimize the phases independently and replicate each to meet demand.</p>\n<p>When links between machines are slow, the planner places corresponding prefill and decode pipeline stages on the same machine. Their GPUs can transfer the key and value cache over NVLink. At runtime a controller sends a prompt to the shortest prefill queue and selects a lightly loaded decoder. The decoder <a href=\"https://www.usenix.org/system/files/osdi24-zhong-yinmin.pdf#page=9\">pulls the cache</a> when ready, letting the prefill GPU buffer completed prompts during bursts.</p>\n<h2>Contributions</h2>\n<ul>\n<li>Makes phase placement and parallelism explicit choices under a joint latency target.</li>\n<li>Uses the cluster's network topology to constrain where cache transfers occur.</li>\n</ul>\n<h2>Strengths and limitations</h2>\n<p>In <a href=\"https://www.usenix.org/system/files/osdi24-zhong-yinmin.pdf#page=11\">Figure 8</a>, DistServe sustained 2.0 to 4.6 times the per-GPU request rate of the tested vLLM baseline across three OPT models on ShareGPT at 90% target attainment. The testbed had 32 A100 GPUs and used simulated Poisson arrivals. A small deployment has fewer feasible placements. A workload shift can also leave one pool saturated while the other sits idle.</p>\n<h2>What to improve</h2>\n<p>Replay abrupt shifts between long prompts and long answers. Measure queue growth, cache transfer delays and missed targets while the system replans and reloads weights.</p>\n<h2>Connections</h2>\n<p><a href=\"../splitwise/index.md\">Splitwise</a> independently explores phase separation with hardware and power choices. <a href=\"../sarathi-serve/index.md\">Sarathi-Serve</a> bounds prompt work inside a shared batch and avoids the cache handoff between pools.</p>\n"
+    },
+    {
+      "id": "llumnix",
+      "short_title": "Llumnix",
+      "title": "Llumnix: Dynamic Scheduling for Large Language Model Serving",
+      "authors": [
+        "Biao Sun",
+        "Ziming Huang",
+        "Hanyu Zhao",
+        "Wencong Xiao",
+        "Xinyi Zhang",
+        "Yong Li",
+        "Wei Lin"
+      ],
+      "year": 2024,
+      "date": "2024-07-01",
+      "venue": "OSDI",
+      "paper_url": "https://www.usenix.org/system/files/osdi24-sun-biao.pdf",
+      "code_url": "https://github.com/alibaba/llm-scheduling-artifact",
+      "institutions": [
+        "alibaba"
+      ],
+      "primary_dimension": "scheduling",
+      "dimensions": [
+        "scheduling",
+        "routing",
+        "scaling",
+        "memory"
+      ],
+      "problems": [
+        "Live request migration",
+        "Priority scheduling"
+      ],
+      "featured": false,
+      "summary": "Llumnix moves active requests between replicas by copying the KV cache in stages while decoding continues.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A balanced queue at admission can become badly skewed when one replica generates several long answers. Sending new traffic elsewhere leaves the existing requests competing for the same memory and decode steps.</p>\n<h2>Core method</h2>\n<p>Llumnix reassigns requests already generating tokens. A global scheduler compares instance loads and arranges migrations. Local schedulers handle requests and transfers. The virtual usage policy represents memory pressure and priority requirements in a common load estimate, allowing a busy replica to shed work.</p>\n<p>The key observation in <a href=\"https://www.usenix.org/system/files/osdi24-sun-biao.pdf#page=7\">Section 4.2</a> is that completed KV blocks stay unchanged. The sender copies existing blocks while decoding continues, then transfers the smaller remainder during a brief pause. Before each stage the receiver reserves space. A failed reservation or a request finishing during transfer triggers cleanup. The implementation packs scattered blocks into a contiguous buffer to avoid sending thousands of small messages.</p>\n<h2>Contributions</h2>\n<ul>\n<li>Allows placement to change after a request has started.</li>\n<li>Uses the same migration mechanism for balancing, priority isolation and draining replicas.</li>\n</ul>\n<h2>Strengths and limitations</h2>\n<p>In the <a href=\"https://www.usenix.org/system/files/osdi24-sun-biao.pdf#page=11\">two-instance experiment</a>, downtime stayed near 20 to 30 ms across the tested lengths. This measures the pause experienced by a migrating request. The bulk copy consumes bandwidth while tokens are still being generated. Transfers finished in two stages on the test network, an important condition for interpreting the result.</p>\n<h2>What to improve</h2>\n<p>Throttle the link and migrate several long requests together. Measure transfer completion time, service pauses and how often destination reservations fail.</p>\n<h2>Connections</h2>\n<p>Llumnix builds on <a href=\"../vllm/index.md\">vLLM</a> and uses its physical KV blocks as migration units. <a href=\"../distserve/index.md\">DistServe</a> also transfers request state, at a planned boundary between prefill and decoding.</p>\n"
+    },
+    {
+      "id": "sarathi-serve",
+      "short_title": "Sarathi-Serve",
+      "title": "Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve",
+      "authors": [
+        "Amey Agrawal",
+        "Nitin Kedia",
+        "Ashish Panwar",
+        "Jayashree Mohan",
+        "Nipun Kwatra",
+        "Bhargav S. Gulavani",
+        "Alexey Tumanov",
+        "Ramachandran Ramjee"
+      ],
+      "year": 2024,
+      "date": "2024-07-01",
+      "venue": "OSDI",
+      "paper_url": "https://www.usenix.org/system/files/osdi24-agrawal.pdf",
+      "code_url": "https://github.com/microsoft/sarathi-serve",
+      "institutions": [
+        "georgia-tech",
+        "microsoft-research-india"
+      ],
+      "primary_dimension": "scheduling",
+      "dimensions": [
+        "scheduling",
+        "evaluation"
+      ],
+      "problems": [
+        "Chunked prefill",
+        "Streaming latency",
+        "Pipeline bubbles"
+      ],
+      "featured": true,
+      "summary": "Sarathi-Serve schedules ongoing decodes first and spends the remaining token budget on prompt chunks to control pauses in streamed output.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A server streaming several answers receives a long prompt. Processing the whole prompt immediately can delay the next token for every active user. Waiting for all answers to finish leaves the new user staring at an empty screen. The scheduler needs to decide how much prompt work fits into the next generation step.</p>\n<h2>Core method</h2>\n<p><a href=\"https://www.usenix.org/system/files/osdi24-agrawal.pdf#page=10\">Algorithm 3</a> budgets tokens per iteration. Each active decode takes one slot. The scheduler next continues a partially processed prompt, then admits new work if memory and token capacity allow. A prompt that exceeds the remaining budget is split across iterations. For example, with 512 slots and 32 active decodes, at most 480 prompt tokens fit in that step.</p>\n<p>The budget depends on the model, hardware and target time between tokens. Profiling helps find a size that keeps decode steps short enough while using the GPU efficiently. More uniform batch durations can also reduce idle gaps between pipeline stages. Small chunks have a cost because attention must repeatedly read keys and values from earlier chunks.</p>\n<h2>Contributions</h2>\n<ul>\n<li>Combines chunked prompt processing with a scheduling rule that keeps ongoing decodes in the batch.</li>\n<li>Evaluates capacity under a tail latency constraint on streamed tokens.</li>\n</ul>\n<h2>Strengths and limitations</h2>\n<p>The <a href=\"https://www.usenix.org/system/files/osdi24-agrawal.pdf#page=14\">Table 4 ablation</a> uses Yi-34B on two A100s with a 1,024-token budget. On the chat trace, combining both techniques reduced the 99th percentile gap between tokens from 0.68 seconds with hybrid batching alone to 0.14 seconds. Median time to first token rose from 0.53 to 0.76 seconds. The choice depends on which delay matters more to the application.</p>\n<h2>What to improve</h2>\n<p>Measure whether adapting the token budget during a burst improves first-token latency while preserving the tail bound on streaming gaps.</p>\n<h2>Connections</h2>\n<p>Sarathi-Serve extends the <a href=\"../vllm/index.md\">vLLM</a> implementation with paged chunked prefill. <a href=\"../distserve/index.md\">DistServe</a> handles interference by assigning the two phases to separate GPUs, introducing a cache transfer between them.</p>\n"
+    },
+    {
+      "id": "cachegen",
+      "short_title": "CacheGen",
+      "title": "CacheGen: KV Cache Compression and Streaming for Fast Large Language Model Serving",
+      "authors": [
+        "Yuhan Liu",
+        "Hanchen Li",
+        "Yihua Cheng",
+        "Siddhant Ray",
+        "Yuyang Huang",
+        "Qizheng Zhang",
+        "Kuntai Du",
+        "Jiayi Yao",
+        "Shan Lu",
+        "Ganesh Ananthanarayanan",
+        "Michael Maire",
+        "Henry Hoffmann",
+        "Ari Holtzman",
+        "Junchen Jiang"
+      ],
+      "year": 2024,
+      "date": "2024-08-01",
+      "venue": "SIGCOMM",
+      "paper_url": "https://arxiv.org/pdf/2310.07240v6",
+      "code_url": "https://github.com/UChi-JCL/CacheGen",
+      "institutions": [
+        "uchicago",
+        "stanford",
+        "microsoft"
+      ],
+      "primary_dimension": "memory",
+      "dimensions": [
+        "memory",
+        "disaggregation"
+      ],
+      "problems": [
+        "Remote context loading",
+        "KV compression"
+      ],
+      "featured": false,
+      "summary": "CacheGen varies the representation of each context chunk to trade KV transfer time against recomputation and quality loss.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A stored document can spare the GPU a long prefill. Fetching all of its key and value tensors over a slow network may take longer than sending the text and processing it again.</p>\n<h2>Core method</h2>\n<p>CacheGen exploits similarity between nearby tokens. It keeps an anchor within each group and encodes differences relative to that anchor. Quantization precision depends on sensitivity to loss. Arithmetic coding then exploits the distribution of symbols for each layer and channel. This last step compresses the quantized values without introducing further error.</p>\n<p>Before requests arrive, the encoder prepares multiple representations of consecutive chunks of the document's KV state. During a request, <a href=\"https://arxiv.org/pdf/2310.07240v6#page=6\">the streaming policy</a> estimates bandwidth from the preceding transfer and selects a representation that fits the time budget. It can also send text for a chunk and have the model compute its state using the preceding prefix.</p>\n<h2>Contributions</h2>\n<ul>\n<li>Separates expensive offline encoding from a per-request quality decision.</li>\n<li>Allows the representation to change during a context transfer as available bandwidth varies.</li>\n</ul>\n<h2>Strengths and limitations</h2>\n<p>In <a href=\"https://arxiv.org/pdf/2310.07240v6#page=9\">Section 7.2</a>, the authors report a 3.2 to 3.7 times speedup for time to first token against their default quantization baseline. Against 8-bit quantization the range is 1.67 to 1.81. These figures depend on the baseline and network. Storing multiple versions costs capacity, and aggressive quantization can change answers.</p>\n<h2>What to improve</h2>\n<p>Compare the storage and encoding cost per cache hit across document popularity levels. Test quality on prompts where a single rare detail determines the answer.</p>\n<h2>Connections</h2>\n<p><a href=\"../mooncake/index.md\">Mooncake</a> decides whether a cached prefix is worth fetching given queue and transfer delays. CacheGen changes how many bytes must travel once a context is selected.</p>\n"
+    },
+    {
+      "id": "serving-survey",
+      "short_title": "Serving Survey",
+      "title": "LLM Inference Serving: Survey of Recent Advances and Opportunities",
+      "authors": [
+        "Baolin Li",
+        "Yankai Jiang",
+        "Vijay Gadepally",
+        "Devesh Tiwari"
+      ],
+      "year": 2024,
+      "date": "2024-09-01",
+      "venue": "IEEE HPEC",
+      "paper_url": "https://arxiv.org/pdf/2407.12391v1",
+      "institutions": [
+        "northeastern",
+        "mit"
+      ],
+      "primary_dimension": "evaluation",
+      "dimensions": [
+        "evaluation",
+        "memory",
+        "scheduling",
+        "disaggregation"
+      ],
+      "problems": [
+        "Serving system design",
+        "Service quality metrics"
+      ],
+      "featured": false,
+      "summary": "This survey connects memory management, batching, phase placement and application-specific workloads to different sources of serving delay.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A memory optimization can admit a larger batch yet leave a user waiting longer for the next token. This survey helps locate the decision that changed before choosing a metric to evaluate it.</p>\n<h2>Core method</h2>\n<p>The authors organize systems work around how a request moves through the server. <a href=\"https://arxiv.org/pdf/2407.12391v1#page=2\">Figure 2</a> separates the initial prompt pass from successive decoding steps. Keys and values survive across those steps. Their growing footprint affects how many requests fit and which requests can start.</p>\n<p>Section III distinguishes how cache space is allocated from how stored results are reused. <a href=\"https://arxiv.org/pdf/2407.12391v1#page=4\">Section IV</a> then compares changing batch membership, dividing prompt work across steps and placing the phases on different devices. Later sections consider cluster operations, user experience and applications such as retrieval and mixtures of experts.</p>\n<h2>Contributions</h2>\n<ul>\n<li>Connects per-request memory decisions to system throughput and placement.</li>\n<li>Identifies workloads where token delivery over time matters even when average completion latency stays constant.</li>\n</ul>\n<h2>Strengths and limitations</h2>\n<p>The paper focuses on work from January 2023 through June 2024 and uses earlier systems as context. It synthesizes experiments from different deployments. A speedup reported for one model and arrival process cannot rank another system tested under different service targets.</p>\n<h2>What to improve</h2>\n<p>Build a comparison matrix that fixes the model and hardware and records the arrival trace, input and output lengths, cache state and permitted tail latency for every experiment.</p>\n<h2>Connections</h2>\n<p><a href=\"../orca/index.md\">Orca</a> changes when a waiting request can enter. <a href=\"../vllm/index.md\">PagedAttention</a> changes how much memory it needs at entry. The survey also relates <a href=\"../distserve/index.md\">DistServe</a> to the decision of where those phases run.</p>\n"
+    },
+    {
+      "id": "sglang",
+      "short_title": "SGLang",
+      "title": "SGLang: Efficient Execution of Structured Language Model Programs",
+      "authors": [
+        "Lianmin Zheng",
+        "Liangsheng Yin",
+        "Zhiqiang Xie",
+        "Chuyue Sun",
+        "Jeff Huang",
+        "Cody Hao Yu",
+        "Shiyi Cao",
+        "Christos Kozyrakis",
+        "Ion Stoica",
+        "Joseph E. Gonzalez",
+        "Clark Barrett",
+        "Ying Sheng"
+      ],
+      "year": 2024,
+      "date": "2024-12-01",
+      "venue": "NeurIPS",
+      "paper_url": "https://proceedings.neurips.cc/paper_files/paper/2024/file/724be4472168f31ba1c9ac630f15dec8-Paper-Conference.pdf",
+      "code_url": "https://github.com/sgl-project/sglang",
+      "institutions": [
+        "stanford",
+        "uc-berkeley",
+        "sjtu",
+        "tamu",
+        "independent"
+      ],
+      "primary_dimension": "memory",
+      "dimensions": [
+        "memory",
+        "scheduling",
+        "decoding"
+      ],
+      "problems": [
+        "Automatic prefix caching",
+        "Structured generation"
+      ],
+      "featured": false,
+      "summary": "SGLang shares computed prefixes between calls, schedules requests for reuse and skips deterministic stretches of constrained output.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A program that asks a model to evaluate several options may repeat the instructions and examples in every call. The server can spend much of its time processing the same tokens even when the application runs the calls concurrently.</p>\n<h2>Core method</h2>\n<p>SGLang exposes branching and generation to the programmer. The runtime keeps processed prompts and generated continuations in a radix tree. Each path identifies tokens whose keys and values are stored in GPU pages. When a new prompt diverges midway along an edge, the runtime splits that edge and computes only the missing suffix.</p>\n<p><a href=\"https://arxiv.org/pdf/2312.07104v2#page=5\">Figure 3</a> illustrates why eviction starts at leaves. Removing a cold continuation leaves its common prefix available to other branches. The scheduler favors long matches in the waiting queue to use those pages before they are evicted.</p>\n<p>For structured generation, a compressed finite state machine identifies stretches with only one valid continuation. The runtime can advance through deterministic text and process it together.</p>\n<h2>Contributions</h2>\n<ul>\n<li>Shares prefixes across calls without requiring callers to declare every reusable segment.</li>\n<li>Links scheduling decisions to the cache contents at execution time.</li>\n</ul>\n<h2>Strengths and limitations</h2>\n<p>The <a href=\"https://arxiv.org/pdf/2312.07104v2#page=8\">open-weight evaluation</a> reports up to 6.4 times higher throughput across a suite of workloads. Program parallelism, caching and constrained decoding contribute differently across tasks. The offline hit-rate argument assumes enough cache for the longest request. Repeatedly favoring hits online can starve unrelated prompts.</p>\n<h2>What to improve</h2>\n<p>Measure how long low-reuse tenants wait as the fraction of repeated prompts increases. Compare longest-prefix scheduling with an age limit.</p>\n<h2>Connections</h2>\n<p><a href=\"../vllm/index.md\">PagedAttention</a> supplies the idea of noncontiguous KV pages. RadixAttention indexes reusable token paths over pages. <a href=\"../strata/index.md\">Strata</a> extends that index to track pending and host-resident prefixes.</p>\n"
+    },
+    {
+      "id": "aibrix",
+      "short_title": "AIBrix",
+      "title": "AIBrix: Towards Scalable, Cost-Effective Large Language Model Inference Infrastructure",
+      "authors": [
+        "Jiaxin Shan",
+        "Varun Gupta",
+        "Le Xu",
+        "Haiyang Shi",
+        "Jingyuan Zhang",
+        "Ning Wang",
+        "Linhui Xu",
+        "Rong Kang",
+        "Tongping Liu",
+        "Yifei Zhang",
+        "Yiqing Zhu",
+        "Shuowei Jin",
+        "Gangmuk Lim",
+        "Binbin Chen",
+        "Zuzhi Chen",
+        "Xiao Liu",
+        "Xin Chen",
+        "Kante Yin",
+        "Chak-Pong Chung",
+        "Chenyu Jiang",
+        "Yicheng Lu",
+        "Jianjun Chen",
+        "Caixue Lin",
+        "Wu Xiang",
+        "Rui Shi",
+        "Liguang Xie"
+      ],
+      "year": 2025,
+      "date": "2025-02-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2504.03648",
+      "code_url": "https://github.com/vllm-project/aibrix",
+      "institutions": [
+        "bytedance",
+        "michigan",
+        "uiuc",
+        "daocloud"
+      ],
+      "primary_dimension": "routing",
+      "dimensions": [
+        "routing",
+        "scaling",
+        "memory"
+      ],
+      "problems": [
+        "Request routing",
+        "Distributed KV caching",
+        "Replica autoscaling",
+        "LoRA placement"
+      ],
+      "featured": true,
+      "summary": "AIBrix exposes inference engine state to a Kubernetes gateway and controllers so they can route requests, share cached prefixes and scale replicas.",
+      "body_html": "<h2>Why it matters</h2>\n<p>Two replicas with identical request counts can have very different amounts of work queued. One may already hold the prefix for an incoming prompt. Another may need to load an adapter before it can respond. AIBrix gives the serving infrastructure access to these distinctions.</p>\n<h2>Core method</h2>\n<p>A runtime sidecar connects each inference engine to the control plane. A controller can load several LoRA adapters into a pod and update which endpoints serve each adapter. At request time, the gateway applies a configured routing policy. Its options include favoring a cached prefix above a match threshold or picking the replica with the lowest KV cache usage.</p>\n<p>A distributed cache lets engines reuse key and value tensors across nodes. A scan-resistant eviction policy favors frequently reused blocks, while asynchronous metadata updates reduce coordination overhead. The autoscaler collects metrics over sliding windows. A separate optimizer uses workload profiles and hardware benchmarks to choose a mix of GPUs under latency constraints.</p>\n<h2>Contributions</h2>\n<ul>\n<li>Connects request routing and replica management to signals exposed by inference engines.</li>\n<li>Tests distributed caching alongside three different vLLM configurations, including one with local prefix caching enabled.</li>\n</ul>\n<h2>Strengths and limitations</h2>\n<p>On Bird-SQL with four NVIDIA A10 GPUs, <a href=\"https://arxiv.org/pdf/2504.03648#page=7\">Table 1</a> reports that adding distributed caching to vLLM prefix caching raises total throughput from 3,703 to 5,616 tokens per second. The 99th percentile of time to first token falls from 5.74 to 1.31 seconds. The table measures this caching configuration. It leaves open how much each routing policy contributes under changing traffic.</p>\n<h2>What to improve</h2>\n<p>Vary prefix popularity independently of adapter demand. Track cache hits, queue depth and tail latency together to identify when routing toward reuse overloads a replica.</p>\n<h2>Connections</h2>\n<p><a href=\"../vllm/index.md\">vLLM</a> manages KV blocks within an inference engine. AIBrix coordinates reuse across replicas. <a href=\"../heteroscale/index.md\">HeteroScale</a> tackles a related sizing problem when the service must maintain a specific ratio of prefill to decode workers.</p>\n"
+    },
+    {
+      "id": "mooncake",
+      "short_title": "Mooncake",
+      "title": "Mooncake: Trading More Storage for Less Computation — A KVCache-centric Architecture for Serving LLM Chatbot",
+      "authors": [
+        "Ruoyu Qin",
+        "Zheming Li",
+        "Weiran He",
+        "Jialei Cui",
+        "Feng Ren",
+        "Mingxing Zhang",
+        "Yongwei Wu",
+        "Weimin Zheng",
+        "Xinran Xu"
+      ],
+      "year": 2025,
+      "date": "2025-02-01",
+      "venue": "FAST",
+      "paper_url": "https://www.usenix.org/system/files/fast25-qin.pdf",
+      "code_url": "https://github.com/kvcache-ai/Mooncake",
+      "institutions": [
+        "moonshot",
+        "tsinghua"
+      ],
+      "primary_dimension": "memory",
+      "dimensions": [
+        "memory",
+        "routing",
+        "disaggregation"
+      ],
+      "problems": [
+        "Distributed KV caching",
+        "Prefix reuse",
+        "Request admission"
+      ],
+      "featured": true,
+      "summary": "Mooncake routes long prompts by estimating the time to retrieve cached prefixes, wait in a queue and compute the remaining tokens.",
+      "body_html": "<h2>Why it matters</h2>\n<p>Repeated chat turns share a growing prefix. A busy worker may hold the longest matching prefix, yet another worker could fetch that state and finish sooner. The choice depends on how much computation the cache saves and how long the transfer will take.</p>\n<h2>Core method</h2>\n<p>Mooncake Store pools storage across the cluster. Each block of key and value tensors has a key derived from its tokens and preceding context. The same prefix can therefore be located on several machines. Frequently requested blocks spread as workers fetch and retain copies.</p>\n<p>The global scheduler, Conductor, estimates time to first token for each prefill worker. <a href=\"https://www.usenix.org/system/files/fast25-qin.pdf#page=9\">Algorithm 1</a> combines queue time, estimated transfer delay and the cost of computing the uncached suffix. Conductor selects a decoding worker separately and rejects requests predicted to violate either latency target. As prefill runs, the system streams newly computed cache layers to the decoding node.</p>\n<h2>Contributions</h2>\n<ul>\n<li>Integrates prefix placement, prefill scheduling and admission control in a service with separate decoding workers.</li>\n<li>Provides a <a href=\"https://github.com/kvcache-ai/Mooncake\">transfer engine and traces</a> for studying cache movement and reuse.</li>\n</ul>\n<h2>Strengths and limitations</h2>\n<p>The controlled evaluation replays traces with a dummy model matching Llama 3 70B. In the 128k-token example in <a href=\"https://www.usenix.org/system/files/fast25-qin.pdf#page=13\">Figure 14</a>, moving from zero to 95% prefix reuse reduces prefill time by 92% and time to first token by 86%. These gains depend on the available prefix. In a separate bandwidth sweep, first-token latency rises sharply below 100 Gbps on the tested synthetic workload.</p>\n<h2>What to improve</h2>\n<p>Report the fraction of rejected requests alongside latency when a popular shared prompt creates a network hotspot. This would separate the benefits of reuse from those of shedding load.</p>\n<h2>Connections</h2>\n<p><a href=\"../splitwise/index.md\">Splitwise</a> transfers cache across the phase boundary of a single request. Mooncake also stores and routes reusable state across requests. <a href=\"../heteroscale/index.md\">HeteroScale</a> studies how to resize both worker pools together as demand changes.</p>\n"
+    },
+    {
+      "id": "heteroscale",
+      "short_title": "HeteroScale",
+      "title": "Taming the Chaos: Coordinated Autoscaling for Heterogeneous and Disaggregated LLM Inference",
+      "authors": [
+        "Rongzhi Li",
+        "Ruogu Du",
+        "Zefang Chu",
+        "Sida Zhao",
+        "Chunlei Han",
+        "Zuocheng Shi",
+        "Yiwen Shao",
+        "Huanle Han",
+        "Long Huang",
+        "Zherui Liu",
+        "Shufan Liu"
+      ],
+      "year": 2025,
+      "date": "2025-08-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2508.19559",
+      "institutions": [
+        "bytedance-seed",
+        "nus"
+      ],
+      "primary_dimension": "scaling",
+      "dimensions": [
+        "scaling",
+        "disaggregation",
+        "scheduling"
+      ],
+      "problems": [
+        "Coordinated autoscaling",
+        "Network-aware GPU placement",
+        "Phase balance"
+      ],
+      "featured": true,
+      "summary": "HeteroScale uses decode token throughput to resize prefill and decode pools together while keeping communicating workers close in the network.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A decode GPU can remain busy even as traffic falls. Scaling its pool from utilization alone risks keeping too many workers. Conversely, adding prefill capacity without enough nearby decoding capacity can overwhelm the next stage. Both decisions affect the latency users see.</p>\n<h2>Core method</h2>\n<p>A pressure test sweeps the ratio of prefill to decode workers for a service and workload. The controller simulates candidate scaling policies at that ratio. In production, the preferred signal is decode tokens per second. A proportional controller compares measured throughput per instance with a target and derives capacity for both pools at the chosen ratio. Latency thresholds can trigger smaller corrective steps.</p>\n<p>A deployment group binds the two roles to a network locality requirement. The scheduler walks a hierarchy of switches, nodes and GPU types to reserve compatible resources. If one role starts faster, service discovery can temporarily delay registering its excess instances. During scale-in, workers can be withdrawn from routing yet kept alive until latency checks confirm that removal is safe.</p>\n<h2>Contributions</h2>\n<ul>\n<li>Compares candidate control signals under the same initial capacity and resource quotas.</li>\n<li>Couples replica counts to placement and readiness so the phase ratio also applies as workers join the service.</li>\n</ul>\n<h2>Strengths and limitations</h2>\n<p><a href=\"https://arxiv.org/pdf/2508.19559#page=11\">Figure 4</a> shows how either phase can limit throughput on two services with different latency targets. <a href=\"https://arxiv.org/pdf/2508.19559#page=12\">Section 4.3</a> reports a 26.6 percentage point GPU utilization gap between services with and without HeteroScale on a representative day. A separate fleet comparison across dates reports 8.6 points. These observational comparisons cannot isolate the controller's effect from changes in service mix.</p>\n<h2>What to improve</h2>\n<p>Test abrupt changes in prompt length or prefix reuse at fixed decode throughput. A shift in prefill demand could make the preset ratio inadequate even when the main control signal stays stable.</p>\n<h2>Connections</h2>\n<p><a href=\"../mooncake/index.md\">Mooncake</a> measures how a fixed cluster's phase ratio affects latency. HeteroScale uses a workload-specific ratio to coordinate changes in cluster size. <a href=\"../aibrix/index.md\">AIBrix</a> uses profiles to choose GPU types for a workload under a cost and latency budget.</p>\n"
+    },
+    {
+      "id": "lmetric",
+      "short_title": "LMetric",
+      "title": "Simple Is Better: Multiplication May Be All You Need for LLM Request Scheduling",
+      "authors": [
+        "Dingyan Zhang",
+        "Jinbo Han",
+        "Kaixi Zhang",
+        "Xingda Wei",
+        "Sijie Shen",
+        "Chenguang Fang",
+        "Wenyuan Yu",
+        "Jingren Zhou",
+        "Rong Chen"
+      ],
+      "year": 2026,
+      "date": "2026-07-01",
+      "venue": "OSDI",
+      "paper_url": "https://www.usenix.org/system/files/osdi26-zhang-dingyan.pdf",
+      "code_url": "https://github.com/blitz-serving/blitz-router",
+      "institutions": [
+        "sjtu",
+        "alibaba"
+      ],
+      "primary_dimension": "routing",
+      "dimensions": [
+        "routing",
+        "scheduling",
+        "memory"
+      ],
+      "problems": [
+        "Prefix-aware request routing",
+        "Replica load balancing"
+      ],
+      "featured": true,
+      "summary": "LMetric routes requests by multiplying outstanding prefill work by batch size and detects when a popular prefix would overload its owners.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A replica with a matching prefix saves prefill work. Sending every follow-up there can make the next token slow for everyone already decoding on it. How should a router value a cache hit when replicas are unevenly loaded?</p>\n<h2>Core method</h2>\n<p>The router tracks per-instance counters through response headers. For each possible destination, it adds the incoming prompt's uncached tokens to queued prefill work. It multiplies that total by the batch size after counting the arriving request and picks the smallest product. <a href=\"https://www.usenix.org/system/files/osdi26-zhang-dingyan.pdf#page=9\">Figure 17 and Section 5.1</a> explain why a hit ratio alone misses work already in the queue.</p>\n<p>A burst sharing one long prefix can make the first factor tiny on a few replicas. The paper analyzes this failure and proposes a safeguard. A detector compares the share of arrivals with that prefix to the share of replicas caching it. If demand exceeds coverage, it checks whether the same group keeps winning on successive requests before excluding those destinations.</p>\n<h2>Contributions</h2>\n<ul>\n<li>A common Rust router lets the authors compare policies while controlling for differences in implementation speed.</li>\n<li>The product rule removes the workload-specific weight used to combine cache reuse and load in a linear score.</li>\n<li>A production trace exposes a case where concentrated prefix reuse defeats the rule.</li>\n</ul>\n<h2>Strengths and limitations</h2>\n<p>In a <a href=\"https://www.usenix.org/system/files/osdi26-zhang-dingyan.pdf#page=14\">Bailian canary deployment</a> serving Qwen3.5-27B at matched request rates per GPU, mean time to first token fell by 39% and mean time per output token by 51% against the previous router. This was a one-day comparison. The paper targets homogeneous replicas that each run both prefill and decode. In the ToolAgent rate sweep, mean time to first token was 10% higher than with llm-d even as time per output token fell by 30%.</p>\n<h2>What to improve</h2>\n<p>Replay bursts with different prefix popularity and telemetry delays. Measure how often the safeguard blocks a useful cache hit and how quickly tail latency recovers.</p>\n<h2>Connections</h2>\n<p><a href=\"../aibrix/index.md\">AIBrix</a> exposes gateway policies for prefix reuse and load. <a href=\"https://www.usenix.org/system/files/osdi26-zhang-dingyan.pdf#page=7\">Section 4.5</a> illustrates one AIBrix policy that switches to load balancing when batch sizes diverge. LMetric uses both quantities in every score, with a separate check for hotspots.</p>\n"
+    },
+    {
+      "id": "strata",
+      "short_title": "Strata",
+      "title": "Strata: Hierarchical Context Caching for Long Context Language Model Serving",
+      "authors": [
+        "Zhiqiang Xie",
+        "Ziyi Xu",
+        "Mark Zhao",
+        "Yuwei An",
+        "Vikram Sharma Mailthody",
+        "Scott Mahlke",
+        "Michael Garland",
+        "Christos Kozyrakis"
+      ],
+      "year": 2026,
+      "date": "2026-07-01",
+      "venue": "OSDI",
+      "paper_url": "https://www.usenix.org/system/files/osdi26-xie-zhiqiang.pdf",
+      "code_url": "https://github.com/sgl-project/sglang",
+      "institutions": [
+        "stanford",
+        "nvidia",
+        "sjtu",
+        "cu-boulder",
+        "cmu",
+        "michigan"
+      ],
+      "primary_dimension": "memory",
+      "dimensions": [
+        "memory",
+        "scheduling"
+      ],
+      "problems": [
+        "Hierarchical KV caching",
+        "Long-context prefill"
+      ],
+      "featured": true,
+      "summary": "Strata tracks pending prefix computations and schedules useful work around transfers of cached context from host memory.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A request can match almost its entire prompt in the host cache and still wait a long time for its first token. The longer the match, the more state may need to cross the CPU to GPU link and the less fresh computation remains to hide the transfer.</p>\n<h2>Core method</h2>\n<p>Strata keeps small KV pages on the GPU to preserve fine-grained prefix matches. A GPU kernel copies fragments in parallel and translates between layer-first storage on the GPU and a page-first layout that groups a page's layers together on the host. Attention can start once the data for its layer is ready.</p>\n<p>The scheduler treats two queries for the same document differently depending on where the prefix is. If one query is still computing it, a temporary tree entry tells the scheduler to defer a second long match. If the prefix is ready in host memory, both queries can share a transfer in one batch.</p>\n<p><a href=\"https://www.usenix.org/system/files/osdi26-xie-zhiqiang.pdf#page=8\">Algorithm 1</a> starts each batch with the queue head and favors combinations with enough fresh computation to cover loading. When a transfer still dominates, the engine can issue a decode batch while prefill waits.</p>\n<h2>Contributions</h2>\n<ul>\n<li>A hierarchy-aware prefix tree distinguishes work in progress from reusable state.</li>\n<li>Separate layouts let the attention kernel and storage transfers use different access patterns.</li>\n<li>A controlled experiment varies how far apart requests for the same context arrive.</li>\n</ul>\n<h2>Strengths and limitations</h2>\n<p>On Qwen2.5-14B with LooGLE on an H200, <a href=\"https://www.usenix.org/system/files/osdi26-xie-zhiqiang.pdf#page=12\">Figure 11</a> shows a 42% peak throughput gain from avoiding duplicate computation when queries for each document arrive together. The gain disappears when they are spaced far apart. The evaluation uses synthetic arrivals and emphasizes average first-token latency. Reordering can still hurt individual deadlines.</p>\n<h2>What to improve</h2>\n<p>Measure tail latency by tenant under bursty arrivals and compare the scheduler with one that caps how long a request can wait for a shared prefix.</p>\n<h2>Connections</h2>\n<p>Strata extends the radix tree in <a href=\"../sglang/index.md\">SGLang</a> with memory tiers and transient entries. The linked code is the upstream engine, whose <a href=\"https://docs.sglang.io/docs/advanced_features/hicache_design\">HiCache documentation</a> describes the storage hierarchy.</p>\n"
+    }
+  ]
+}

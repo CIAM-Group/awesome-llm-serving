@@ -1,0 +1,145 @@
+alibaba:
+  name: Alibaba Group
+  short_name: Alibaba
+  initials: Ali
+  accent: '#ee781c'
+bytedance-seed:
+  name: ByteDance Seed
+  short_name: ByteDance Seed
+  initials: Seed
+  accent: '#1d62bf'
+bytedance:
+  name: ByteDance
+  short_name: ByteDance
+  initials: BD
+  accent: '#147dbe'
+cmu:
+  name: Carnegie Mellon University
+  short_name: CMU
+  initials: CMU
+  accent: '#c32849'
+cu-boulder:
+  name: University of Colorado Boulder
+  short_name: CU Boulder
+  initials: CU
+  accent: '#b69c60'
+daocloud:
+  name: DaoCloud
+  short_name: DaoCloud
+  initials: Dao
+  accent: '#3866ae'
+friendliai:
+  name: FriendliAI
+  short_name: FriendliAI
+  initials: FAI
+  accent: '#46917a'
+georgia-tech:
+  name: Georgia Institute of Technology
+  short_name: Georgia Tech
+  initials: GT
+  accent: '#b19353'
+independent:
+  name: Independent Researcher
+  short_name: Independent
+  initials: Ind
+  accent: '#63849e'
+michigan:
+  name: University of Michigan
+  short_name: Michigan
+  initials: UM
+  accent: '#1a4986'
+microsoft-research-india:
+  name: Microsoft Research India
+  short_name: MSR India
+  initials: MSRI
+  accent: '#43945d'
+microsoft:
+  name: Microsoft
+  short_name: Microsoft
+  initials: MS
+  accent: '#2475d4'
+mit:
+  name: Massachusetts Institute of Technology
+  short_name: MIT
+  initials: MIT
+  accent: '#ac263e'
+moonshot:
+  name: Moonshot AI
+  short_name: Moonshot AI
+  initials: Moon
+  accent: '#23355c'
+northeastern:
+  name: Northeastern University
+  short_name: Northeastern
+  initials: NEU
+  accent: '#d82b31'
+nus:
+  name: National University of Singapore
+  short_name: NUS
+  initials: NUS
+  accent: '#ef7c23'
+nvidia:
+  name: NVIDIA
+  short_name: NVIDIA
+  initials: NV
+  accent: '#72a725'
+pku:
+  name: Peking University
+  short_name: PKU
+  initials: PKU
+  accent: '#b42d39'
+sjtu:
+  name: Shanghai Jiao Tong University
+  short_name: SJTU
+  initials: SJTU
+  accent: '#bf3426'
+snu:
+  name: Seoul National University
+  short_name: SNU
+  initials: SNU
+  accent: '#3861b6'
+stanford:
+  name: Stanford University
+  short_name: Stanford
+  initials: SU
+  accent: '#ad3343'
+stepfun:
+  name: StepFun
+  short_name: StepFun
+  initials: Step
+  accent: '#1575e6'
+tamu:
+  name: Texas A&M University
+  short_name: Texas A&M
+  initials: TAMU
+  accent: '#65242e'
+tsinghua:
+  name: Tsinghua University
+  short_name: Tsinghua
+  initials: THU
+  accent: '#862ca6'
+uc-berkeley:
+  name: University of California, Berkeley
+  short_name: Berkeley
+  initials: UCB
+  accent: '#d9a338'
+uchicago:
+  name: University of Chicago
+  short_name: UChicago
+  initials: UChi
+  accent: '#902746'
+ucsd:
+  name: University of California San Diego
+  short_name: UCSD
+  initials: UCSD
+  accent: '#2079a1'
+uiuc:
+  name: University of Illinois Urbana-Champaign
+  short_name: UIUC
+  initials: UIUC
+  accent: '#ff7331'
+washington:
+  name: University of Washington
+  short_name: UW
+  initials: UW
+  accent: '#674495'

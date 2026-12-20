@@ -1,0 +1,211 @@
+:root {
+  font-family: "IBM Plex Sans", sans-serif;
+  --ink: #142744;
+  --sub: #445978;
+  --blue: #2159c1;
+  --line: #d6e1ef;
+  --paper: #f6f9ff;
+  --serif: "Newsreader Variable", Georgia, serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+body,h1,h2,h3,p,dl,dd { margin: 0 }
+a { color: var(--blue); text-decoration: none }
+a:hover { text-decoration: underline; text-underline-offset: 4px }
+button,input,select { color: inherit; font: inherit }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; background: transparent; border: 0; padding: 0; color: var(--blue); cursor: pointer }
+button:hover { color: #103574 }
+button:focus-visible,a:focus-visible,select:focus-visible,.search-field:focus-within { outline: 3px solid #6499ef; outline-offset: 3px }
+svg { flex-shrink: 0 }
+strong,h3 { font-weight: 600 }
+h1,h2,.wordmark,.paper-node h3 { font-family: var(--serif); font-weight: 570; letter-spacing: -.035em }
+h1 { font-size: clamp(40px, 4vw, 58px); line-height: 1.07 }
+h2 { font-size: 34px; line-height: 1.14 }
+.app-shell { min-height: 100vh; display: flex; flex-direction: column }
+main { flex: 1 }
+.container,.page-shell { width: min(1176px, 90%); margin-inline: auto }
+.sr-only { position: absolute; height: 1px; width: 1px; overflow: hidden; clip-path: inset(50%) }
+.site-header { background: #fff; border-bottom: 1px solid var(--line) }
+.site-header .container,.wordmark,.primary-nav,.primary-nav a,.github-link,.site-footer { display: flex; align-items: center }
+.site-header .container { gap: 36px }
+.wordmark { font-size: 28px; color: var(--ink); gap: 11px; font-weight: 650; margin-right: auto; letter-spacing: -.04em; padding-top: 5px }
+.wordmark img { margin-top: -5px }
+.primary-nav { gap: 36px }
+.primary-nav a { font-size: 18px; font-weight: 500; gap: 9px; color: var(--sub); height: 76px; position: relative }
+.primary-nav a.active, .primary-nav a:hover,.github-link:hover { color: var(--blue) }
+.primary-nav .active:after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; border-radius: 4px 4px 0 0; background: var(--blue) }
+.github-link { color: var(--ink); border-left: 1px solid var(--line); padding-left: 25px }
+.site-header a:hover,.paper-node a:hover { text-decoration: none }
+.site-footer { flex-wrap: wrap; gap: 14px; justify-content: space-between; padding: 28px 0 40px; margin-top: 64px; border-top: 1px solid var(--line); color: var(--sub) }
+.hero { display: flex; align-items: center; justify-content: space-between; margin-block: 12px 10px; min-height: 208px }
+.hero h1 { font-size: clamp(54px, 5.3vw, 76px); line-height: 1; letter-spacing: -.05em }
+.hero p { font-size: clamp(18px, 1.55vw, 21px); color: var(--sub); line-height: 1.5; margin-top: 9px }
+.schematic { width: 44%; flex-shrink: 0; overflow: hidden }
+.schematic img { width: 200%; display: block; margin-left: -100% }
+.timeline-toolbar,.filter-bar { display: flex; gap: 12px; align-items: center; margin-bottom: 34px }
+.search-field,.select-field select,.order,.graph-toolbar select {
+  height: 50px; border: 1px solid #c8d6e8; padding: 0 16px; background: #fff;
+  border-radius: 10px; color: var(--ink); font-weight: 500;
+}
+.search-field { display: flex; align-items: center; gap: 11px; color: var(--sub); flex: 1; min-width: 0; max-width: 550px }
+.search-field input { border: none; background: transparent; font-weight: 400; width: 100%; outline: none; min-width: 0; font-size: 17px }
+.search-field input::placeholder { color: #586b86 }
+select { cursor: pointer; max-width: 100%; text-overflow: ellipsis }
+.order:hover,.select-field select:hover,.graph-toolbar select:hover,.search-field:hover { border-color: #7e9ed0 }
+.filter-count { margin-left: auto; color: var(--sub); font-size: 17px; font-variant-numeric: tabular-nums }
+.timeline-map { --rail: 112px; position: relative }
+.timeline-map:before { content: ""; position: absolute; left: calc(var(--rail) - 1px); top: 25px; bottom: 0; width: 2px; background: linear-gradient(#96b7ef 70%,transparent) }
+.year { display: grid; grid-template-columns: var(--rail) 1fr; gap: 36px; padding-bottom: 32px }
+.year h2 { position: sticky; top: 20px; align-self: start; padding-top: 15px; font-size: 36px; font-weight: 560; font-variant-numeric: lining-nums }
+.year h2:after { content: ""; width: 12px; height: 12px; position: absolute; right: -9px; top: 21px; background: var(--blue); border: 3px solid var(--paper); box-shadow: 0 0 0 2px #88ade7; border-radius: 50% }
+.year-papers { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; min-width: 0 }
+.paper-node { position: relative; padding: 20px 23px 17px; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 3px 7px #123a7210; background: white; display: flex; flex-direction: column; transition: border-color .16s, box-shadow .16s }
+.paper-node.related { border-color: #8eb7fb; background: #f0f6ff }
+.paper-node:hover,.paper-node:focus-within { border-color: #618eda; box-shadow: 0 5px 16px #153a751a }
+.paper-node:hover h3,.paper-node:focus-within h3 { color: var(--blue) }
+.paper-node h3 { font-size: 31px; line-height: 1.1; overflow-wrap: anywhere; margin: 15px 0 4px }
+.paper-node h3 a { color: inherit }
+.paper-node h3 a:after { content: ""; position: absolute; inset: 0; border-radius: 14px }
+.paper-node p { font-size: 17px; color: var(--sub); line-height: 1.42; text-wrap: pretty; overflow-wrap: anywhere }
+.paper-node p.is-title-xlong { font-size: 16px }
+.paper-meta,.node-foot,.node-foot a,.institution-marks,.institution-mark { display: flex; gap: 12px; align-items: center }
+.paper-meta { color: #4d6180; font-weight: 500 }
+.paper-meta svg { color: #7791b7; margin-left: auto }
+.paper-meta time { white-space: nowrap }
+.venue { color: #2256ac; background: #edf4ff; border-radius: 6px; padding: 2px 9px; font-weight: 500; line-height: 1.4 }
+.node-foot { color: var(--sub); padding-top: 18px; margin-top: auto; justify-content: space-between }
+.node-foot a { position: relative; padding: 4px 7px; gap: 7px; border-radius: 6px; font-weight: 500 }
+.node-foot a:hover { background: #e6eeff }
+.institution-marks { flex-wrap: wrap; gap: 6px 16px }
+.institution-mark { gap: 7px; overflow-wrap: anywhere }
+.institution-mark:before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--institution-accent); flex-shrink: 0 }
+.institution-mark img { max-width: 30px; max-height: 30px }
+.institution-overflow { color: var(--sub) }
+.expand { grid-column: 1/-1; padding: 12px; font-size: 17px; border: 1px solid var(--line); border-radius: 10px }
+.page-heading { padding: 64px 0 26px }
+.empty-state,.route-loading { padding: 56px 16px; text-align: center; line-height: 1.75; font-size: 19px }
+.paper-table-wrap,.paper-metadata,.paper-relations article,.relation-register article { background: white; border: 1px solid var(--line); border-radius: 12px; overflow: hidden }
+.paper-table { width: 100%; border-collapse: collapse; text-align: left; color: var(--sub) }
+.paper-table th { font-weight: 600; background: #ebf2fc; color: var(--ink) }
+.paper-table th,.paper-table td { padding: 17px 14px; line-height: 1.5; vertical-align: top }
+.paper-table td { border-top: 1px solid var(--line) }
+.paper-table td:nth-child(3) { white-space: nowrap }
+.paper-table tbody tr:hover { background: #f6faff }
+.paper-table td:first-child { width: 36% }
+.paper-table td:first-child span { display: block; color: var(--sub); font-size: 18px }
+.paper-table td:first-child .is-title-long { font-size: 17px }
+.paper-table td:first-child .is-title-xlong { font-size: 16px }
+.paper-table strong { font-size: 20px; font-weight: 600 }
+.paper-table__resources,.paper-metadata__links,.paper-metadata__dimensions,.graph-toolbar,.graph-toolbar label,.graph-toolbar__focus-actions { display: flex; gap: 8px 15px; flex-wrap: wrap; align-items: center }
+.paper-table__resources a,.paper-metadata a,.back-link,.relation-register h2 { display: inline-flex; align-items: center; gap: 7px }
+.back-link { margin-top: 40px; font-size: 17px }
+.paper-detail__header { padding: 36px 0 32px; border-bottom: 1px solid var(--line) }
+.paper-detail__header h1 { max-width: 1080px; font-size: clamp(40px,4.2vw,60px); line-height: 1.13; margin: 12px 0 18px; text-wrap: pretty }
+.paper-detail__header h1.is-title-long { font-size: clamp(36px,3.5vw,52px) }
+.paper-detail__header h1.is-title-xlong { font-size: clamp(33px,3.2vw,46px) }
+.paper-detail__authors summary { cursor: pointer; color: var(--blue) }
+.paper-detail__authors,.eyebrow { font-size: 18px; color: var(--sub); line-height: 1.55 }
+.eyebrow { color: var(--blue); font-weight: 600 }
+.paper-detail__header .institution-marks { margin-top: 14px; line-height: 1.6 }
+.paper-detail__layout { display: grid; grid-template-columns: minmax(225px,26%) minmax(0,730px); gap: clamp(38px,6vw,96px); padding-block: 44px }
+.paper-metadata { align-self: start; line-height: 1.5; padding: 22px; position: sticky; top: 24px }
+.paper-metadata dt { font-weight: 600 }
+.paper-metadata dd { color: var(--sub); margin-bottom: 16px }
+.paper-metadata__links { margin-bottom: 19px; font-weight: 600 }
+.paper-metadata__dimensions { border-top: 1px solid var(--line); padding-top: 14px; color: var(--sub) }
+.paper-note { font-size: 19px; line-height: 1.72; overflow-wrap: anywhere }
+.paper-note h2 { margin: 36px 0 12px }
+.paper-note h2:first-child { margin-top: 0 }
+.paper-note p,.paper-note ul,.paper-note ol { margin-bottom: 1em }
+.paper-note img { max-width: 100%; height: auto }
+.paper-note pre,.paper-note table { display: block; overflow: auto }
+.paper-note a { text-decoration: underline; text-underline-offset: 4px }
+.paper-relations,.relation-register { display: grid; gap: 15px }
+.paper-relations>div { display: grid; gap: 12px }
+.paper-relations article,.relation-register article { padding: 22px 26px; line-height: 1.55; font-size: 17px }
+.paper-relations article>span,.relation-register__type { color: var(--sub); font-weight: 500 }
+.paper-relations h3,.relation-register h3 { margin-bottom: 6px }
+.relation-register article { border-left: 4px solid var(--relation-color) }
+.graph-toolbar { margin-bottom: 16px; justify-content: space-between }
+.graph-toolbar label { max-width: 100% }
+.graph-toolbar select { height: 42px; width: min(420px,100%) }
+.relation-graph { position: relative; background: #f1f6ff; width: 100%; overflow: hidden; border: 1px solid #cfdff7; border-radius: 16px }
+.fit-graph { position: absolute; z-index: 1; right: 12px; top: 12px; background: white; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px }
+.relation-legend { display: flex; justify-content: center; gap: 15px 26px; flex-wrap: wrap; margin: 22px 0 48px }
+.relation-legend span { display: flex; align-items: center; gap: 8px }
+.relation-legend__sample { width: 44px }
+.relation-graph .graph-tooltip { max-width: min(400px,80vw); white-space: normal; font-size: 16px; line-height: 1.5 }
+
+@media(max-width:1050px) {
+  .timeline-map { --rail: 82px }
+  .year { gap: 25px }
+  .year h2 { font-size: 31px }
+  .paper-node { padding-inline: 17px }
+  .primary-nav { gap: 20px }
+  .site-header .container { gap: 21px }
+  .paper-table-wrap { border: none; background: none; overflow: visible }
+  .paper-table,.paper-table tbody { display: block }
+  .paper-table thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden }
+  .paper-table tr { display: flex; gap: 10px 18px; flex-wrap: wrap; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: white; margin-bottom: 14px }
+  .paper-table td { border: 0; padding: 0 }
+  .paper-table td:first-child,.paper-table td:last-child { width: 100% }
+  .filter-bar,.timeline-toolbar { flex-wrap: wrap }
+  .filter-count { display: block }
+  .search-field { max-width: none; min-width: 260px }
+}
+@media(max-width:810px) {
+  .site-header .container { flex-wrap: wrap; gap: 6px 12px; padding-top: 13px }
+  .github-link { border: 0; padding-left: 0 }
+  .primary-nav { order: 3; width: 100%; justify-content: space-between }
+  .primary-nav a { height: 53px; font-size: 16px; gap: 6px }
+  .wordmark { font-size: 25px }
+  .filter-bar,.timeline-toolbar { gap: 10px; margin-bottom: 22px }
+  .search-field { min-width: 100% }
+  .select-field { flex: 1; min-width: 0 }
+  .select-field select,.order { width: 100%; padding: 0 10px; height: 46px }
+  .order { flex: 1; white-space: nowrap }
+  .filter-count { display: none }
+  .hero { min-height: 0; padding-block: 28px 21px }
+  .hero h1 { font-size: clamp(41px,7.2vw,54px) }
+  .hero p { font-size: 18px }
+  .schematic { width: 40% }
+  .timeline-map { --rail: 8px }
+  .year { display: block; padding: 0 0 20px 30px }
+  .year h2 { position: relative; top: 0; padding: 0 0 9px }
+  .year h2:after { top: 5px; left: -31px; right: auto }
+  .timeline-map:before { top: 13px }
+  .year-papers { grid-template-columns: minmax(0,1fr) }
+  .paper-detail__layout { display: flex; flex-direction: column; gap: 30px; padding-block: 26px }
+  .paper-metadata { position: static; width: 100% }
+  .paper-note { font-size: 18px }
+  .page-heading { padding-top: 36px }
+  .graph-toolbar label { width: 100% }
+  .graph-toolbar select { flex: 1; min-width: 0 }
+  .relation-legend { justify-content: flex-start }
+  .paper-relations article,.relation-register article { padding: 18px }
+}
+@media(max-width:580px) {
+  .hero { padding: 24px 0 15px; position: relative }
+  .hero h1 { font-size: clamp(40px,9.6vw,53px) }
+  .hero p { font-size: 17px; max-width: 29ch }
+  .schematic { position: absolute; width: 30%; right: -1%; top: 12px; pointer-events: none }
+  .paper-node { padding: 16px }
+  .paper-node h3 { font-size: 28px }
+  .paper-meta { gap: 8px }
+  .institution-marks { gap: 7px 11px }
+  .primary-nav { gap: 6px }
+  .site-footer { margin-top: 35px }
+}
+@media(max-width:410px) {
+  .schematic { display: none }
+  .wordmark { font-size: 23px }
+  .container,.page-shell { width: 92% }
+  .primary-nav svg,.order svg { display: none }
+  .site-header .container { gap: 4px }
+}
+@media(prefers-reduced-motion:reduce) {
+  * { transition: none !important }
+}
