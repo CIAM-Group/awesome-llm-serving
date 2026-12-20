@@ -1,0 +1,10 @@
+node_modules/
+dist/
+public/paper-assets/
+artifacts/
+.DS_Store
+*.log
+.env*
+/nots/
+/plans/
+/docs/plans/
