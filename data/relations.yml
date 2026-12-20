@@ -135,3 +135,495 @@ relations:
     dimension: routing
     description: >-
       The AIBrix policy examined in Figure 13 of LMetric switches between prefix reuse and load balancing. LMetric instead multiplies outstanding prefill work by the projected batch size and checks for hotspots.
+  - from: orca
+    to: muxserve
+    type: generalizes
+    dimension: scheduling
+    description: >-
+      Orca revisits batch membership at each iteration of a single model. MuxServe adds a decision across models, reserving token blocks and holding back decode launches when a colocated model needs room for prefill.
+  - from: muxserve
+    to: weaver
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      MuxServe colocates models and shares GPU resources between their batches. Weaver keeps weights on separate GPUs and lends memory and compute to a busy model by running some attention work on a neighbor.
+  - from: llumnix
+    to: serverlessllm
+    type: contrasts
+    dimension: memory
+    description: >-
+      Both migrate an active generation while the source continues decoding. Llumnix copies KV blocks incrementally. ServerlessLLM ships tokens and rebuilds KV on the destination to reduce network traffic.
+  - from: aibrix
+    to: gpu-mix
+    type: contrasts
+    dimension: scaling
+    description: >-
+      AIBrix profiles configurations to provision a cost effective fleet under latency targets. The ICML planner fixes the spending limit and jointly chooses replica counts and how much of each length class to send to each configuration.
+  - from: orca
+    to: punica
+    type: adapts
+    dimension: scheduling
+    description: >-
+      Orca separates request specific attention from shared projections. Punica maintains continuous batching when projections also vary by tenant, using segments of rows to apply different adapter weights.
+  - from: vllm
+    to: slora
+    type: generalizes
+    dimension: memory
+    description: >-
+      S-LoRA explicitly extends paging beyond KV state. Its shared pool can give a page released by a finished sequence to an adapter weight matrix of a different rank.
+  - from: punica
+    to: dlora
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      Punica batches separate adapter corrections across tenants. dLoRA can merge a popular adapter into the base weights when enough consecutive iterations can repay the switching cost.
+  - from: slora
+    to: toppings
+    type: contrasts
+    dimension: memory
+    description: >-
+      S-LoRA allocates pages for adapters fetched on demand. Toppings overlaps a miss with useful work by computing early adapter layers on the CPU while later groups load onto the GPU.
+  - from: punica
+    to: slora
+    type: concurrent-work
+    dimension: memory
+    description: >-
+      S-LoRA describes Punica as concurrent work on separating shared and adapter computation. It also credits an earlier Punica kernel implementation, which S-LoRA modified for noncontiguous weights and mixed ranks.
+  - from: lina
+    to: megascale-infer
+    type: contrasts
+    dimension: routing
+    description: >-
+      Lina predicts which experts a batch will need and corrects the placement after gating. MegaScale-Infer observes more stable routing during decoding and favors less frequent rebalancing there than during prefill.
+  - from: distserve
+    to: megascale-infer
+    type: contrasts
+    dimension: disaggregation
+    description: >-
+      DistServe moves KV state once between prompt and decode workers. MegaScale-Infer keeps KV on attention nodes and sends activations to expert nodes at every MoE layer, making communication overlap a recurring requirement.
+  - from: vllm
+    to: vidur
+    type: contextualizes
+    dimension: evaluation
+    description: >-
+      Vidur represents memory admission and batch scheduling separately from operator timing. It uses an instrumented vLLM backend to measure when a small timing error grows into a large queueing error near saturation.
+  - from: vllm
+    to: burstgpt
+    type: contextualizes
+    dimension: evaluation
+    description: >-
+      BurstGPT holds mean request rate fixed in an A800 replay on vLLM. Bursts change how many sequences simultaneously need KV blocks, so equal average arrival rates do not imply equal cache pressure.
+  - from: distserve
+    to: smooth-goodput
+    type: contextualizes
+    dimension: evaluation
+    description: >-
+      DistServe counts requests meeting first token and decoding latency targets. The smooth goodput study examines a disaggregated stream and asks how later slowdowns affect the time a reader spends waiting.
+  - from: andes
+    to: smooth-goodput
+    type: contrasts
+    dimension: evaluation
+    description: >-
+      Section 4.3 of the smooth goodput paper contrasts the average token delay in Andes with the largest accumulated lag behind the reading schedule. Fast tokens after a pause cannot undo time already spent waiting.
+  - from: burstgpt
+    to: tracelab
+    type: generalizes
+    dimension: evaluation
+    description: >-
+      BurstGPT measures intervals between turns in a conversation. TraceLab separates gaps caused by tool execution from those caused by a user thinking, exposing different probabilities of a prefix hit on resumption.
+  - from: xperf
+    to: tracelab
+    type: contrasts
+    dimension: evaluation
+    description: >-
+      TraceLab retains timing, lengths and cache counts while stripping raw text. XPerf captures token IDs for replay, preserving prefix identity at the cost of needing richer traces than aggregate token counts.
+  - from: xperf
+    to: agentsysbench
+    type: contrasts
+    dimension: evaluation
+    description: >-
+      XPerf can replay a tool call as a recorded duration independent of server load. AgentSysBench instruments tool and sandbox resources directly to reveal when placement changes that duration.
+  - from: xperf
+    to: agent-validation
+    type: contrasts
+    dimension: evaluation
+    description: >-
+      XPerf can force output token IDs in a modified vLLM engine. The validation study instead propagates live outputs and constrains tool choice through the serving API so replay works across engines.
+  - from: distserve
+    to: alignedserve
+    type: extends
+    dimension: scheduling
+    description: >-
+      AlignedServe builds on DistServe but places completed prompts in a holding pool. The decoder can request groups with similar histories instead of taking each request immediately.
+  - from: vidur
+    to: shadowprefill
+    type: extends
+    dimension: evaluation
+    description: >-
+      ShadowPrefill extends the Vidur simulator with model switching and background prefill. Operator profiles help estimate how much speculative prompt work fits alongside active requests.
+  - from: punica
+    to: infinilora
+    type: adapts
+    dimension: disaggregation
+    description: >-
+      InfiniLoRA adapts the segmented gather operation from Punica to a dedicated adapter service. It changes the orientation of the multiply to better fit GPU matrix instructions.
+  - from: burstgpt
+    to: downshift
+    type: adapts
+    dimension: evaluation
+    description: >-
+      Downshift takes conversation arrival times from BurstGPT but substitutes long reasoning prompts. The resulting workload puts sustained KV growth under bursty arrivals.
+  - from: vattention
+    to: prism
+    type: contrasts
+    dimension: memory
+    description: >-
+      vAttention maps GPU pages to contiguous virtual addresses to simplify attention. Prism keeps block tables and uses a common physical pool so different engines can share capacity between weights and KV.
+  - from: agentix
+    to: cokv
+    type: contrasts
+    dimension: routing
+    description: >-
+      Agentix favors local state for long calls in a program. CoKV separates page ownership from computation so the worker with less attention work can run a continuation using remote pages.
+  - from: tracelab
+    to: interlace
+    type: adapts
+    dimension: evaluation
+    description: >-
+      Interlace uses 76 tool waits from 38 TraceLab sessions in a separate workload with fixed tool tasks. This isolates how long an inactive workflow needs its cache before its next call.
+  - from: burstgpt
+    to: libra
+    type: adapts
+    dimension: evaluation
+    description: >-
+      Libra preserves the arrival pattern of a 42 minute segment of BurstGPT. Six minute goodput windows show whether adapting the partition boundary keeps up with changing prompt lengths.
+  - from: vllm
+    to: prism
+    type: generalizes
+    dimension: memory
+    description: >-
+      PagedAttention allocates blocks as a sequence grows. Prism maps each engine’s token blocks onto physical pages that can also be reclaimed for another model’s weights.
+  - from: strata
+    to: echo
+    type: contrasts
+    dimension: memory
+    description: >-
+      Strata overlaps a known prefix load with other batch work. ECHO overlaps tentative token fetches with index scoring, then retrieves missing winners once the exact ranking is known.
+  - from: strata
+    to: directkv
+    type: contrasts
+    dimension: memory
+    description: >-
+      Strata stages reusable prefix pages in GPU memory and overlaps their transfer with computation. DirectKV uses host tiles inside attention, saving staging space but relying on sufficient link bandwidth for later reads.
+  - from: orca
+    to: fastserve
+    type: extends
+    dimension: scheduling
+    description: >-
+      Orca admits new work at iteration boundaries. FastServe adds priority-based preemption at that boundary and prepares the KV state required when suspended jobs resume.
+  - from: fastserve
+    to: agentix
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      FastServe tracks the time budget of an individual generation. Agentix assigns related calls a shared estimate of service on the program’s longest observed path, so a pending branch can make progress with its siblings.
+  - from: serverlessllm
+    to: hydraserve
+    type: contrasts
+    dimension: scaling
+    description: >-
+      ServerlessLLM exploits checkpoint locality when choosing where to start a replica. HydraServe can fetch separate stages on several servers at once, trading extra workers and pipeline communication for a shorter cold start.
+  - from: mooncake
+    to: symphony
+    type: contrasts
+    dimension: memory
+    description: >-
+      Mooncake weighs prefix transfer against recomputation when routing a submitted prompt. SYMPHONY exploits an earlier typing signal to hide retrieval time at the risk of speculative transfers.
+  - from: distserve
+    to: libra
+    type: contrasts
+    dimension: disaggregation
+    description: >-
+      DistServe hands off the cache after prefill. Libra searches for a token boundary that balances predicted finish times, allowing either worker to take on some of the other phase.
+  - from: agentix
+    to: jitserve
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      Agentix estimates service already received on a program’s longest observed path. JITServe estimates the rate needed to meet the remaining deadline and groups high-priority calls by input length.
+  - from: vllm
+    to: twincore
+    type: adapts
+    dimension: memory
+    description: >-
+      TwinCore uses vLLM automatic prefix caching at a heterogeneous handoff. Matching the original GPU arithmetic can preserve the token sequence needed to reuse blocks in the destination pool.
+  - from: mooncake
+    to: evodp
+    type: contrasts
+    dimension: routing
+    description: >-
+      Mooncake estimates queue, transfer and recomputation costs at candidate workers. EvoDP adds a hard capacity test inside the receiving instance, sometimes giving up a prefix match to avoid a rank-local allocation queue.
+  - from: distserve
+    to: pd-next
+    type: contrasts
+    dimension: disaggregation
+    description: >-
+      DistServe isolates prompt and decode execution on separate workers. PD Next isolates attention but shares the routed experts, freeing space for KV pages while requiring preemption to protect decode.
+  - from: sglang
+    to: cokv
+    type: generalizes
+    dimension: memory
+    description: >-
+      SGLang’s radix tree finds a reusable prefix in an engine. CoKV distributes ownership of that prefix across ranks and gathers pages at a chosen executor, separating request placement from persistent storage.
+  - from: orca
+    to: chronoserve
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      Orca revisits membership after each model pass. ChronoServe keeps block-diffusion transitions on the GPU for several passes, reducing synchronization but delaying admission until an interval boundary.
+  - from: fastserve
+    to: bolt-kv
+    type: contrasts
+    dimension: memory
+    description: >-
+      FastServe hides swap time by starting transfers while another job computes. BOLT-KV bounds each background submission because an early bulk copy can still delay a foreground transfer on a confidential GPU.
+  - from: symphony
+    to: interlace
+    type: contrasts
+    dimension: memory
+    description: >-
+      SYMPHONY uses an early hint to move a likely returning session closer to the GPU. Interlace uses a workflow end event to reclaim host pages after other owners and transfers drain.
+  - from: vllm
+    to: kvstripe
+    type: adapts
+    dimension: scheduling
+    description: >-
+      PagedAttention supplies the block mapping for noncontiguous histories. KVStripe retains the worker’s native mapping and partitions each history into a variable number of parallel read tasks before reducing the partial outputs.
+  - from: vllm
+    to: downshift
+    type: extends
+    dimension: memory
+    description: >-
+      PagedAttention can swap or recompute a preempted sequence when blocks run out. Downshift keeps the block allocator and adds a chance to free blocks while other sequences keep decoding.
+  - from: mooncake
+    to: core-app
+    type: contrasts
+    dimension: memory
+    description: >-
+      Mooncake lets frequently read prefixes spread across workers. CoRE uses a directory to reclaim redundant copies first, trading some local hits for more distinct reachable prefixes.
+  - from: distserve
+    to: unifiedsparse
+    type: contrasts
+    dimension: disaggregation
+    description: >-
+      DistServe can colocate pipeline stages so the decoder pulls a completed prompt over NVLink. UnifiedSparse keeps that link busy throughout decoding, using spare prefill memory in exchange for repeated sparse reads.
+  - from: sarathi-serve
+    to: tilekv
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      Sarathi-Serve limits prompt chunks with a token budget after reserving decode slots. TileKV also estimates the cost of reading previous tokens, so two equally sized chunks can receive different admission decisions.
+  - from: vllm
+    to: stint
+    type: extends
+    dimension: scheduling
+    description: >-
+      PagedAttention can save a preempted sequence on the CPU and restore its blocks. Stint adds age-based readmission and temporary protection so that a restore yields new tokens before another eviction.
+  - from: specinfer
+    to: callo
+    type: contrasts
+    dimension: decoding
+    description: >-
+      SpecInfer verifies a tree of proposals from smaller models. Callo verifies a single continuation drafted by the target model with stale history, trading extra model storage for dependence on cache repair time.
+  - from: sarathi-serve
+    to: shadowprefill
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      Sarathi-Serve spends remaining iteration capacity on waiting prompts. ShadowPrefill defers to those prompts, then uses spare time to process a speculative prefix on a different model.
+  - from: sglang
+    to: fairway
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      SGLang prioritizes long prefix matches before their pages disappear. Fairway weighs the work left after a match and merges that ranking with arrival order to limit how long misses wait.
+  - from: gimbal
+    to: albus
+    type: contrasts
+    dimension: routing
+    description: >-
+      Gimbal uses the source of token traffic to place experts closer to demand. Albus also lets locality change which experts the gate selects, exchanging potential output changes for fewer remote destinations.
+  - from: aibrix
+    to: episod
+    type: contrasts
+    dimension: routing
+    description: >-
+      AIBrix can route using reported prefix matches. Episod avoids tracking block residency by hashing session or prefix keys, so a local eviction can silently turn a repeat route into a miss.
+  - from: megascale-infer
+    to: afore
+    type: contrasts
+    dimension: disaggregation
+    description: >-
+      MegaScale-Infer pipelines microbatches across separate attention and feed-forward workers to overlap communication and compute. AFORE uses the gap before feed-forward execution to move expert weights according to already known gate decisions.
+  - from: distserve
+    to: sara
+    type: contrasts
+    dimension: scaling
+    description: >-
+      DistServe simulates parallelism and placement plans to maximize requests per GPU under latency targets. SARA uses queue estimates to buy both device capacity and link bandwidth under a single spending limit.
+  - from: splitwise
+    to: calibrate-then-route
+    type: contrasts
+    dimension: routing
+    description: >-
+      Splitwise assigns both workers at admission using queued tokens. Calibrate Then Route also commits to both destinations early but prices predicted work and post-admission cache pressure against measured service times.
+  - from: heteroscale
+    to: vertumnus
+    type: contrasts
+    dimension: scaling
+    description: >-
+      HeteroScale changes both phase pools at a profiled ratio. Vertumnus holds the phase budgets fixed and regroups prefill GPUs to trade single-prompt latency against concurrency.
+  - from: aibrix
+    to: gimbal
+    type: contrasts
+    dimension: routing
+    description: >-
+      AIBrix can send a request to the replica with the least KV usage. Gimbal combines that signal with pending token work and pressure on the underlying experts, at the cost of collecting finer-grained feedback.
+  - from: orca
+    to: alignedserve
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      Orca admits requests in arrival order and separates attention over different histories. AlignedServe changes which histories run together to reduce disparities in attention time, at the cost of staging more candidates.
+  - from: cachegen
+    to: kvserve
+    type: contrasts
+    dimension: memory
+    description: >-
+      CacheGen selects among pre-encoded chunks as bandwidth changes. KVServe also prices live encoding and decoding and uses observed timing errors to choose a transfer profile for new KV.
+  - from: slora
+    to: infinilora
+    type: contrasts
+    dimension: disaggregation
+    description: >-
+      S-LoRA manages adapter weights and KV storage together on the serving GPUs. InfiniLoRA gives adapters separate GPUs, exchanging activation traffic at each adapted layer for independently provisioned adapter memory.
+  - from: adaptive-speculation
+    to: specinfer
+    type: contrasts
+    dimension: decoding
+    description: >-
+      Adaptive speculation chooses the depth of one draft from batch occupancy. SpecInfer verifies several branches together, trading extra candidate nodes for a chance to follow another continuation after a mismatch.
+  - from: orca
+    to: fastgen
+    type: extends
+    dimension: scheduling
+    description: >-
+      Orca admits new prompts alongside running decodes at iteration boundaries. SplitFuse lets only part of a prompt join, carrying the rest to later iterations to control forward pass size.
+  - from: orca
+    to: andes
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      Orca fills available slots in arrival order. Andes can pause a stream with surplus tokens to serve one that would otherwise fall behind its consumption timeline.
+  - from: orca
+    to: vtc
+    type: adapts
+    dimension: scheduling
+    description: >-
+      VTC uses continuous batching's iteration boundary to charge output tokens to each client. Admission then favors the least served waiting client in place of Orca's global arrival order.
+  - from: parrot
+    to: sglang
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      Parrot links calls through unresolved Semantic Variables and can plan their placement in advance. SGLang's radix scheduler favors waiting prompts whose concrete token paths already have cached state.
+  - from: andes
+    to: qlm
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      Andes estimates the effect of a pause on token consumption. QLM estimates which queued groups will miss a deadline and can evict active batch work or change the model to free capacity.
+  - from: orca
+    to: ltr
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      Orca admits waiting requests in arrival order. The ranking scheduler favors predicted short outputs, then temporarily promotes repeatedly skipped jobs to limit starvation.
+  - from: sarathi-serve
+    to: slos-serve
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      Sarathi-Serve reserves room for active decodes in the next batch. SLOs-Serve uses different decode targets to estimate the cumulative prompt budget over several deadlines before admitting work.
+  - from: orca
+    to: bucketserve
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      Orca batches token rows across different sequence lengths and separates attention per request. BucketServe narrows the length range before dispatch to reduce padding at the risk of waiting for a batch.
+  - from: sarathi-serve
+    to: slai
+    type: extends
+    dimension: scheduling
+    description: >-
+      SLAI retains Sarathi-Serve's prompt chunks and token budget but uses per-stream deadlines to decide which decodes must advance before allocating prompt slots.
+  - from: prompt-cache
+    to: sglang
+    type: contrasts
+    dimension: memory
+    description: >-
+      Prompt Cache assigns fixed positions to declared modules, allowing reuse across gaps. SGLang discovers matching token prefixes without declarations but stops reuse where the token paths diverge.
+  - from: vllm
+    to: cachedattention
+    type: contrasts
+    dimension: memory
+    description: >-
+      PagedAttention can release GPU blocks and recompute a displaced sequence from tokens. CachedAttention keeps conversation state outside the GPU and uses queue order to bring it back layer by layer, trading storage traffic for less replay.
+  - from: splitwise
+    to: memserve
+    type: generalizes
+    dimension: memory
+    description: >-
+      Splitwise moves a request's state from prompt to decode workers. MemServe makes stored blocks addressable beyond that handoff so a later request can recover them across instances.
+  - from: cachedattention
+    to: impress
+    type: contrasts
+    dimension: memory
+    description: >-
+      CachedAttention stages history according to execution order and overlaps full layer transfers with compute. IMPRESS uses query-dependent head agreement to avoid transferring less relevant positions at all.
+  - from: vllm
+    to: vattention
+    type: contrasts
+    dimension: memory
+    description: >-
+      PagedAttention translates logical KV blocks in the attention kernel. vAttention reserves contiguous virtual ranges and maps physical pages as needed, trading explicit kernel lookups for mapping overhead.
+  - from: vllm
+    to: pensieve
+    type: adapts
+    dimension: memory
+    description: >-
+      Pensieve adapts paged history to follow-up prompts with multiple query tokens. It implements this in a fused PyTorch attention kernel so the new turn can run in parallel over scattered cache blocks.
+  - from: cachedattention
+    to: hcache
+    type: contrasts
+    dimension: memory
+    description: >-
+      CachedAttention preloads saved KV tensors layer by layer. HCache pipelines the transfer of hidden states with key and value projections, reducing traffic when hidden states are smaller than the pair.
+  - from: prompt-cache
+    to: cacheblend
+    type: contrasts
+    dimension: memory
+    description: >-
+      Prompt Cache reuses modules in declared position ranges. CacheBlend selectively updates cached tokens after passages are combined, trading computation for attention across passage boundaries.
+  - from: sglang
+    to: kvcache-wild
+    type: contrasts
+    dimension: memory
+    description: >-
+      SGLang uses recency among radix-tree leaves to preserve shared paths. The cloud study scores blocks by workload-specific reuse probability and favors earlier prefix positions on a tie.
+  - from: sglang
+    to: ragcache
+    type: contrasts
+    dimension: memory
+    description: >-
+      SGLang searches cached token paths for an incoming prompt. RAGCache keys its tree by ordered documents and revisits the path during retrieval, sacrificing speculative work whenever the document order changes.

@@ -1,18 +1,73 @@
+acompany:
+  name: Acompany Co., Ltd.
+  short_name: Acompany
+  initials: AC
+  accent: '#266ac1'
 alibaba:
   name: Alibaba Group
   short_name: Alibaba
   initials: Ali
   accent: '#ee781c'
-bytedance-seed:
-  name: ByteDance Seed
-  short_name: ByteDance Seed
-  initials: Seed
-  accent: '#1d62bf'
+alibaba-cloud:
+  name: Alibaba Cloud
+  short_name: Alibaba Cloud
+  initials: AliC
+  accent: '#e85c00'
+apiphany:
+  name: Apiphany
+  short_name: Apiphany
+  initials: API
+  accent: '#6f53a2'
+beihang:
+  name: Beihang University
+  short_name: Beihang
+  initials: BUAA
+  accent: '#135296'
+binjiang-ibds:
+  name: Hangzhou High-Tech Zone (Binjiang) Institute of Blockchain and Data Security
+  short_name: Binjiang IBDS
+  initials: IBDS
+  accent: '#3a6074'
+bit:
+  name: Beijing Institute of Technology
+  short_name: BIT
+  initials: BIT
+  accent: '#174987'
 bytedance:
   name: ByteDance
   short_name: ByteDance
   initials: BD
   accent: '#147dbe'
+bytedance-seed:
+  name: ByteDance Seed
+  short_name: ByteDance Seed
+  initials: Seed
+  accent: '#1d62bf'
+cambridge:
+  name: University of Cambridge
+  short_name: Cambridge
+  initials: Cam
+  accent: '#9d2b31'
+centml:
+  name: CentML Inc.
+  short_name: CentML
+  initials: CML
+  accent: '#19745e'
+cisco:
+  name: Cisco Systems
+  short_name: Cisco
+  initials: CS
+  accent: '#0072a4'
+cisco-research:
+  name: Cisco Research
+  short_name: Cisco Research
+  initials: CR
+  accent: '#0077ac'
+cityu-hk:
+  name: City University of Hong Kong
+  short_name: CityU HK
+  initials: CityU
+  accent: '#a02a64'
 cmu:
   name: Carnegie Mellon University
   short_name: CMU
@@ -23,11 +78,41 @@ cu-boulder:
   short_name: CU Boulder
   initials: CU
   accent: '#b69c60'
+cuhk:
+  name: The Chinese University of Hong Kong
+  short_name: CUHK
+  initials: CUHK
+  accent: '#773783'
+cuhk-shenzhen:
+  name: The Chinese University of Hong Kong, Shenzhen
+  short_name: CUHK Shenzhen
+  initials: CUHKS
+  accent: '#7c387a'
 daocloud:
   name: DaoCloud
   short_name: DaoCloud
   initials: Dao
   accent: '#3866ae'
+duke:
+  name: Duke University
+  short_name: Duke
+  initials: DU
+  accent: '#003087'
+edinburgh:
+  name: University of Edinburgh
+  short_name: Edinburgh
+  initials: UoE
+  accent: '#28436f'
+epfl:
+  name: École polytechnique fédérale de Lausanne
+  short_name: EPFL
+  initials: EPFL
+  accent: '#dc1920'
+eth-zurich:
+  name: ETH Zürich
+  short_name: ETH Zürich
+  initials: ETH
+  accent: '#22589e'
 friendliai:
   name: FriendliAI
   short_name: FriendliAI
@@ -38,41 +123,181 @@ georgia-tech:
   short_name: Georgia Tech
   initials: GT
   accent: '#b19353'
+google:
+  name: Google
+  short_name: Google
+  initials: G
+  accent: '#4285f4'
+google-deepmind:
+  name: Google DeepMind
+  short_name: DeepMind
+  initials: GDM
+  accent: '#4360d2'
+guizhou:
+  name: Guizhou University
+  short_name: Guizhou
+  initials: GZU
+  accent: '#218960'
+harvard:
+  name: Harvard University
+  short_name: Harvard
+  initials: HU
+  accent: '#a51c30'
+hit-sz:
+  name: Harbin Institute of Technology, Shenzhen
+  short_name: HIT Shenzhen
+  initials: HITSZ
+  accent: '#104859'
+hkbu:
+  name: Hong Kong Baptist University
+  short_name: HKBU
+  initials: HKBU
+  accent: '#135299'
+hkrc:
+  name: HKRC
+  short_name: HKRC
+  initials: HKRC
+  accent: '#825995'
+hkust:
+  name: The Hong Kong University of Science and Technology
+  short_name: HKUST
+  initials: HKUST
+  accent: '#003366'
+hkust-gz:
+  name: The Hong Kong University of Science and Technology (Guangzhou)
+  short_name: HKUST GZ
+  initials: HKGZ
+  accent: '#005e8b'
+huawei:
+  name: Huawei Technologies Co., Ltd.
+  short_name: Huawei
+  initials: HW
+  accent: '#cf0a2c'
+huawei-cloud:
+  name: Huawei Cloud
+  short_name: Huawei Cloud
+  initials: HC
+  accent: '#cc1728'
+hust:
+  name: Huazhong University of Science and Technology
+  short_name: HUST
+  initials: HUST
+  accent: '#284687'
+iai-hfnl:
+  name: Institute of Artificial Intelligence, Hefei Comprehensive National Science Center
+  short_name: IAI Hefei
+  initials: IAI
+  accent: '#2e5797'
+ibm-research:
+  name: IBM Research
+  short_name: IBM Research
+  initials: IBM
+  accent: '#0f62fe'
+ict-cas:
+  name: Institute of Computing Technology, Chinese Academy of Sciences
+  short_name: ICT CAS
+  initials: ICT
+  accent: '#265590'
+iisc:
+  name: Indian Institute of Science
+  short_name: IISc
+  initials: IISc
+  accent: '#883748'
 independent:
   name: Independent Researcher
   short_name: Independent
   initials: Ind
   accent: '#63849e'
+intel:
+  name: Intel
+  short_name: Intel
+  initials: IN
+  accent: '#0068b5'
+lmsys:
+  name: LMSYS
+  short_name: LMSYS
+  initials: LMSYS
+  accent: '#33769c'
+meituan:
+  name: Meituan
+  short_name: Meituan
+  initials: MT
+  accent: '#dd9c06'
+melbourne:
+  name: The University of Melbourne
+  short_name: Melbourne
+  initials: UoM
+  accent: '#094183'
 michigan:
   name: University of Michigan
   short_name: Michigan
   initials: UM
   accent: '#1a4986'
-microsoft-research-india:
-  name: Microsoft Research India
-  short_name: MSR India
-  initials: MSRI
-  accent: '#43945d'
 microsoft:
   name: Microsoft
   short_name: Microsoft
   initials: MS
   accent: '#2475d4'
+microsoft-azure:
+  name: Microsoft Azure
+  short_name: Azure
+  initials: AZ
+  accent: '#0078d4'
+microsoft-azure-research:
+  name: Microsoft Azure Research
+  short_name: Azure Research
+  initials: AZR
+  accent: '#146ebe'
+microsoft-research:
+  name: Microsoft Research
+  short_name: MSR
+  initials: MSR
+  accent: '#2378c6'
+microsoft-research-india:
+  name: Microsoft Research India
+  short_name: MSR India
+  initials: MSRI
+  accent: '#43945d'
 mit:
   name: Massachusetts Institute of Technology
   short_name: MIT
   initials: MIT
   accent: '#ac263e'
+monash:
+  name: Monash University
+  short_name: Monash
+  initials: MU
+  accent: '#006dae'
 moonshot:
   name: Moonshot AI
   short_name: Moonshot AI
   initials: Moon
   accent: '#23355c'
+nju:
+  name: Nanjing University
+  short_name: NJU
+  initials: NJU
+  accent: '#6a005f'
 northeastern:
   name: Northeastern University
   short_name: Northeastern
   initials: NEU
   accent: '#d82b31'
+not-listed:
+  name: Affiliation not listed
+  short_name: Not listed
+  initials: N/A
+  accent: '#696e76'
+novita:
+  name: Novita AI
+  short_name: Novita AI
+  initials: Nov
+  accent: '#2857bb'
+ntu-sg:
+  name: Nanyang Technological University
+  short_name: NTU Singapore
+  initials: NTU
+  accent: '#a72136'
 nus:
   name: National University of Singapore
   short_name: NUS
@@ -83,21 +308,81 @@ nvidia:
   short_name: NVIDIA
   initials: NV
   accent: '#72a725'
+nyu:
+  name: New York University
+  short_name: NYU
+  initials: NYU
+  accent: '#57068c'
 pku:
   name: Peking University
   short_name: PKU
   initials: PKU
   accent: '#b42d39'
+purdue:
+  name: Purdue University
+  short_name: Purdue
+  initials: PU
+  accent: '#a08148'
+rank-computing:
+  name: Rank Computing
+  short_name: Rank Computing
+  initials: Rank
+  accent: '#3853ac'
+red-hat-ai:
+  name: Red Hat AI
+  short_name: Red Hat AI
+  initials: RH
+  accent: '#c52535'
+rice:
+  name: Rice University
+  short_name: Rice
+  initials: Rice
+  accent: '#00205b'
+sea-ai-lab:
+  name: Sea AI Lab
+  short_name: Sea AI Lab
+  initials: SAIL
+  accent: '#1375b5'
+shanghai-ai-lab:
+  name: Shanghai Artificial Intelligence Laboratory
+  short_name: Shanghai AI Lab
+  initials: SHLab
+  accent: '#1d5690'
+siat:
+  name: Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences
+  short_name: SIAT
+  initials: SIAT
+  accent: '#0b6dad'
 sjtu:
   name: Shanghai Jiao Tong University
   short_name: SJTU
   initials: SJTU
   accent: '#bf3426'
+smu:
+  name: Singapore Management University
+  short_name: SMU
+  initials: SMU
+  accent: '#151c55'
+snowflake:
+  name: Snowflake
+  short_name: Snowflake
+  initials: SF
+  accent: '#29a8da'
+snowflake-ai-research:
+  name: Snowflake AI Research
+  short_name: Snowflake AI
+  initials: SFAI
+  accent: '#218cc3'
 snu:
   name: Seoul National University
   short_name: SNU
   initials: SNU
   accent: '#3861b6'
+sribd:
+  name: Shenzhen Research Institute of Big Data
+  short_name: SRIBD
+  initials: SRIBD
+  accent: '#306cb3'
 stanford:
   name: Stanford University
   short_name: Stanford
@@ -108,11 +393,41 @@ stepfun:
   short_name: StepFun
   initials: Step
   accent: '#1575e6'
+stevens:
+  name: Stevens Institute of Technology
+  short_name: Stevens
+  initials: SIT
+  accent: '#a32638'
+sustech:
+  name: Southern University of Science and Technology
+  short_name: SUSTech
+  initials: SUST
+  accent: '#e47625'
+sysu:
+  name: Sun Yat-Sen University
+  short_name: SYSU
+  initials: SYSU
+  accent: '#006633'
 tamu:
   name: Texas A&M University
   short_name: Texas A&M
   initials: TAMU
   accent: '#65242e'
+teleai:
+  name: TeleAI, China Telecom
+  short_name: TeleAI
+  initials: TAI
+  accent: '#1772af'
+tencent:
+  name: Tencent
+  short_name: Tencent
+  initials: TC
+  accent: '#1755c0'
+toronto:
+  name: University of Toronto
+  short_name: Toronto
+  initials: UofT
+  accent: '#243b70'
 tsinghua:
   name: Tsinghua University
   short_name: Tsinghua
@@ -123,11 +438,26 @@ uc-berkeley:
   short_name: Berkeley
   initials: UCB
   accent: '#d9a338'
+uc-irvine:
+  name: University of California, Irvine
+  short_name: UC Irvine
+  initials: UCI
+  accent: '#006e99'
+ucas:
+  name: University of Chinese Academy of Sciences
+  short_name: UCAS
+  initials: UCAS
+  accent: '#125197'
 uchicago:
   name: University of Chicago
   short_name: UChicago
   initials: UChi
   accent: '#902746'
+ucla:
+  name: University of California, Los Angeles
+  short_name: UCLA
+  initials: UCLA
+  accent: '#2774ae'
 ucsd:
   name: University of California San Diego
   short_name: UCSD
@@ -138,8 +468,73 @@ uiuc:
   short_name: UIUC
   initials: UIUC
   accent: '#ff7331'
+usm:
+  name: Universiti Sains Malaysia
+  short_name: USM
+  initials: USM
+  accent: '#592b79'
+ustc:
+  name: University of Science and Technology of China
+  short_name: USTC
+  initials: USTC
+  accent: '#004b99'
+ut-austin:
+  name: The University of Texas at Austin
+  short_name: UT Austin
+  initials: UT
+  accent: '#bf5700'
+uva:
+  name: University of Virginia
+  short_name: UVA
+  initials: UVA
+  accent: '#223863'
+uw-madison:
+  name: University of Wisconsin–Madison
+  short_name: UW Madison
+  initials: UW
+  accent: '#c5050c'
+vector:
+  name: Vector Institute
+  short_name: Vector
+  initials: VI
+  accent: '#3652a9'
+vizuara:
+  name: Vizuara
+  short_name: Vizuara
+  initials: VZ
+  accent: '#714c9a'
 washington:
   name: University of Washington
   short_name: UW
   initials: UW
   accent: '#674495'
+wuhan:
+  name: Wuhan University
+  short_name: WHU
+  initials: WHU
+  accent: '#086857'
+wuhan-tech:
+  name: Wuhan University of Technology
+  short_name: WHUT
+  initials: WHUT
+  accent: '#225c8a'
+yale:
+  name: Yale University
+  short_name: Yale
+  initials: YU
+  accent: '#00356b'
+yonsei:
+  name: Yonsei University
+  short_name: Yonsei
+  initials: YU
+  accent: '#003876'
+zj-bigdata:
+  name: Zhejiang Key Laboratory of Big Data Intelligent Computing
+  short_name: Zhejiang Big Data Lab
+  initials: ZJBD
+  accent: '#295d8e'
+zju:
+  name: Zhejiang University
+  short_name: ZJU
+  initials: ZJU
+  accent: '#14518b'
