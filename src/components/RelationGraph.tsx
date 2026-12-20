@@ -88,7 +88,22 @@ export function RelationGraph({ papers, relations, selectedPaperId }: RelationGr
 
   const boxes: { x: number, y: number, w: number, h: number }[] = []
   function fit() {
-    graphRef.current?.zoomToFit(0, Math.min(80, size.width / 7))
+    if (papers.length > 30 && size.width > 100) {
+      // Use spare space on the long axis before choosing which labels will fit.
+      const points = graphData.nodes
+      const xs = points.map(p => p.x ?? 0)
+      const ys = points.map(p => p.y ?? 0)
+      const spanX = Math.max(...xs) - Math.min(...xs)
+      const spanY = Math.max(...ys) - Math.min(...ys)
+      if (spanX && spanY) {
+        const stretch = Math.sqrt(((size.width - 100) / (size.height - 100)) / (spanX / spanY))
+        for (const node of points) {
+          node.x = (node.x ?? 0) * stretch
+          node.y = (node.y ?? 0) / stretch
+        }
+      }
+    }
+    graphRef.current?.zoomToFit(0, papers.length > 30 ? Math.min(56, size.width / 9) : Math.min(80, size.width / 7))
   }
   useEffect(() => {
     const frame = requestAnimationFrame(fit)
@@ -110,6 +125,7 @@ export function RelationGraph({ papers, relations, selectedPaperId }: RelationGr
         }}
         onRenderFramePre={() => {
           boxes.length = 0
+          boxes.push({ x: size.width - 58, y: 32, w: 55, h: 28 })
           for (const n of graphData.nodes) {
             const point = graphRef.current?.graph2ScreenCoords(n.x ?? 0, n.y ?? 0)
             if (point) boxes.push({ ...point, w: 8, h: 8 })
@@ -118,7 +134,8 @@ export function RelationGraph({ papers, relations, selectedPaperId }: RelationGr
         nodeCanvasObject={(node: unknown, context: CanvasRenderingContext2D, globalScale: number) => {
           const graphNode = node as GraphNode
           const selected = graphNode.id === selectedPaperId
-          const radius = (selected ? 8 : 6) / globalScale
+          const compact = papers.length > 30 && globalScale < 0.75
+          const radius = (selected ? 8 : compact ? Math.min(6, 3.6 + graphNode.degree / 2) : 6) / globalScale
           context.beginPath()
           context.arc(graphNode.x ?? 0, graphNode.y ?? 0, radius, 0, Math.PI * 2)
           context.fillStyle = selected ? '#b34d38' : '#255cc3'
@@ -127,7 +144,7 @@ export function RelationGraph({ papers, relations, selectedPaperId }: RelationGr
           context.strokeStyle = selected ? '#111814' : '#f1f6ff'
           context.stroke()
 
-          if (!selected && papers.length > 30 && globalScale < 0.75 && graphNode.degree < 5) return
+          if (!selected && compact && graphNode.degree < 2) return
           const x = graphNode.x ?? 0
           const y = graphNode.y ?? 0
           const center = graphRef.current?.graph2ScreenCoords(x, y)
