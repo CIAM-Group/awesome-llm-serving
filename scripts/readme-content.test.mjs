@@ -58,6 +58,12 @@ describe('README paper directory', () => {
     expect(paper.title).toBe('A <script> & B | C\nnext')
   })
 
+  it('keeps the conference edition in the acceptance month', () => {
+    const output = renderPaperDirectory([makePaper('Cadence', '2026-12-01', { venue: 'ICLR 2027' })])
+    expect(output).toContain('2026.12 · 1 paper')
+    expect(output).toContain('| ICLR 2027 |')
+  })
+
   it('handles an empty collection', () => {
     expect(renderPaperDirectory([])).toBe('No papers have been added yet.')
   })

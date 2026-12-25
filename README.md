@@ -21,32 +21,51 @@ Open a month to browse. The latest month is expanded.
 ### 2026
 
 <details open>
-<summary><strong>2026.12 · 13 papers</strong></summary>
+<summary><strong>2026.12 · 31 papers</strong></summary>
 
 | Paper | Publication | Links |
 | :--- | :--- | :--- |
+| <a href="https://arxiv.org/pdf/2612.16088v1">Alcor: CPU-Assisted Hot-Expert Load Balancing for Distributed MoE Inference</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.16088v1) · [Note](content/papers/alcor/index.md) |
+| <a href="https://arxiv.org/pdf/2612.38356v1">Atrium: Toward Oracle-Level KV Cache Management</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.38356v1) · [Note](content/papers/atrium/index.md) |
 | <a href="https://arxiv.org/pdf/2612.22447">BOLT-KV: Rethinking KV Movement in Confidential LLM Serving</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.22447) · [Note](content/papers/bolt-kv/index.md) |
+| <a href="https://arxiv.org/pdf/2612.04294v1">Cadence: Regulating the Speculation Externality in LLM Serving</a> | ICLR 2027 | [Paper PDF](https://arxiv.org/pdf/2612.04294v1) · [Note](content/papers/cadence/index.md) |
+| <a href="https://arxiv.org/pdf/2612.39729v1">Characterizing and Optimizing LLM Serving on Chiplet GPUs</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.39729v1) · [Note](content/papers/chiplet-gpus/index.md) |
 | <a href="https://arxiv.org/pdf/2612.21600">ChronoServe: High-Throughput Serving for Block-Diffusion Large Language Models</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.21600) · [Note](content/papers/chronoserve/index.md) |
 | <a href="https://arxiv.org/pdf/2612.23532">CoKV: Accelerating Multi-Agent Serving with KV Page Ownership</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.23532) · [Note](content/papers/cokv/index.md) |
 | <a href="https://arxiv.org/pdf/2612.28004v1">Harvest Early, Cool Late: Thermal-Aware LLM Co-Serving for Tool-Calling Agents on Fanless Devices</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.28004v1) · [Note](content/papers/coolfill/index.md) |
+| <a href="https://arxiv.org/pdf/2612.33453v1">CoordFlow: Taming PCIe Contention Collapse via Time-Shared Link Scheduling for LLM Serving</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.33453v1) · [Note](content/papers/coordflow/index.md) |
 | <a href="https://arxiv.org/pdf/2612.16206v1">Coordinated KV Cache Residency and Adaptive Prefix Eviction for Agentic LLM Serving</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.16206v1) · [Note](content/papers/core-app/index.md) |
 | <a href="https://arxiv.org/pdf/2612.18060v1">Downshift: Workload-Adaptive LLM Serving with Dynamic KV Precision</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.18060v1) · [Note](content/papers/downshift/index.md) |
+| <a href="https://arxiv.org/pdf/2612.28002v1">What Tokens per Second Hides: Load, Energy, and Goodput in LLM Serving on a Consumer GPU</a> | AIPerf 2027 | [Paper PDF](https://arxiv.org/pdf/2612.28002v1) · [Note](content/papers/energy-goodput/index.md) |
 | <a href="https://arxiv.org/pdf/2612.26085">EvoDP: Capacity- and Prefix-Aware Decode Rank Scheduling for Disaggregated LLM Serving</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.26085) · [Note](content/papers/evodp/index.md) |
 | <a href="https://arxiv.org/pdf/2612.20381">Interlace: Reclaiming Host KV Cache for LLM Agent Workflows</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.20381) · [Note](content/papers/interlace/index.md) |
 | <a href="https://arxiv.org/pdf/2612.20395">KVStripe: Load-Balanced Execution of Decode Attention in LLM Serving</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.20395) · [Note](content/papers/kvstripe/index.md) |
+| <a href="https://arxiv.org/pdf/2612.33167v1">Model as Inference Advisor: Leveraging LLM Semantics for Agentic KV Cache Scheduling</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.33167v1) · [Note](content/papers/mia/index.md) |
+| <a href="https://arxiv.org/pdf/2612.37069v1">Beyond Token Balance: Chasing the Drifting Optimum of Expert Placement in MoE Serving</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.37069v1) · [Note](content/papers/moeving/index.md) · [Code](https://github.com/myonie-git/moeving) |
+| <a href="https://arxiv.org/pdf/2612.31797v1">ORAS: Opportunistic Runahead for Memory-Constrained Agent Serving</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.31797v1) · [Note](content/papers/oras/index.md) |
+| <a href="https://arxiv.org/pdf/2612.31105v1">Padding-Aware Adaptive Speculative Decoding for Efficient Deterministic LLM Serving</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.31105v1) · [Note](content/papers/padding-aware/index.md) |
 | <a href="https://arxiv.org/pdf/2612.26609">PD Next: Reconciling Prefill and Decode for High-Goodput Sparse-Attention MoE Serving</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.26609) · [Note](content/papers/pd-next/index.md) |
+| <a href="https://arxiv.org/pdf/2612.31839v1">Portix: Efficient LLM Inference Rescheduling via Progressive KV Cache Migration</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.31839v1) · [Note](content/papers/portix/index.md) |
+| <a href="https://arxiv.org/pdf/2612.35957v1">When Power Is the Limit: Power-Aware Planning for LLM Training and Serving on AMD Instinct GPUs</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.35957v1) · [Note](content/papers/power-planning/index.md) |
+| <a href="https://arxiv.org/pdf/2612.32713v1">RackRelay: Dynamic, High-Density Multi-LLM Serving on Rack-Scale GPUs</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.32713v1) · [Note](content/papers/rackrelay/index.md) |
+| <a href="https://arxiv.org/pdf/2612.38927v1">Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.38927v1) · [Note](content/papers/rampmeter/index.md) |
+| <a href="https://arxiv.org/pdf/2612.35240v1">StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.35240v1) · [Note](content/papers/starinfer/index.md) |
+| <a href="https://arxiv.org/pdf/2612.32187v1">Sublet: Online LLM Replica Placement over Revocable GPU Leases</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.32187v1) · [Note](content/papers/sublet/index.md) · [Code](https://github.com/yebof/sublet) |
 | <a href="https://arxiv.org/pdf/2612.12029v1">Rearchitecting the KV Cache for On-CPU LLM Serving</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.12029v1) · [Note](content/papers/tilekv/index.md) · [Code](https://github.com/GyuyeongKim/TileKV-public) |
 | <a href="https://arxiv.org/pdf/2612.28716">TwinCore: Native-Exact Heterogeneous CPU-GPU Serving for Memory-Constrained MoE Models</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.28716) · [Note](content/papers/twincore/index.md) |
 | <a href="https://arxiv.org/pdf/2612.15197v2">UnifiedSparse: Cross-Phase KV Pooling for Disaggregated Sparse LLM Serving</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.15197v2) · [Note](content/papers/unifiedsparse/index.md) |
+| <a href="https://arxiv.org/pdf/2612.11374v1">Estimating the Energy of LLM Inference Services on Unmeasured GPUs</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.11374v1) · [Note](content/papers/wattgpuplus/index.md) · [Code](https://github.com/maufadel/wattgpuplus) |
+| <a href="https://arxiv.org/pdf/2612.34404v1">ZipBack: Agentic LLM Serving with Lossless KV Compression and Write-Back</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.34404v1) · [Note](content/papers/zipback/index.md) |
 
 </details>
 
 <details>
-<summary><strong>2026.11 · 5 papers</strong></summary>
+<summary><strong>2026.11 · 6 papers</strong></summary>
 
 | Paper | Publication | Links |
 | :--- | :--- | :--- |
 | <a href="https://arxiv.org/pdf/2611.25905">Validation-driven Deployment of LLM Inference Platforms for Agentic Workloads</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2611.25905) · [Note](content/papers/agent-validation/index.md) |
+| <a href="https://arxiv.org/pdf/2612.30744v1">Caesura: SLO-Aware Prefill Scheduling with Release-Aware Rollout for Bursty Traffic</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.30744v1) · [Note](content/papers/caesura/index.md) · [Code](https://github.com/Shawnpider/caesura-serving) |
 | <a href="https://arxiv.org/pdf/2611.18459v1">Callo: Serving Cache-Miss Requests with Speculative Decoding on Invalidated KV under Prefill-Decode Disaggregation</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2611.18459v1) · [Note](content/papers/callo/index.md) |
 | <a href="https://arxiv.org/pdf/2611.02082v1">Fairway: Load-Aware KV Cache Reuse for LLM Prefill Scheduling</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2611.02082v1) · [Note](content/papers/fairway/index.md) |
 | <a href="https://arxiv.org/pdf/2611.13176v1">SHADOWPREFILL: Keeping Your Next Model Warm for Per-Step Model Routing in Agentic LLM Serving</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2611.13176v1) · [Note](content/papers/shadowprefill/index.md) |
@@ -78,12 +97,13 @@ Open a month to browse. The latest month is expanded.
 </details>
 
 <details>
-<summary><strong>2026.08 · 2 papers</strong></summary>
+<summary><strong>2026.08 · 3 papers</strong></summary>
 
 | Paper | Publication | Links |
 | :--- | :--- | :--- |
 | <a href="https://arxiv.org/pdf/2608.15127">From LLM Inference to Agentic Workloads: Characterization and Implications for Serving Systems</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2608.15127) · [Note](content/papers/agentsysbench/index.md) · [Code](https://github.com/open-agent-infra/agent-sys-bench) |
 | <a href="https://arxiv.org/pdf/2608.16157v1">FreeToken: Efficient Edge-Native MoE Serving with Bandwidth-Adaptive Execution</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2608.16157v1) · [Note](content/papers/freetoken/index.md) · [Code](https://github.com/FlashML-org/FreeToken) |
+| <a href="https://arxiv.org/pdf/2612.13719v1">MoEWeaver: Efficient and Accurate MoE Inference on Resource-Constrained Devices</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.13719v1) · [Note](content/papers/moeweaver/index.md) |
 
 </details>
 

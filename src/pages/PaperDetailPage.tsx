@@ -40,7 +40,7 @@ export function PaperDetailPage() {
       <div className="paper-detail__layout">
         <aside className="paper-metadata">
           <dl>
-            <div><dt>Venue</dt><dd>{paper.venue} ({paper.year})</dd></div>
+            <div><dt>Venue</dt><dd>{paper.venue}</dd></div>
 
             <div><dt>Focus</dt><dd>{paper.problems.join(' · ')}</dd></div>
           </dl>
