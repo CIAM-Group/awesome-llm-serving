@@ -21,13 +21,14 @@ Open a month to browse. The latest month is expanded.
 ### 2026
 
 <details open>
-<summary><strong>2026.12 · 12 papers</strong></summary>
+<summary><strong>2026.12 · 13 papers</strong></summary>
 
 | Paper | Publication | Links |
 | :--- | :--- | :--- |
 | <a href="https://arxiv.org/pdf/2612.22447">BOLT-KV: Rethinking KV Movement in Confidential LLM Serving</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.22447) · [Note](content/papers/bolt-kv/index.md) |
 | <a href="https://arxiv.org/pdf/2612.21600">ChronoServe: High-Throughput Serving for Block-Diffusion Large Language Models</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.21600) · [Note](content/papers/chronoserve/index.md) |
 | <a href="https://arxiv.org/pdf/2612.23532">CoKV: Accelerating Multi-Agent Serving with KV Page Ownership</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.23532) · [Note](content/papers/cokv/index.md) |
+| <a href="https://arxiv.org/pdf/2612.28004v1">Harvest Early, Cool Late: Thermal-Aware LLM Co-Serving for Tool-Calling Agents on Fanless Devices</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.28004v1) · [Note](content/papers/coolfill/index.md) |
 | <a href="https://arxiv.org/pdf/2612.16206v1">Coordinated KV Cache Residency and Adaptive Prefix Eviction for Agentic LLM Serving</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.16206v1) · [Note](content/papers/core-app/index.md) |
 | <a href="https://arxiv.org/pdf/2612.18060v1">Downshift: Workload-Adaptive LLM Serving with Dynamic KV Precision</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.18060v1) · [Note](content/papers/downshift/index.md) |
 | <a href="https://arxiv.org/pdf/2612.26085">EvoDP: Capacity- and Prefix-Aware Decode Rank Scheduling for Disaggregated LLM Serving</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2612.26085) · [Note](content/papers/evodp/index.md) |
@@ -77,11 +78,12 @@ Open a month to browse. The latest month is expanded.
 </details>
 
 <details>
-<summary><strong>2026.08 · 1 paper</strong></summary>
+<summary><strong>2026.08 · 2 papers</strong></summary>
 
 | Paper | Publication | Links |
 | :--- | :--- | :--- |
 | <a href="https://arxiv.org/pdf/2608.15127">From LLM Inference to Agentic Workloads: Characterization and Implications for Serving Systems</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2608.15127) · [Note](content/papers/agentsysbench/index.md) · [Code](https://github.com/open-agent-infra/agent-sys-bench) |
+| <a href="https://arxiv.org/pdf/2608.16157v1">FreeToken: Efficient Edge-Native MoE Serving with Bandwidth-Adaptive Execution</a> | arXiv 2026 | [Paper PDF](https://arxiv.org/pdf/2608.16157v1) · [Note](content/papers/freetoken/index.md) · [Code](https://github.com/FlashML-org/FreeToken) |
 
 </details>
 
@@ -110,7 +112,7 @@ Open a month to browse. The latest month is expanded.
 </details>
 
 <details>
-<summary><strong>2026.05 · 7 papers</strong></summary>
+<summary><strong>2026.05 · 8 papers</strong></summary>
 
 | Paper | Publication | Links |
 | :--- | :--- | :--- |
@@ -120,6 +122,7 @@ Open a month to browse. The latest month is expanded.
 | <a href="https://www.usenix.org/system/files/nsdi26-zhang-wei.pdf">JITServe: SLO-aware LLM Serving with Imprecise Request Information</a> | NSDI 2026 | [Paper PDF](https://www.usenix.org/system/files/nsdi26-zhang-wei.pdf) · [Note](content/papers/jitserve/index.md) · [Code](https://github.com/UIUC-MLSys/JITServe) |
 | <a href="https://arxiv.org/pdf/2605.13734v1">KVServe: Service-Aware KV Cache Compression for Communication-Efficient Disaggregated LLM Serving</a> | SIGCOMM 2026 | [Paper PDF](https://arxiv.org/pdf/2605.13734v1) · [Note](content/papers/kvserve/index.md) · [Code](https://github.com/hpdss-group/KVServe) |
 | <a href="https://www.usenix.org/system/files/nsdi26-ruan-libra.pdf">Libra: Flexible Request Partitioning and Scheduling for Serving Unbalanced and Dynamic LLM Workloads</a> | NSDI 2026 | [Paper PDF](https://www.usenix.org/system/files/nsdi26-ruan-libra.pdf) · [Note](content/papers/libra/index.md) |
+| <a href="https://arxiv.org/pdf/2609.09662v1">PELM: Power Efficient On-Device LLM Inference with Speculative Decoding and Dynamic Voltage Frequency Scaling</a> | SenSys 2026 | [Paper PDF](https://arxiv.org/pdf/2609.09662v1) · [Note](content/papers/pelm/index.md) · [Code](https://github.com/imec-nu/PELM) |
 | <a href="https://www.usenix.org/system/files/nsdi26-agarwal.pdf">SYMPHONY: Enabling Compute-Memory Disaggregation in LLM Serving Systems</a> | NSDI 2026 | [Paper PDF](https://www.usenix.org/system/files/nsdi26-agarwal.pdf) · [Note](content/papers/symphony/index.md) |
 
 </details>
