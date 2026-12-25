@@ -102,11 +102,35 @@
       "initials": "AliC",
       "accent": "#e85c00"
     },
+    "amazon-services": {
+      "name": "Amazon.com Services LLC",
+      "short_name": "Amazon",
+      "initials": "AMZ",
+      "accent": "#c35a05"
+    },
+    "amd": {
+      "name": "Advanced Micro Devices, Inc.",
+      "short_name": "AMD",
+      "initials": "AMD",
+      "accent": "#255744"
+    },
     "apiphany": {
       "name": "Apiphany",
       "short_name": "Apiphany",
       "initials": "API",
       "accent": "#6f53a2"
+    },
+    "arizona": {
+      "name": "University of Arizona",
+      "short_name": "Arizona",
+      "initials": "UA",
+      "accent": "#ab0520"
+    },
+    "baidu": {
+      "name": "Baidu (China) Co., Ltd.",
+      "short_name": "Baidu",
+      "initials": "BD",
+      "accent": "#3348bc"
     },
     "beihang": {
       "name": "Beihang University",
@@ -125,6 +149,18 @@
       "short_name": "BIT",
       "initials": "BIT",
       "accent": "#174987"
+    },
+    "bj-multimodal": {
+      "name": "Beijing Key Laboratory of Multimodal Data Intelligent Perception and Governance",
+      "short_name": "Beijing Multimodal Lab",
+      "initials": "BJML",
+      "accent": "#16477b"
+    },
+    "bupt": {
+      "name": "Beijing University of Posts and Telecommunications",
+      "short_name": "BUPT",
+      "initials": "BUPT",
+      "accent": "#154a97"
     },
     "bytedance": {
       "name": "ByteDance",
@@ -173,6 +209,12 @@
       "short_name": "CMU",
       "initials": "CMU",
       "accent": "#c32849"
+    },
+    "csulb": {
+      "name": "California State University, Long Beach",
+      "short_name": "CSU Long Beach",
+      "initials": "CSULB",
+      "accent": "#83600c"
     },
     "cu-boulder": {
       "name": "University of Colorado Boulder",
@@ -318,6 +360,12 @@
       "initials": "IBM",
       "accent": "#0f62fe"
     },
+    "icsi": {
+      "name": "International Computer Science Institute",
+      "short_name": "ICSI",
+      "initials": "ICSI",
+      "accent": "#345e89"
+    },
     "ict-cas": {
       "name": "Institute of Computing Technology, Chinese Academy of Sciences",
       "short_name": "ICT CAS",
@@ -336,11 +384,35 @@
       "initials": "Ind",
       "accent": "#63849e"
     },
+    "innoferra": {
+      "name": "Innoferra",
+      "short_name": "Innoferra",
+      "initials": "INNO",
+      "accent": "#21775e"
+    },
     "intel": {
       "name": "Intel",
       "short_name": "Intel",
       "initials": "IN",
       "accent": "#0068b5"
+    },
+    "kaist": {
+      "name": "Korea Advanced Institute of Science and Technology",
+      "short_name": "KAIST",
+      "initials": "KAIST",
+      "accent": "#004191"
+    },
+    "knu": {
+      "name": "Kyungpook National University",
+      "short_name": "Kyungpook",
+      "initials": "KNU",
+      "accent": "#bb1530"
+    },
+    "korea-university": {
+      "name": "Korea University",
+      "short_name": "Korea University",
+      "initials": "KU",
+      "accent": "#8b0029"
     },
     "lmsys": {
       "name": "LMSYS",
@@ -504,6 +576,12 @@
       "initials": "SAIL",
       "accent": "#1375b5"
     },
+    "seu": {
+      "name": "Southeast University",
+      "short_name": "SEU",
+      "initials": "SEU",
+      "accent": "#00684b"
+    },
     "shanghai-ai-lab": {
       "name": "Shanghai Artificial Intelligence Laboratory",
       "short_name": "Shanghai AI Lab",
@@ -570,6 +648,12 @@
       "initials": "SIT",
       "accent": "#a32638"
     },
+    "sufe": {
+      "name": "Shanghai University of Finance and Economics",
+      "short_name": "SUFE",
+      "initials": "SUFE",
+      "accent": "#8d2042"
+    },
     "sustech": {
       "name": "Southern University of Science and Technology",
       "short_name": "SUSTech",
@@ -618,6 +702,12 @@
       "initials": "UCB",
       "accent": "#d9a338"
     },
+    "uc-davis": {
+      "name": "University of California, Davis",
+      "short_name": "UC Davis",
+      "initials": "UCD",
+      "accent": "#022851"
+    },
     "uc-irvine": {
       "name": "University of California, Irvine",
       "short_name": "UC Irvine",
@@ -653,6 +743,24 @@
       "short_name": "UIUC",
       "initials": "UIUC",
       "accent": "#ff7331"
+    },
+    "uoregon": {
+      "name": "University of Oregon",
+      "short_name": "Oregon",
+      "initials": "UO",
+      "accent": "#007030"
+    },
+    "upenn": {
+      "name": "University of Pennsylvania",
+      "short_name": "Penn",
+      "initials": "Penn",
+      "accent": "#011f5b"
+    },
+    "upm": {
+      "name": "Universidad Politécnica de Madrid",
+      "short_name": "UPM",
+      "initials": "UPM",
+      "accent": "#185c99"
     },
     "usm": {
       "name": "Universiti Sains Malaysia",
@@ -702,6 +810,12 @@
       "initials": "UW",
       "accent": "#674495"
     },
+    "waterloo": {
+      "name": "University of Waterloo",
+      "short_name": "Waterloo",
+      "initials": "UW",
+      "accent": "#866121"
+    },
     "wuhan": {
       "name": "Wuhan University",
       "short_name": "WHU",
@@ -725,6 +839,12 @@
       "short_name": "Yonsei",
       "initials": "YU",
       "accent": "#003876"
+    },
+    "zhaw": {
+      "name": "Zurich University of Applied Sciences",
+      "short_name": "ZHAW",
+      "initials": "ZHAW",
+      "accent": "#095788"
     },
     "zj-bigdata": {
       "name": "Zhejiang Key Laboratory of Big Data Intelligent Computing",
@@ -1488,6 +1608,202 @@
       "type": "contrasts",
       "dimension": "scheduling",
       "description": "PELM controls heat during decoding by changing processor clocks and the work per token. CoolFill cannot set the clocks and instead delays queued background jobs to protect the speed of the next foreground prefill."
+    },
+    {
+      "from": "distserve",
+      "to": "chiplet-gpus",
+      "type": "contrasts",
+      "dimension": "disaggregation",
+      "description": "DistServe lets the decoder pull KV when ready so the sender can buffer bursts. On MI300X the decoder still allocates the slots, but letting the prefill GPU push into them avoids remote reads that compete with local memory traffic."
+    },
+    {
+      "from": "gimbal",
+      "to": "moeving",
+      "type": "contrasts",
+      "dimension": "routing",
+      "description": "Gimbal estimates traffic from counts per source and expert. MoEving retains per-token assignments to count just one transfer when several selected experts share a destination, at the cost of a more detailed profile."
+    },
+    {
+      "from": "llumnix",
+      "to": "portix",
+      "type": "extends",
+      "dimension": "scheduling",
+      "description": "Portix extends the Llumnix migration coordinator to hand off a request after copying only stable high-attention blocks and recent additions. The receiver continues decoding while the remaining history arrives, which can change the generated tokens."
+    },
+    {
+      "from": "vllm",
+      "to": "portix",
+      "type": "adapts",
+      "dimension": "memory",
+      "description": "PagedAttention maps logical KV blocks onto scattered physical pages. Portix uses that mapping to insert late blocks at their original positions between decode steps as a migrated request regains its history."
+    },
+    {
+      "from": "prism",
+      "to": "rackrelay",
+      "type": "extends",
+      "dimension": "scaling",
+      "description": "RackRelay retains the shared kvcached pool used by Prism. Where Prism evicts idle models, RackRelay can also put a busy engine to sleep by saving its unfinished decodes in host memory."
+    },
+    {
+      "from": "llumnix",
+      "to": "rackrelay",
+      "type": "contrasts",
+      "dimension": "scheduling",
+      "description": "Llumnix overlaps staged copies of one request with decoding. RackRelay pauses an entire engine and moves its active decodes together, trading the overlap for a single handoff to an initialized standby over NVLink."
+    },
+    {
+      "from": "symphony",
+      "to": "mia",
+      "type": "contrasts",
+      "dimension": "memory",
+      "description": "SYMPHONY signals possible next agents from a profiled call graph. MIA spends extra model work on the current tool arguments to estimate when a particular session will need its cache back."
+    },
+    {
+      "from": "sglang",
+      "to": "zipback",
+      "type": "extends",
+      "dimension": "memory",
+      "description": "SGLang tracks reusable prefixes in a radix tree and evicts cold leaves. ZipBack keeps that index and gives evicted leaves a compressed host representation that restores their original BF16 values."
+    },
+    {
+      "from": "strata",
+      "to": "zipback",
+      "type": "adapts",
+      "dimension": "memory",
+      "description": "Strata limits the thread blocks used by KV copies to protect concurrent inference. ZipBack applies that control to a fused copy and decompression kernel, using layer groups to avoid many small launches."
+    },
+    {
+      "from": "distserve",
+      "to": "atrium",
+      "type": "generalizes",
+      "dimension": "disaggregation",
+      "description": "In DistServe the decoder fetches KV to continue a request after prefill. Atrium makes the received copy a shared prefix that any prefill worker can read on a later turn without a separate write to a shared store."
+    },
+    {
+      "from": "cokv",
+      "to": "atrium",
+      "type": "contrasts",
+      "dimension": "memory",
+      "description": "CoKV hashes pages to owners that gather and push the prefix to an executor in parallel. Atrium keeps the main copy where decode receives it and looks up its current location again when a later prefill reads it."
+    },
+    {
+      "from": "mooncake",
+      "to": "rampmeter",
+      "type": "contrasts",
+      "dimension": "scheduling",
+      "description": "Mooncake rejects a request predicted to miss its latency target. RampMeter holds only new sessions when the expected KV demand of returning agents would exhaust the pool, trading longer waits for newcomers against repeated prefill for existing sessions."
+    },
+    {
+      "from": "vllm",
+      "to": "oras",
+      "type": "extends",
+      "dimension": "memory",
+      "description": "ORAS extends the block tables and reference counts of PagedAttention to retain selected pages across tool calls and expose a smaller view of an agent's history to the drafting step."
+    },
+    {
+      "from": "callo",
+      "to": "oras",
+      "type": "contrasts",
+      "dimension": "decoding",
+      "description": "Callo drafts with invalidated KV until a prefill worker finishes repairing an edit. ORAS drafts with a subset of valid KV and fetches missing layers for verification while full restoration is still queued."
+    },
+    {
+      "from": "serverlessllm",
+      "to": "sublet",
+      "type": "adapts",
+      "dimension": "scaling",
+      "description": "ServerlessLLM uses checkpoint size and storage bandwidth to predict which server can start soonest. Sublet uses the same transfer term plus engine startup to determine when a replacement must begin loading before a recall."
+    },
+    {
+      "from": "sglang",
+      "to": "caesura",
+      "type": "extends",
+      "dimension": "scheduling",
+      "description": "Caesura replaces batch construction in SGLang but keeps prefix reuse. Instead of ranking by current match length alone, it also credits pages other waiting prompts could reuse and checks their first-token deadlines."
+    },
+    {
+      "from": "sarathi-serve",
+      "to": "caesura",
+      "type": "contrasts",
+      "dimension": "scheduling",
+      "description": "Sarathi-Serve prioritizes the next unfinished prompt chunk after reserving room for decodes. Caesura can defer a feasible chunk for one decode step when the slots and KV pages expected back would let more prompts finish on time."
+    },
+    {
+      "from": "distserve",
+      "to": "power-planning",
+      "type": "extends",
+      "dimension": "scaling",
+      "description": "DistServe sizes distinct prompt and generation pools under latency constraints. Power-aware planning keeps that split and searches cap settings as well, since lower clocks can change which pool limits throughput."
+    },
+    {
+      "from": "adaptive-speculation",
+      "to": "padding-aware",
+      "type": "adapts",
+      "dimension": "decoding",
+      "description": "Adaptive speculation tunes a shared draft length for each batch size. Padding-aware decoding adapts that choice to a fixed row budget and allocates different prefix lengths to requests."
+    },
+    {
+      "from": "cadence",
+      "to": "padding-aware",
+      "type": "contrasts",
+      "dimension": "decoding",
+      "description": "Cadence limits verification by the delay a protected request can afford. Padding-aware decoding limits it by spare rows in a fixed invocation, even when all requests can tolerate a longer step."
+    },
+    {
+      "from": "smooth-goodput",
+      "to": "energy-goodput",
+      "type": "contrasts",
+      "dimension": "evaluation",
+      "description": "Smooth Goodput gives partial credit when a stream falls behind a reader. This study counts no tokens from a request that misses either deadline. A small miss can therefore change the reported energy cost abruptly."
+    },
+    {
+      "from": "adaptive-speculation",
+      "to": "cadence",
+      "type": "contrasts",
+      "dimension": "decoding",
+      "description": "Adaptive speculation selects a common length from a batch size profile. Cadence can select different plans at the same batch size because it remembers which requests lost time on earlier steps."
+    },
+    {
+      "from": "freetoken",
+      "to": "moeweaver",
+      "type": "contrasts",
+      "dimension": "scheduling",
+      "description": "FreeToken handles a missing expert by moving weights to the GPU or executing that expert on the CPU. MoEWeaver can split the projection itself and transfer a shorter intermediate, at the cost of approximating expert weights."
+    },
+    {
+      "from": "lina",
+      "to": "alcor",
+      "type": "contrasts",
+      "dimension": "routing",
+      "description": "Lina predicts popular experts and adjusts their GPU assignments after routing. Alcor leaves that slower placement decision in place and diverts selected branches to host copies before the exchange."
+    },
+    {
+      "from": "aibrix",
+      "to": "wattgpuplus",
+      "type": "contrasts",
+      "dimension": "scaling",
+      "description": "AIBrix uses workload profiles and device benchmarks to select a hardware mix under latency constraints. WattGPU+ estimates energy from specifications and traffic when the candidate device cannot be measured."
+    },
+    {
+      "from": "strata",
+      "to": "coordflow",
+      "type": "contrasts",
+      "dimension": "scheduling",
+      "description": "Strata limits GPU resources consumed by cache transfers so inference can continue. CoordFlow controls when copies use a shared PCIe path so the next collective can proceed."
+    },
+    {
+      "from": "mooncake",
+      "to": "starinfer",
+      "type": "generalizes",
+      "dimension": "memory",
+      "description": "Mooncake pools reusable KV state across workers. StarInfer extends the pooling decision to model layers within a rack, so a layer fetch and a prefix hit can compete for the same link."
+    },
+    {
+      "from": "coordflow",
+      "to": "starinfer",
+      "type": "contrasts",
+      "dimension": "scheduling",
+      "description": "CoordFlow breaks host copies into gaps between PCIe collectives. StarInfer chunks layer fetches between peer GPUs so a prompt handoff with an earlier deadline can proceed."
     }
   ],
   "papers": [
@@ -3915,6 +4231,38 @@
       "body_html": "<h2>Why it matters</h2>\n<p>A long prompt can activate nearly every expert in a layer. The next token might need only a handful. Streaming whole layers suits the prompt but wastes bandwidth during decoding. Leaving every missing expert on the CPU wastes an opportunity to cache it for the next token.</p>\n<h2>Core method</h2>\n<p>The host holds the complete expert pool. During prefill, two buffers let the GPU run one layer while the next layer arrives over PCIe. If the buffers do not fit, FreeToken fetches experts on demand.</p>\n<p>During decoding, the GPU checks one cache shared across layers. Copying missed experts and executing them on the CPU both consume host memory bandwidth. <a href=\"https://arxiv.org/pdf/2608.16157v1#page=7\">Equation 4</a> balances the two paths using measured rates. In the <a href=\"https://arxiv.org/pdf/2608.16157v1#page=6\">four-miss example</a>, the link can carry a quarter of the host rate. One expert moves into the GPU cache while the CPU runs the other three. The engine combines their outputs before continuing.</p>\n<h2>Contributions</h2>\n<p>The same cache slots serve both phases. As a conversation grows, the runtime can <a href=\"https://arxiv.org/pdf/2608.16157v1#page=8\">resize the expert cache</a> to make room for KV pages without reloading the host weights.</p>\n<h2>Strengths and limitations</h2>\n<p><a href=\"https://arxiv.org/pdf/2608.16157v1#page=12\">Figure 4</a> replays identical routing traces from four reasoning and agent workloads. At the RTX 5090 cache budget of 37% of the Qwen3.6-35B-A3B expert pool, the shared recency policy misses 16% of decode reads versus 41% for KTransformers' prefill-based placement. This isolates the placement policy. It does not measure how much time the CPU and GPU split saves on those misses.</p>\n<h2>What to improve</h2>\n<p>Replay the same misses while a second application competes for host memory. Compare the initial bandwidth calibration with periodic recalibration and measure how often one device waits for the other.</p>\n<h2>Connections</h2>\n<p><a href=\"../sglang/index.md\">SGLang</a> indexes reusable KV state by token prefix. FreeToken <a href=\"https://arxiv.org/pdf/2608.16157v1#page=6\">attaches recurrent checkpoints</a> to that tree at boundaries such as tool calls. When an agent edits a tool result, recurrent layers can resume from the deepest checkpoint that still matches.</p>\n"
     },
     {
+      "id": "moeweaver",
+      "short_title": "MoEWeaver",
+      "title": "MoEWeaver: Efficient and Accurate MoE Inference on Resource-Constrained Devices",
+      "authors": [
+        "Xiangwen Zhuge",
+        "Helei Liu",
+        "Shen Xu",
+        "Yingkun Hu",
+        "Zheng Yang",
+        "Qiang Ma"
+      ],
+      "year": 2026,
+      "date": "2026-08-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.13719v1",
+      "institutions": [
+        "tsinghua"
+      ],
+      "primary_dimension": "scheduling",
+      "dimensions": [
+        "scheduling",
+        "scaling"
+      ],
+      "problems": [
+        "Expert parameter footprint",
+        "CPU to GPU return traffic"
+      ],
+      "featured": false,
+      "summary": "MoEWeaver shares weights across similar experts and lets the CPU return a compact intermediate representation when the GPU holds the second factor.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A GPU short of memory can ask the CPU to run a missing expert. Returning the full result for every routed token can then make the interconnect the bottleneck.</p>\n<h2>Core method</h2>\n<p><a href=\"https://arxiv.org/pdf/2612.13719v1#page=5\">Figure 5</a> aligns similar experts, extracts a shared base and approximates the remaining differences with two low rank factors. Importance and available memory guide the rank and initial placement of each difference.</p>\n<p>For a <a href=\"https://arxiv.org/pdf/2612.13719v1#page=6\">split projection</a>, the CPU applies the first factor. Only that narrow result crosses the link, and the GPU applies the second factor locally. Running both factors on one device is also possible. The scheduler groups work at projection boundaries so synchronization need not happen separately for every expert.</p>\n<h2>Contributions</h2>\n<p>Changing the representation introduces a placement choice inside a projection. It can save bandwidth when the intermediate rank is small relative to the full output width.</p>\n<h2>Strengths and limitations</h2>\n<p>The <a href=\"https://arxiv.org/pdf/2612.13719v1#page=8\">throughput sweep</a> on an RTX 4090 and Core i9-10980XE shows gains over full expert offloading. Compression has a cost. For Mixtral 8x7B, <a href=\"https://arxiv.org/pdf/2612.13719v1#page=9\">Table I</a> reports WikiText2 perplexity of 8.72 versus 3.98 at full precision. A serving comparison needs a quality requirement as well as a memory limit.</p>\n<h2>What to improve</h2>\n<p>At equal perplexity, sweep PCIe bandwidth and batch size to isolate when transferring the intermediate beats returning a complete CPU result.</p>\n<h2>Connections</h2>\n<p><a href=\"../freetoken/index.md\">FreeToken</a> handles a missing expert by moving weights to the GPU or executing that expert on the CPU. MoEWeaver can split the projection itself and transfer a shorter intermediate, at the cost of approximating expert weights.</p>\n"
+    },
+    {
       "id": "calibrate-then-route",
       "short_title": "Calibrate Then Route",
       "title": "Calibrate, Then Route: A Measured Study of Learned Request Routing for Disaggregated LLM Serving",
@@ -4193,6 +4541,38 @@
       "body_html": "<h2>Why it matters</h2>\n<p>A successful load test can leave an important cache transition completely untested. Increasing the number of sessions will not necessarily make that transition happen.</p>\n<h2>Core method</h2>\n<p><a href=\"https://arxiv.org/pdf/2611.25905#page=5\">The replay pipeline</a> captures messages, tool calls, sampling settings and timestamps. It infers dependencies from content and timing to reconstruct sessions against another deployment. <a href=\"https://arxiv.org/pdf/2611.25905#page=10\">Unlike token forcing inside an engine</a>, replay here passes actual outputs to dependent requests and uses the serving API to constrain tool selection. Keeping request contents lets the engine see shared prefixes without assuming that any particular prefix will hit.</p>\n<p>The authors compare the Python statements reached by live agents, replayed sessions and generated traffic. When none exercises a target path, they build a synthetic workload around its prerequisites. Restoring a prefix from host memory requires both enough pressure to evict it and a later request that needs it.</p>\n<h2>Contributions</h2>\n<p>The procedure gives a concrete reason to add a synthetic test even when realistic traffic is available. The authors also check how well the captured sessions predict deployment capacity.</p>\n<h2>Strengths and limitations</h2>\n<p>In the <a href=\"https://arxiv.org/pdf/2611.25905#page=8\">cache restoration study</a>, none of 24 runs reached the host to GPU restore path. A targeted workload added coverage of 124 statements in offloading and tiering. Executing those statements does not prove that restored tokens are correct or that GPU kernels are covered.</p>\n<h2>What to improve</h2>\n<p>After each forced restore, compare the next token distribution against recomputing the same prefix. Report correctness and extra latency alongside path coverage.</p>\n<h2>Connections</h2>\n<p><a href=\"../xperf/index.md\">XPerf</a> replays dependencies to keep benchmark traffic repeatable. This study uses replay alongside live and synthetic runs to determine which cache transitions the benchmark misses.</p>\n"
     },
     {
+      "id": "caesura",
+      "short_title": "Caesura",
+      "title": "Caesura: SLO-Aware Prefill Scheduling with Release-Aware Rollout for Bursty Traffic",
+      "authors": [
+        "Zhixiang Zhou",
+        "Long Sha",
+        "Ming Chen",
+        "Yong Liu"
+      ],
+      "year": 2026,
+      "date": "2026-11-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.30744v1",
+      "code_url": "https://github.com/Shawnpider/caesura-serving",
+      "institutions": [
+        "nyu",
+        "innoferra"
+      ],
+      "primary_dimension": "scheduling",
+      "dimensions": [
+        "scheduling",
+        "memory"
+      ],
+      "problems": [
+        "First-token deadlines during bursts",
+        "Prefill head-of-line blocking"
+      ],
+      "featured": false,
+      "summary": "Caesura may run one step of decoding alone when completing existing requests would free enough space for more waiting prompts to meet their first-token deadlines.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A few hundred prompt tokens may fit beside an active batch, yet processing them can delay several nearly finished replies. A short decode step could free entire request slots and their KV pages, allowing more prompts to finish on time.</p>\n<h2>Core method</h2>\n<p><a href=\"https://arxiv.org/pdf/2612.30744v1#page=5\">Algorithm 1</a> tries several queue orders and chunk sizes, then adjusts individual requests in the best batch. It credits first tokens delivered on time and progress on urgent prompts, including new prefix pages that other waiting requests can reuse.</p>\n<p><a href=\"https://arxiv.org/pdf/2612.30744v1#page=6\">Algorithm 2</a> estimates remaining output lengths from previous requests with the same first prompt page, falling back to the wider history when necessary. For each candidate wait it removes decodes predicted to finish, frees their slots and KV in the simulated state, and plans again. If enough extra requests would meet their deadlines, it runs just one decode step before reconsidering.</p>\n<h2>Contributions</h2>\n<p>The authors replace batch construction in SGLang without changing the model or kernels. Comparing the immediate planner with the full policy isolates the effect of anticipating memory releases.</p>\n<h2>Strengths and limitations</h2>\n<p>In the <a href=\"https://arxiv.org/pdf/2612.30744v1#page=9\">Mooncake long burst</a> on a 400B-class MoE model and two B300 GPUs, 79.5% of requests received a first token within three seconds, versus 67.2% with the planner alone and 39.0% with SGLang longest-prefix scheduling. The tail moved the other way: p95 time to first token reached 245 seconds, versus 126.7 seconds for longest-prefix scheduling.</p>\n<h2>What to improve</h2>\n<p>Set an explicit waiting limit for requests already predicted to miss their deadlines. Measure how much tail latency falls for each percentage point of deadline attainment lost.</p>\n<h2>Connections</h2>\n<p>Caesura <a href=\"https://arxiv.org/pdf/2612.30744v1#page=7\">replaces the prefill scheduler</a> in <a href=\"../sglang/index.md\">SGLang</a> while retaining cached prefixes. It considers deadlines and future reuse when deciding whether a request with a shorter match should go first.</p>\n<p><a href=\"../sarathi-serve/index.md\">Sarathi-Serve</a> continues an unfinished prefill after reserving decode slots. Caesura can pause that prefill even when a chunk fits, trading immediate progress for a larger batch after a predicted release.</p>\n"
+    },
+    {
       "id": "callo",
       "short_title": "Callo",
       "title": "Callo: Serving Cache-Miss Requests with Speculative Decoding on Invalidated KV under Prefill-Decode Disaggregation",
@@ -4320,6 +4700,113 @@
       "body_html": "<h2>Why it matters</h2>\n<p>Restoring a long answer can take the last free GPU pages. If the scheduler immediately evicts that request again, copying the history back bought the user no new tokens.</p>\n<h2>Core method</h2>\n<p>When space runs out, Stint uses remaining-length estimates from hidden states to favor requests near completion. It packs a victim's KV into host memory, using contiguous extents where possible and overlapping copies with packing.</p>\n<p><a href=\"https://arxiv.org/pdf/2611.20106v1#page=7\">Figure 5</a> follows the return trip. After five seconds a stalled request becomes eligible for priority recovery. Each replica protects one request at a time, starting with the oldest eligible stall. Protection covers restoration and up to 64 new tokens. The request then competes normally. Five seconds is not an upper bound on waiting.</p>\n<h2>Contributions</h2>\n<p>The scheduler treats resumption and subsequent progress as one decision. The evaluation reports both request-level output speed and the pauses hidden by averaging over a whole answer.</p>\n<h2>Strengths and limitations</h2>\n<p>On fixed IMO-AnswerBench replays at four requests per second, Qwen3-32B ran on eight H200s. In <a href=\"https://arxiv.org/pdf/2611.20106v1#page=11\">Table 2</a> Stint cut p99 time per output token from 104.5 to 51.5 ms versus recomputation, yet the pooled p99 gap between successive tokens rose from 47.9 to 78.0 ms. A faster tail of long answers need not mean smoother streaming.</p>\n<h2>What to improve</h2>\n<p>Compare 16, 64 and 256 protected tokens with identical victim estimates. Report how often a request stalls again immediately and how long unprotected streams wait.</p>\n<h2>Connections</h2>\n<p><a href=\"../vllm/index.md\">PagedAttention</a> can save a preempted sequence on the CPU and restore its blocks. Stint adds age-based readmission and temporary protection so that a restore yields new tokens before another eviction.</p>\n"
     },
     {
+      "id": "alcor",
+      "short_title": "Alcor",
+      "title": "Alcor: CPU-Assisted Hot-Expert Load Balancing for Distributed MoE Inference",
+      "authors": [
+        "Tian Pan",
+        "Xingxing Liu",
+        "Ziyang Yang",
+        "Jingliang Liu",
+        "Yi Xie",
+        "Bin Guo",
+        "Zhongliang Zhou",
+        "Mao Miao",
+        "Hao Wang",
+        "Yi Liu",
+        "Mingfei Ma",
+        "Yongzhan He",
+        "Peilong Wang",
+        "Zhenyu Hou",
+        "Dou Shen"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.16088v1",
+      "institutions": [
+        "baidu",
+        "bupt",
+        "intel"
+      ],
+      "primary_dimension": "routing",
+      "dimensions": [
+        "routing",
+        "scaling"
+      ],
+      "problems": [
+        "Hot expert imbalance",
+        "CPU work on the critical path"
+      ],
+      "featured": false,
+      "summary": "Alcor diverts a bounded number of branches to CPU copies of popular experts before the GPU dispatch begins.",
+      "body_html": "<h2>Why it matters</h2>\n<p>An expert replica on another GPU helps only after traffic has moved to it. A sudden burst can delay a whole decoding step while CPU cores on the source machine sit idle.</p>\n<h2>Core method</h2>\n<p>The source rank checks routed branches against a small set of CPU assignments <a href=\"https://arxiv.org/pdf/2612.16088v1#page=6\">before dispatch</a>. It sends at most a configured number to local CPU experts while the remaining branches take the normal GPU path. The CPU returns its outputs to the source for combination.</p>\n<p>The next assignment depends on demand. <a href=\"https://arxiv.org/pdf/2612.16088v1#page=8\">Figure 10</a> explains why counting only GPU traffic fails: a successful diversion would make a hot expert look cold. Alcor adds diverted branches back into the demand estimate.</p>\n<h2>Contributions</h2>\n<p>CPU assistance reacts to shifts between slower GPU placement changes. The branch cap bounds how much work can take the detour through host memory.</p>\n<h2>Strengths and limitations</h2>\n<p>On four nodes with 16 accelerators running DeepSeek-V4-Flash, <a href=\"https://arxiv.org/pdf/2612.16088v1#page=11\">Section 5.2</a> reports 7.1% higher per GPU decode throughput on ShareGPT than with offloading disabled, using 1,024 input and output tokens. <a href=\"https://arxiv.org/pdf/2612.16088v1#page=12\">Table 1</a> shows the host cost. Memory use per node rose from roughly 50 to 310 GiB.</p>\n<h2>What to improve</h2>\n<p>Run the same bursts with the host also processing prompts. Measure when CPU queueing makes the diverted branches finish later than the GPU path.</p>\n<h2>Connections</h2>\n<p><a href=\"../lina/index.md\">Lina</a> predicts popular experts and adjusts their GPU assignments after routing. Alcor leaves that slower placement decision in place and diverts selected branches to host copies before the exchange.</p>\n"
+    },
+    {
+      "id": "atrium",
+      "short_title": "Atrium",
+      "title": "Atrium: Toward Oracle-Level KV Cache Management",
+      "authors": [
+        "Yangmin Li",
+        "Mingyuan Ma",
+        "Zheyu Fu",
+        "Yueying Li",
+        "Pantea Zardoshti",
+        "Balaram Buddharaju",
+        "Patrice Castonguay",
+        "Kaixi Matteo Chen",
+        "Pietro Cicotti",
+        "Kaunil Dhruv",
+        "Akhil Goel",
+        "Jacob Hinkle",
+        "Grace Ho",
+        "Peiheng Hu",
+        "Po-Han Huang",
+        "Chien-Chun Hung",
+        "Wonchan Lee",
+        "Kyle Liang",
+        "Julien Lin",
+        "Simeng Liu",
+        "Liqiang Lu",
+        "Ashwin Nanjappa",
+        "Zachary Patel",
+        "Rohith Reddy Rachala",
+        "Rajasi Saha",
+        "Alex Settle",
+        "Fan Shi",
+        "Iman Tabrizian",
+        "Jun Wan",
+        "Shu Wang",
+        "Xiao Wang",
+        "Yiqi Xue",
+        "Shu-Hao Yeh",
+        "Dongfeng Yu",
+        "Chulian Zhang",
+        "Guiju Zhang",
+        "Octi Zhang",
+        "Yanxin Zhang"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.38356v1",
+      "institutions": [
+        "nvidia"
+      ],
+      "primary_dimension": "memory",
+      "dimensions": [
+        "memory",
+        "disaggregation"
+      ],
+      "problems": [
+        "Duplicate KV storage across phases",
+        "Reusing prefixes after a decode finishes"
+      ],
+      "featured": false,
+      "summary": "Atrium keeps the KV copy delivered to the decoder as the main copy of a turn so any prefill worker can reuse it.",
+      "body_html": "<h2>Why it matters</h2>\n<p>An agent returns with the same long history plus a few new tokens. The previous decoder already received the whole prompt. Copying that state to a separate shared store while decode runs spends memory twice on the same history.</p>\n<h2>Core method</h2>\n<p><a href=\"https://arxiv.org/pdf/2612.38356v1#page=28\">Figure 8</a> follows one turn. The directory suggests where to find the prefix on arrival, but does not pin it while the request queues. When prefill starts, the worker gets a short lease on the prefix still available and reads it layer by layer. It computes the missing suffix.</p>\n<p>When the decoder claims the transferred pages, the directory designates them as the main copy. They stay in place after generation. Other copies can be reclaimed. Under memory pressure the directory <a href=\"https://arxiv.org/pdf/2612.38356v1#page=11\">moves idle state</a> to host memory in small slices. Even spare prefill GPU pages can temporarily hold blocks that host memory would otherwise evict.</p>\n<h2>Contributions</h2>\n<p>The authors separate the capacity gained by retaining the handoff copy from the gains of changing eviction policy. The directory handles locations and permissions while workers transfer tensors directly.</p>\n<h2>Strengths and limitations</h2>\n<p>In an AgentX replay of 756 sessions with Muse Spark on 32 GB300 GPUs and 600 GiB of host cache per node, <a href=\"https://arxiv.org/pdf/2612.38356v1#page=18\">Figure 6</a> reports 94,900 total tokens per second per GPU after retaining the handoff copy, versus 54,500 with a shared store. This change alone still missed the ten-second first-token target at the 90th percentile. The experiment first met it after adding both spare prefill memory and eviction by value.</p>\n<h2>What to improve</h2>\n<p>Replay the same sessions while constraining bandwidth to remote decode nodes. Measure when reading the main copy costs more than keeping another local copy of a popular prefix.</p>\n<h2>Connections</h2>\n<p><a href=\"../distserve/index.md\">DistServe</a> transfers a prompt's KV from prefill to decode to continue the current request. Atrium gives that transfer a second purpose by keeping the received state available to later turns across the cluster.</p>\n<p><a href=\"../cokv/index.md\">CoKV</a> assigns each page to a rank by hashing and gathers pages from those owners. Atrium lets main ownership follow the handoff and later demotions. A prefill worker must therefore check the current locations again when it reads.</p>\n"
+    },
+    {
       "id": "bolt-kv",
       "short_title": "BOLT-KV",
       "title": "BOLT-KV: Rethinking KV Movement in Confidential LLM Serving",
@@ -4348,6 +4835,65 @@
       "featured": false,
       "summary": "BOLT-KV separates foreground inference from bulk KV movement and limits the size of each transfer submission on a confidential GPU.",
       "body_html": "<h2>Why it matters</h2>\n<p>While one sequence saves a large cache to host memory, another needs a small transfer to keep decoding. On the confidential GPU configuration studied here, putting the two operations in different streams does not always keep the small one moving.</p>\n<h2>Core method</h2>\n<p>In vLLM, BOLT-KV moves the foreground path onto an explicit nonblocking stream before graph capture. It then divides a background job into bounded submissions. <a href=\"https://arxiv.org/pdf/2612.22447#page=6\">Section 4</a> explains when each backend can issue the next piece. Splitting descriptors inside a single large call would not create those opportunities.</p>\n<p>The mover continues as soon as the backend allows it. The original completion rule still applies to the whole job, even though foreground work may progress between pieces.</p>\n<h2>Contributions</h2>\n<p>The paper separates delays associated with stream choice from competition between transfers in the same direction. It measures both token gaps and the cost of completing background work.</p>\n<h2>Strengths and limitations</h2>\n<p>In the <a href=\"https://arxiv.org/pdf/2612.22447#page=8\">vLLM cache-store experiment</a> with BF16 Qwen3-8B on a confidential H100 NVL, bounding device-to-host submissions at 4 MiB alongside stream isolation cut 99th-percentile inter-token latency from 73.7 to 41.4 ms. The mean of the per-launch maxima was still 69.2 ms. The size cap is not a latency guarantee.</p>\n<h2>What to improve</h2>\n<p>Hold background bytes per second fixed and vary the submission cap across copy directions. Track both foreground token gaps and the age of the oldest unfinished transfer.</p>\n<h2>Connections</h2>\n<p><a href=\"../fastserve/index.md\">FastServe</a> starts swaps early to overlap them with another request’s computation. BOLT-KV shows why a transfer already running in the background can still block a short foreground copy.</p>\n"
+    },
+    {
+      "id": "cadence",
+      "short_title": "Cadence",
+      "title": "Cadence: Regulating the Speculation Externality in LLM Serving",
+      "authors": [
+        "Swapnil Gandhi",
+        "Christos Kozyrakis"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "ICLR 2027",
+      "paper_url": "https://arxiv.org/pdf/2612.04294v1",
+      "institutions": [
+        "stanford",
+        "nvidia"
+      ],
+      "primary_dimension": "decoding",
+      "dimensions": [
+        "decoding",
+        "scheduling"
+      ],
+      "problems": [
+        "Shared verification latency",
+        "Slow requests in a batch"
+      ],
+      "featured": false,
+      "summary": "Cadence tracks how much extra time each request can afford and uses the tightest allowance to limit speculative work for the batch.",
+      "body_html": "<h2>Why it matters</h2>\n<p>One prompt can accept an entire draft while its neighbor rejects the first token. Both wait for the same verification step, so maximizing accepted tokens across the batch can repeatedly slow the second user.</p>\n<h2>Core method</h2>\n<p>At admission, each protected request gets a small time allowance. After verification, <a href=\"https://arxiv.org/pdf/2612.04294v1#page=7\">Algorithm 1</a> credits it for the tokens it actually produced at a reference autoregressive pace and subtracts the elapsed step time. A series of rejections drains that balance.</p>\n<p>Before the next draft, the tightest balance limits the entire step. The controller checks profiled costs for different draft depths and total verification budgets. It allocates feasible slots by expected benefit and retains a plain decoding step as a fallback.</p>\n<h2>Contributions</h2>\n<p>The time balance carries a bad step forward. An otherwise attractive draft can be rejected because a different request has already paid too much for earlier guesses.</p>\n<h2>Strengths and limitations</h2>\n<p>On the high load portion of a <a href=\"https://arxiv.org/pdf/2612.04294v1#page=11\">bursty replay</a> with Qwen3-32B and EAGLE-3 on one H200, Cadence averaged 65.8 queued requests versus 183.6 for SGL-SD. The <a href=\"https://arxiv.org/pdf/2612.04294v1#page=10\">delay allowance</a> starts at admission and uses a reference at matching batch sizes. It does not bound time in that queue.</p>\n<h2>What to improve</h2>\n<p>Keep the arrivals fixed and inject occasional verification stalls. Report how long affected requests take to recover and how often unrelated requests lose speculation opportunities.</p>\n<h2>Connections</h2>\n<p><a href=\"../adaptive-speculation/index.md\">Adaptive speculation</a> selects a common length from a batch size profile. Cadence can select different plans at the same batch size because it remembers which requests lost time on earlier steps.</p>\n"
+    },
+    {
+      "id": "chiplet-gpus",
+      "short_title": "Chiplet GPUs",
+      "title": "Characterizing and Optimizing LLM Serving on Chiplet GPUs",
+      "authors": [
+        "Chihan Cui",
+        "Yang Zhou",
+        "Ming Liu"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.39729v1",
+      "institutions": [
+        "uw-madison",
+        "uc-davis"
+      ],
+      "primary_dimension": "disaggregation",
+      "dimensions": [
+        "disaggregation",
+        "memory"
+      ],
+      "problems": [
+        "KV transfer interference",
+        "Uneven GPU link contention"
+      ],
+      "featured": false,
+      "summary": "A vLLM connector lets the decoder reserve KV slots but asks the prefill GPU to push the data through queues that do not share a hardware pipe with compute.",
+      "body_html": "<h2>Why it matters</h2>\n<p>Two links can deliver nearly identical bandwidth while slowing attention by different amounts. On AMD MI300X, responses to remote reads compete with local memory traffic inside an I/O die. The physical port a transfer uses matters even when the GPUs appear equally well connected.</p>\n<h2>Core method</h2>\n<p>The decoder reserves space for the next prompt and returns offsets and memory handles. Instead of fetching the keys and values itself, it lets the prefill worker write them directly using a DMA engine. <a href=\"https://arxiv.org/pdf/2612.39729v1#page=8\">Section 4.1</a> explains why changing which GPU initiates the copy changes the pressure on the serving GPU.</p>\n<p>At startup, <a href=\"https://arxiv.org/pdf/2612.39729v1#page=9\">Algorithm 1</a> probes where streams run and keeps transfer queues off the pipes that issue compute work. Each peer uses an ordered stream. A single completion event after the last layer tells the receiver when the request is ready.</p>\n<h2>Contributions</h2>\n<p>The authors vary transfer direction, queue placement and physical port assignment separately. A swap of two decoder ranks tests whether changing the physical route alone can reduce stalls without touching the attention kernel.</p>\n<h2>Strengths and limitations</h2>\n<p>With Qwen3-235B on eight MI300X GPUs, 8K prompts and 64 output tokens, <a href=\"https://arxiv.org/pdf/2612.39729v1#page=11\">Table 2</a> reports p95 time per output token of 40.52 ms with the original pull configuration and 18.57 ms with all three changes. Throughput barely changed. The same push placement without queue coordination crashed in this test. The port preferences are specific to the tested hardware.</p>\n<h2>What to improve</h2>\n<p>Repeat the queue and port tests with traffic crossing a network adapter. Measure how much of the delay still comes from local memory contention when the network link limits transfer speed.</p>\n<h2>Connections</h2>\n<p><a href=\"../distserve/index.md\">DistServe</a> lets the decoder pull a completed prompt when it has space, leaving the prefill GPU to buffer bursts. The chiplet implementation keeps the decoder in charge of allocating space but transfers responsibility for moving the bytes to the sender.</p>\n"
     },
     {
       "id": "chronoserve",
@@ -4445,6 +4991,34 @@
       "body_html": "<h2>Why it matters</h2>\n<p>While a coding agent waits for a test suite, its GPU can summarize documents. On a fanless laptop the heat from those summaries can slow the next foreground prompt even after the GPU is free. A pause at the start of the wait helps little if later work heats the chip again.</p>\n<h2>Core method</h2>\n<p>CoolFill uses command structure and prior waits to estimate how soon an unfinished call will return. It times the same chunk of each sufficiently long background prompt to detect slowing without reading GPU clocks. The estimated benefit of cooling decreases as the GPU idles.</p>\n<p>At each chunk boundary, <a href=\"https://arxiv.org/pdf/2612.28004v1#page=4\">Algorithm 1</a> weighs a pause against the cost of delaying queued jobs. It credits faster foreground prefill only if the tool returns during the pause. Otherwise, resuming background work could erase the benefit. When the tool returns, at most one running chunk or decode step must finish.</p>\n<h2>Contributions</h2>\n<p><a href=\"https://arxiv.org/pdf/2612.28004v1#page=3\">Figure 3</a> separates the effects of pause length and placement. The scheduler uses short guards to avoid blocking the handoff and longer pauses to protect the prefill that follows.</p>\n<h2>Strengths and limitations</h2>\n<p>In <a href=\"https://arxiv.org/pdf/2612.28004v1#page=5\">Table I</a>, the authors replayed 33 tool returns alongside 24 summaries on a fanless M4 MacBook Air with 4-bit Qwen2.5-7B. Compared with continuous backfilling, default CoolFill cut median time from tool return to first token from 6.36 to 5.14 seconds. Mean background delivery time rose from 619 to 677 seconds. The replay repeats one held-out coding session on one device.</p>\n<h2>What to improve</h2>\n<p>Replay the same waits on devices with different cooling systems. Measure whether a pause calibrated on one laptop still helps when the tool itself heats the CPU.</p>\n<h2>Connections</h2>\n<p><a href=\"../tracelab/index.md\">TraceLab</a> measures how long tools run. CoolFill <a href=\"https://arxiv.org/pdf/2612.28004v1#page=5\">uses those waits</a> to estimate the chance of a return during a proposed pause, then tests the policy on a session excluded from that estimate.</p>\n<p><a href=\"../pelm/index.md\">PELM</a> changes processor clocks and how deeply the model verifies draft tokens. CoolFill works without clock control and changes when background requests run, paying for cooling with queue delay.</p>\n"
     },
     {
+      "id": "coordflow",
+      "short_title": "CoordFlow",
+      "title": "CoordFlow: Taming PCIe Contention Collapse via Time-Shared Link Scheduling for LLM Serving",
+      "authors": [
+        "Desen Sun",
+        "Sihang Liu"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.33453v1",
+      "institutions": [
+        "waterloo"
+      ],
+      "primary_dimension": "scheduling",
+      "dimensions": [
+        "scheduling",
+        "memory"
+      ],
+      "problems": [
+        "PCIe contention",
+        "Collective stalls during offload"
+      ],
+      "featured": false,
+      "summary": "CoordFlow schedules host copies and GPU exchanges on shared PCIe links so a weight prefetch cannot monopolize a port needed by the next layer.",
+      "body_html": "<h2>Why it matters</h2>\n<p>Starting a KV reload early seems harmless when a request is still waiting for admission. On some PCIe topologies, that copy can slow the GPU exchange needed by every request already running.</p>\n<h2>Core method</h2>\n<p>CoordFlow groups peer transfers into <a href=\"https://arxiv.org/pdf/2612.33453v1#page=6\">rounds</a> in which each send and receive port is used at most once. The runtime overlaps those rounds with computation and keeps conflicting host traffic off the same path.</p>\n<p>A synchronous exchange gets priority over a prefetch. Since an issued copy cannot be interrupted, the <a href=\"https://arxiv.org/pdf/2612.33453v1#page=7\">scheduler</a> profiles the gaps between urgent transfers and cuts lower priority work into pieces that fit. A newly ready collective can take the next gap without waiting for an entire reload.</p>\n<h2>Contributions</h2>\n<p>The unit of scheduling is a link transfer, not a request. The design distinguishes transfers that block the next layer from those with time to spare even when both move the same kind of data.</p>\n<h2>Strengths and limitations</h2>\n<p>The <a href=\"https://arxiv.org/pdf/2612.33453v1#page=10\">link measurements</a> show why topology matters. When peer traffic went through PCIe switches on the four A100 PIX/PXB server running Qwen3 expert and KV offloading workloads, FluxMoE and Strata came within 8% of CoordFlow’s link rate. The larger differences arose when transfers shared more of their path. Link bandwidth alone is not a request latency measurement.</p>\n<h2>What to improve</h2>\n<p>Replay the same requests with randomized gaps between collectives. Track both how long urgent transfers wait and how often a lower priority reload misses its admission deadline.</p>\n<h2>Connections</h2>\n<p><a href=\"../strata/index.md\">Strata</a> limits GPU resources consumed by cache transfers so inference can continue. CoordFlow controls when copies use a shared PCIe path so the next collective can proceed.</p>\n"
+    },
+    {
       "id": "core-app",
       "short_title": "CoRE + APP",
       "title": "Coordinated KV Cache Residency and Adaptive Prefix Eviction for Agentic LLM Serving",
@@ -4516,6 +5090,44 @@
       "featured": false,
       "summary": "Downshift frees blocks from active sequences by discarding low bits of their KV pages, then raises the precision of new writes when decoding speeds up.",
       "body_html": "<h2>Why it matters</h2>\n<p>A reasoning request can fit at admission but exhaust memory thousands of tokens later. Pausing another long answer interrupts its stream. Keeping every page at low precision also changes answers during quiet periods.</p>\n<h2>Core method</h2>\n<p>Downshift writes each completed page as separable groups of bits. Releasing the refinement bits turns an INT8 page into an INT4 page without reading and requantizing the whole cache. The attention kernel reads pages of different precisions in one batch.</p>\n<p>On an allocation failure the <a href=\"https://arxiv.org/pdf/2612.18060v1#page=6\">controller</a> looks for other running sequences that can cover the shortfall. If even their combined savings would fall short, it leaves their precision intact and lets vLLM preempt. Slow decode steps can also trigger demotion. Recovery affects future writes, not discarded bits.</p>\n<h2>Contributions</h2>\n<p>The page layout makes precision a decision the scheduler can revisit during a request. An optional verification mode saves discarded bits on the host and withholds provisional tokens until an INT8 check.</p>\n<h2>Strengths and limitations</h2>\n<p>On one H200 serving Qwen3-8B on the FreeInference agent trace, <a href=\"https://arxiv.org/pdf/2612.18060v1#page=8\">Section 4</a> reports that 99% of requests met both the 2 s first-token and 100 ms mean output-token targets, versus 49% with FP8 and offloading. The host cache and deferred verification are mutually exclusive, so this result does not guarantee identical INT8 outputs.</p>\n<h2>What to improve</h2>\n<p>Vary burst duration at fixed total demand. Compare deferred verification with ordinary demotion on output agreement, host bytes and the longest silence a streaming client sees.</p>\n<h2>Connections</h2>\n<p><a href=\"../vllm/index.md\">PagedAttention</a> can swap or recompute a preempted sequence when blocks run out. Downshift keeps the block allocator and adds a chance to free blocks while other sequences keep decoding.</p>\n<p>Downshift takes conversation arrival times from <a href=\"../burstgpt/index.md\">BurstGPT</a> but substitutes long reasoning prompts. The resulting workload puts sustained KV growth under bursty arrivals. <a href=\"https://arxiv.org/pdf/2612.18060v1#page=7\">Method and evidence</a>.</p>\n"
+    },
+    {
+      "id": "energy-goodput",
+      "short_title": "Energy and goodput",
+      "title": "What Tokens per Second Hides: Load, Energy, and Goodput in LLM Serving on a Consumer GPU",
+      "authors": [
+        "Yichen Li",
+        "Zhenyu Qi",
+        "Jiajie Wang",
+        "Haotang Li",
+        "Xudong Yu",
+        "Zhihao Deng",
+        "Yutong Zhao",
+        "Sen He"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "AIPerf 2027",
+      "paper_url": "https://arxiv.org/pdf/2612.28002v1",
+      "institutions": [
+        "upenn",
+        "arizona",
+        "google",
+        "amazon-services",
+        "csulb"
+      ],
+      "primary_dimension": "evaluation",
+      "dimensions": [
+        "evaluation",
+        "scaling"
+      ],
+      "problems": [
+        "Energy per compliant token",
+        "Latency under load"
+      ],
+      "featured": false,
+      "summary": "This study charges GPU energy to tokens from requests that meet both latency targets, exposing loads where raw throughput hides failed requests.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A server can finish more tokens per second while making every user wait too long. Counting those late tokens as useful work makes overload look energy efficient.</p>\n<h2>Core method</h2>\n<p>The authors replay fixed prompt and output lengths at different arrival rates on one GPU. The <a href=\"https://arxiv.org/pdf/2612.28002v1#page=3\">client</a> checks each request against a one second first token deadline and a ten second completion deadline. The same run energy is divided first by all output tokens, then by tokens from requests passing both tests. The second ratio has no finite value when every request misses.</p>\n<h2>Contributions</h2>\n<p>The study repeats selected loads and changes client connection handling. This separates sensitivity to the measurement setup from the effects of changing the model.</p>\n<h2>Strengths and limitations</h2>\n<p>In one <a href=\"https://arxiv.org/pdf/2612.28002v1#page=5\">short prompt sweep</a> on an RTX 4090 with vLLM and BF16 Qwen2.5-7B, raising the rate from 12 to 16 requests per second lowered energy per output token from 0.293 to 0.277 joules. Attainment fell from 96% to zero. Repeats at 12 requests per second did not consistently clear 95%, so that point is not a stable capacity estimate.</p>\n<h2>What to improve</h2>\n<p>Vary prompt and response lengths independently, then check whether energy rankings change when prefix caching is enabled.</p>\n<h2>Connections</h2>\n<p><a href=\"../smooth-goodput/index.md\">Smooth Goodput</a> gives partial credit when a stream falls behind a reader. This study counts no tokens from a request that misses either deadline. A small miss can therefore change the reported energy cost abruptly.</p>\n"
     },
     {
       "id": "evodp",
@@ -4621,6 +5233,131 @@
       "body_html": "<h2>Why it matters</h2>\n<p>Two requests may each generate one token while one reads thousands more KV pages than the other. Assigning both the same number of attention tasks can leave the shorter request waiting for an expensive range on the longer one.</p>\n<h2>Core method</h2>\n<p>On the H20 and C550 paths, <a href=\"https://arxiv.org/pdf/2612.20395#page=4\">Algorithm 1</a> searches for the smallest common limit on pages per range that fits the available task slots and per-row cap. Longer histories receive more slots. In the <a href=\"https://arxiv.org/pdf/2612.20395#page=5\">worked example</a>, a limit of 15 pages needs 13 slots, while 16 pages needs only 10 and fits a budget of 12.</p>\n<p>Each range writes a partial result and a normalization term. The merge reads only that request’s live slots and writes to the expected output layout. The worker keeps the same range map for subsequent layers in this step.</p>\n<h2>Contributions</h2>\n<p>KVStripe changes the distribution of attention work without reordering the requests or moving the underlying KV pages. The evaluation separates the effects of range assignment and output layout.</p>\n<h2>Strengths and limitations</h2>\n<p>For BF16 Qwen3-8B with four-way tensor parallelism on C550, <a href=\"https://arxiv.org/pdf/2612.20395#page=8\">Table II</a> reports 11.94% and 12.11% higher goodput than vLLM with FlashAttention in the two orders of the long Bailian coding replay. The targets were one second to first token and 40 ms per output token. Relaxing the second limit to 80 ms reduced both gains to about 2%.</p>\n<h2>What to improve</h2>\n<p>Hold total history pages constant while increasing the length skew across requests. Compare the common page limit with equal splits on merge time and the number of requests meeting both deadlines.</p>\n<h2>Connections</h2>\n<p><a href=\"../vllm/index.md\">PagedAttention</a> tells the kernel where a request’s KV blocks reside. KVStripe keeps that mapping and decides how many parallel tasks should read those blocks in the current step.</p>\n"
     },
     {
+      "id": "mia",
+      "short_title": "MIA",
+      "title": "Model as Inference Advisor: Leveraging LLM Semantics for Agentic KV Cache Scheduling",
+      "authors": [
+        "Zewen Huang",
+        "Xiangwen Zhuge",
+        "Yingkun Hu",
+        "Zheng Yang",
+        "Yunhao Liu"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.33167v1",
+      "institutions": [
+        "tsinghua"
+      ],
+      "primary_dimension": "memory",
+      "dimensions": [
+        "memory",
+        "scheduling"
+      ],
+      "problems": [
+        "Tool return uncertainty",
+        "Late cache restoration"
+      ],
+      "featured": false,
+      "summary": "MIA uses a model's description of a tool call and past timing errors to decide when to move an idle agent's cache.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A file check and a full build can both appear to the server as a shell call. Offloading the first session may leave the agent waiting for its cache. Keeping the second one on the GPU can displace the histories of agents that return sooner.</p>\n<h2>Core method</h2>\n<p>The runtime starts with the timing history of the tools involved. In the <a href=\"https://arxiv.org/pdf/2612.33167v1#page=12\">evaluated implementation</a>, if a call is still running after three seconds, the same model gets a separate request to describe the operation, its scope and execution mode, and a plausible return window.</p>\n<p>The controller corrects the window using errors on past calls, blends that forecast with the tool history and <a href=\"https://arxiv.org/pdf/2612.33167v1#page=6\">conditions on the time already spent waiting</a>. It can offload a prefix whose owner is unlikely to return soon. Before fetching it back, the controller rechecks which pages are missing and whose cache a transfer would displace.</p>\n<h2>Contributions</h2>\n<p>The model supplies timing evidence without issuing memory commands. The runtime can still use its statistical forecast while waiting for the hint or if the hint is invalid.</p>\n<h2>Strengths and limitations</h2>\n<p>In a Terminal40 replay at 0.030 jobs per second with Qwen3.5-9B on one A100, <a href=\"https://arxiv.org/pdf/2612.33167v1#page=9\">Table 2</a> reports 5.971 seconds to first token on average, versus 6.359 without hints and 6.895 for vLLM with Mooncake storage. This includes the extra model work. The replay fixes tool waits and generated answers, so it cannot show how live agents would change their behavior.</p>\n<h2>What to improve</h2>\n<p>Change the build machine's speed halfway through a run. Measure how quickly the timing estimates recover and how many prefetched bytes leave the GPU before reuse.</p>\n<h2>Connections</h2>\n<p><a href=\"../symphony/index.md\">SYMPHONY</a> uses a profiled agent graph to signal which agents may run next. MIA spends extra inference work to estimate when the current session will return, even when successive calls use the same tool.</p>\n"
+    },
+    {
+      "id": "moeving",
+      "short_title": "MoEving",
+      "title": "Beyond Token Balance: Chasing the Drifting Optimum of Expert Placement in MoE Serving",
+      "authors": [
+        "Yicheng Xing",
+        "Xiayi Wang",
+        "Dahu Feng",
+        "Jianan Zhang",
+        "Yuping Zhao",
+        "Rong Zhao"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.37069v1",
+      "code_url": "https://github.com/myonie-git/moeving",
+      "institutions": [
+        "tsinghua",
+        "pku"
+      ],
+      "primary_dimension": "routing",
+      "dimensions": [
+        "routing",
+        "scheduling"
+      ],
+      "problems": [
+        "Expert placement under workload drift",
+        "Communication and compute imbalance"
+      ],
+      "featured": false,
+      "summary": "MoEving prices expert placements by predicted execution time, spreads short bursts over replicas and moves weights when the request mix has drifted far enough.",
+      "body_html": "<h2>Why it matters</h2>\n<p>If a token selects two experts on one GPU, the system can send its activation once and combine the results there. Moving one expert to another GPU may even out token counts while adding a second network round trip. Whether the move helps depends on the links and when each GPU can start communicating.</p>\n<h2>Core method</h2>\n<p>For each candidate layout, the evaluator counts work per expert and reconstructs traffic in both directions. It carries each rank's ready time through dispatch, expert computation and the return of results. <a href=\"https://arxiv.org/pdf/2612.37069v1#page=6\">Equations 2 and 3</a> explain how a placement becomes a predicted finishing time. The optimizer tests changes near the slowest stage and updates only the affected traffic and assignments.</p>\n<p><a href=\"https://arxiv.org/pdf/2612.37069v1#page=8\">Figures 9 to 11</a> separate three kinds of change. Replicas absorb short fluctuations without moving weights. A sustained change in routed token counts triggers a new search from the current layout. A shift in incoming languages or tasks can start that search early.</p>\n<h2>Contributions</h2>\n<p>The same cost model can hold a batch fixed and move experts, or hold the placements fixed and assign waiting requests to clusters. This lets the scheduler account for how an arrival fits the experts already in place.</p>\n<h2>Strengths and limitations</h2>\n<p>The authors <a href=\"https://arxiv.org/pdf/2612.37069v1#page=12\">timed eight segments</a> from a day of Qwen3-235B trace replay. Relative to token balancing, latency fell by 18.0% on eight A100s and 43.4% on eight RTX 3090s. The separate weeklong study of how often to move weights uses predicted step times, so it does not establish a weeklong reduction in user latency.</p>\n<h2>What to improve</h2>\n<p>Replay the same changes in traffic under competing network load. Compare predicted and measured placement rankings before and after recalibrating link costs.</p>\n<h2>Connections</h2>\n<p><a href=\"../gimbal/index.md\">Gimbal</a> uses a matrix of source engines and experts to weigh remote traffic against load balance. MoEving also tracks which experts a single token uses together. That finer record distinguishes two transfers from one shared transfer even when aggregate expert counts match.</p>\n"
+    },
+    {
+      "id": "oras",
+      "short_title": "ORAS",
+      "title": "ORAS: Opportunistic Runahead for Memory-Constrained Agent Serving",
+      "authors": [
+        "Eunyeong Cho",
+        "Jinha Chung",
+        "Jehyeon Bang",
+        "Minsoo Rhu"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.31797v1",
+      "institutions": [
+        "kaist"
+      ],
+      "primary_dimension": "scheduling",
+      "dimensions": [
+        "scheduling",
+        "memory",
+        "decoding"
+      ],
+      "problems": [
+        "Blocked agent turns",
+        "Incomplete GPU prefix residency"
+      ],
+      "featured": false,
+      "summary": "ORAS lets an agent draft with a partial GPU prefix while it waits for enough memory to restore the whole history.",
+      "body_html": "<h2>Why it matters</h2>\n<p>An agent returns from a tool call while a long request at the front of the queue waits for GPU memory. The returning agent may need only a few new cache blocks. Even if some history is missing, it may have enough context on the GPU to propose tokens.</p>\n<h2>Core method</h2>\n<p>At the end of a turn, ORAS backs up the full cache on the CPU. It makes the system prompt, task and recent outputs and observations <a href=\"https://arxiv.org/pdf/2612.31797v1#page=6\">less likely to be overwritten</a>. A request whose entire prefix survives can skip the restoration queue if the new input fits.</p>\n<p>A partial hit keeps its <a href=\"https://arxiv.org/pdf/2612.31797v1#page=7\">place in the queue</a>. If predicted savings justify the extra batch latency, the model drafts from protected blocks and the current turn. Processing the new input and checking drafts both require full context. <a href=\"https://arxiv.org/pdf/2612.31797v1#page=8\">Two alternating buffers</a> let the GPU read one layer while it fetches the missing blocks of the next. Once the full cache fits and the request reaches the front, ordinary decoding resumes.</p>\n<h2>Contributions</h2>\n<p>The system separates permission to do useful work from permission to restore all pages. A separate baseline admits full hits first, isolating how much waiting remains for agents with incomplete prefixes.</p>\n<h2>Strengths and limitations</h2>\n<p>In the <a href=\"https://arxiv.org/pdf/2612.31797v1#page=10\">SWE-bench Lite replay</a> with Seed-OSS-36B on one GH200 and one new task every 100 seconds, waiting accounted for 10.6% of mean task completion time with ORAS versus 80.7% with first-come, first-served vLLM and LMCache. These are shares of time, not speedups. The <a href=\"https://arxiv.org/pdf/2612.31797v1#page=11\">slower link experiment</a> emulates PCIe by stretching transfers on the GH200.</p>\n<h2>What to improve</h2>\n<p>Test on a native PCIe system and vary the volume of competing host transfers. Record how often the gate permits a round and how long fully resident requests pause during verification.</p>\n<h2>Connections</h2>\n<p><a href=\"../vllm/index.md\">PagedAttention</a> uses block tables and reference counts to share KV pages. ORAS keeps references to likely draft blocks across a tool call, then lists just those blocks and the current turn for drafting.</p>\n<p><a href=\"../callo/index.md\">Callo</a> drafts from invalidated history while a prefill worker repairs it. ORAS drafts from an incomplete history while waiting for space, and can check proposals before the entire cache fits on the GPU.</p>\n"
+    },
+    {
+      "id": "padding-aware",
+      "short_title": "Padding-aware SD",
+      "title": "Padding-Aware Adaptive Speculative Decoding for Efficient Deterministic LLM Serving",
+      "authors": [
+        "Jaeyeong Park",
+        "Changjo Lee",
+        "Myeonggyun Han"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.31105v1",
+      "institutions": [
+        "knu"
+      ],
+      "primary_dimension": "decoding",
+      "dimensions": [
+        "decoding",
+        "scheduling"
+      ],
+      "problems": [
+        "Idle padding slots",
+        "Reproducible generation"
+      ],
+      "featured": false,
+      "summary": "A fixed verification batch can spend empty rows on draft tokens while preserving the shape of the target model invocation.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A server may reserve a fixed number of rows to make output reproducible as other requests arrive and leave. A quiet batch then executes many padding rows. The question is how to put them to work without changing the execution shape.</p>\n<h2>Core method</h2>\n<p>Each request keeps one row for its current token. The controller ranks additional rows by the chance that the draft prefix survives to that position. <a href=\"https://arxiv.org/pdf/2612.31105v1#page=4\">Section 3.3</a> treats drafting depth as a cost paid by the entire batch, even if just one request will use the deepest token.</p>\n<p>The <a href=\"https://arxiv.org/pdf/2612.31105v1#page=5\">verification engine</a> packs the chosen prefixes and pads the remaining rows. Masks isolate requests. Token selection follows committed output positions, so a rejected guess does not advance the logical stream for the next round.</p>\n<h2>Contributions</h2>\n<p>The system separates a shared decision about how far to draft from individual decisions about how many guesses to verify. A fixed target shape no longer implies a fixed speculation length.</p>\n<h2>Strengths and limitations</h2>\n<p>In <a href=\"https://arxiv.org/pdf/2612.31105v1#page=8\">Figure 9</a>, the adaptive policy cut mean completion latency by 33.9% to 35.2% relative to Static-K at four to five queries per second. The mixed workload used Qwen3-32B on one H200 with 128 target rows. At one to two queries per second the policies were close and planning added overhead.</p>\n<h2>What to improve</h2>\n<p>Vary the fixed row count while replaying identical arrivals. Measure controller time, unused rows and whether each output still matches a run without neighboring requests.</p>\n<h2>Connections</h2>\n<p><a href=\"../adaptive-speculation/index.md\">Adaptive speculation</a> tunes a shared draft length for each batch size. Padding-aware decoding adapts that choice to a fixed row budget and allocates different prefix lengths to requests.</p>\n<p><a href=\"../cadence/index.md\">Cadence</a> limits verification by the delay a protected request can afford. Padding-aware decoding limits it by spare rows in a fixed invocation, even when all requests can tolerate a longer step.</p>\n"
+    },
+    {
       "id": "pd-next",
       "short_title": "PD Next",
       "title": "PD Next: Reconciling Prefill and Decode for High-Goodput Sparse-Attention MoE Serving",
@@ -4651,6 +5388,219 @@
       "featured": false,
       "summary": "PD Next separates prompt and decode attention but shares expert GPUs and spare KV capacity, giving decode priority when expert work overlaps.",
       "body_html": "<h2>Why it matters</h2>\n<p>In a large mixture-of-experts service, assigning a complete model to each phase duplicates expert weights. Moving experts onto separate GPUs saves that space but can leave memory unused on those GPUs and make a short decode wait behind a long prefill.</p>\n<h2>Core method</h2>\n<p>In the <a href=\"https://arxiv.org/pdf/2612.26609#page=7\">eight-GPU layout</a>, two GPUs run prefill attention, two run decode attention and four serve the routed experts. A global page directory pools spare memory from all three groups. Decode can refer to the same main KV pages that prefill populated.</p>\n<p>Attention signals an approaching decode operation before its activations reach the experts. The prefill kernel yields at a tile boundary so decode can use the experts, then resumes unfinished work.</p>\n<h2>Contributions</h2>\n<p>Pooling reclaims memory on the expert GPUs for histories. Advance notice limits contention at the shared experts while allowing prefill to use their otherwise idle compute time.</p>\n<h2>Strengths and limitations</h2>\n<p>On one eight-GPU NVLink node serving GLM-5.3 with NVFP4 weights, the <a href=\"https://arxiv.org/pdf/2612.26609#page=10\">900-second AgentX replay</a> reached 1.73 times the output goodput of the strongest split baseline, the cache-aware 1P1D configuration with four-way data parallelism. The comparison uses 120 versus 60 active sessions under the same 10-second first-token and 20-ms per-token targets. The shorter replay samples less context than a full session run.</p>\n<h2>What to improve</h2>\n<p>Repeat the comparison at equal concurrency over the full AgentX profiles. Record remote page reads and decode waits at expert boundaries to separate memory gains from scheduling gains.</p>\n<h2>Connections</h2>\n<p><a href=\"../distserve/index.md\">DistServe</a> gives each phase independent model workers. PD Next keeps attention separate but reunites both phases at the experts, exchanging some isolation for more KV space.</p>\n"
+    },
+    {
+      "id": "portix",
+      "short_title": "Portix",
+      "title": "Portix: Efficient LLM Inference Rescheduling via Progressive KV Cache Migration",
+      "authors": [
+        "Yu Zhao",
+        "Shihao Zhou",
+        "Boyu Liu",
+        "Zaige Fei",
+        "Han Tian",
+        "Di Chai",
+        "Dian Shen",
+        "Junxue Zhang"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.31839v1",
+      "institutions": [
+        "ustc",
+        "sufe",
+        "seu"
+      ],
+      "primary_dimension": "scheduling",
+      "dimensions": [
+        "scheduling",
+        "memory"
+      ],
+      "problems": [
+        "Delayed source memory release",
+        "Long context migration"
+      ],
+      "featured": false,
+      "summary": "Portix moves an active request after copying its most stable high-attention KV blocks, then refills the missing history while the destination generates tokens.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A server may need to move a long request to make space for one waiting in its queue. Even if the first request continues generating during the copy, a second request can wait several seconds for that transfer to free any memory.</p>\n<h2>Core method</h2>\n<p>The local scheduler estimates how many blocks a move would free relative to how many it must send first. It favors requests where largely the same blocks attract attention across recent steps. <a href=\"https://arxiv.org/pdf/2612.31839v1#page=7\">Figure 10</a> illustrates the two checks: overlap of the most important blocks and change in the full attention distribution.</p>\n<p>The source keeps decoding as it sends the selected blocks. It pauses to send the latest additions and metadata, then hands execution to the receiver. <a href=\"https://arxiv.org/pdf/2612.31839v1#page=6\">Figure 9</a> shows the remaining history moving after the handoff. The sender frees each batch of blocks as the receiver incorporates it.</p>\n<h2>Contributions</h2>\n<p>The authors modify FlashAttention to record one ratio per block. A reverse scan recovers the attention mass of each block for migration decisions without writing the full attention matrix to memory.</p>\n<h2>Strengths and limitations</h2>\n<p>For 32K GovReport prompts with Qwen2.5-32B on two instances of four RTX 3090s each, <a href=\"https://arxiv.org/pdf/2612.31839v1#page=9\">Figure 11</a> reports handoff in 3.06 seconds versus 18.75 seconds for Llumnix. This measures when decoding changes hands. The remaining bytes still have to move, and <a href=\"https://arxiv.org/pdf/2612.31839v1#page=10\">generation can diverge</a> while some history is missing.</p>\n<h2>What to improve</h2>\n<p>Delay the background refill and measure how often the next token changes for migrated requests alone. Track when the system should fall back to copying the complete history.</p>\n<h2>Connections</h2>\n<p>Portix <a href=\"https://arxiv.org/pdf/2612.31839v1#page=8\">extends</a> the migration coordinator in <a href=\"../llumnix/index.md\">Llumnix</a>. Both copy blocks while the sender generates, but Llumnix waits for the full history before transferring ownership.</p>\n<p><a href=\"../vllm/index.md\">PagedAttention</a> separates a block's logical position from its physical location. Portix uses this mapping to <a href=\"https://arxiv.org/pdf/2612.31839v1#page=8\">install late blocks</a> at their original positions between decode steps.</p>\n"
+    },
+    {
+      "id": "power-planning",
+      "short_title": "Power-aware planning",
+      "title": "When Power Is the Limit: Power-Aware Planning for LLM Training and Serving on AMD Instinct GPUs",
+      "authors": [
+        "Anshu Raina",
+        "Rajesh Poornachandran",
+        "Yanyuan Qin",
+        "Kailash Gogineni",
+        "Ravi Gupta",
+        "Shiksha Patel",
+        "Peyman Razaghi",
+        "Lorri Rao",
+        "Yao Fu",
+        "Meena Arunachalam",
+        "Zhenyu Gu",
+        "Emad Barsoum"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.35957v1",
+      "institutions": [
+        "amd"
+      ],
+      "primary_dimension": "scaling",
+      "dimensions": [
+        "scaling",
+        "disaggregation",
+        "evaluation"
+      ],
+      "problems": [
+        "Site power limits",
+        "Prefill and decode capacity"
+      ],
+      "featured": false,
+      "summary": "A planner assigns GPUs and power caps to separate prefill and decode pools so that both phases meet their latency targets under a shared budget.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A site may have eight GPUs but too little power to run them all at full speed. Turning off three GPUs changes parallelism. Capping all eight equally can slow prompt processing enough to invalidate the original serving plan.</p>\n<h2>Core method</h2>\n<p>The <a href=\"https://arxiv.org/pdf/2612.35957v1#page=5\">planner</a> profiles each pool at full speed. A model of clock speed under a cap then adjusts the rate and latency of each candidate. Prompt processing spends more time on compute, while decoding spends more time reading weights and cached states. A watt need not buy the same speedup in both pools.</p>\n<p>The planner discards configurations that miss the output token deadline or exceed the budget. It limits prefill utilization to leave room for queueing. After converting prompt capacity into output tokens per second, the slower pool determines the score.</p>\n<h2>Contributions</h2>\n<p>The paper separates choosing a deployment from enforcing a cap. A planned deployment can leave GPUs idle even when more are physically available.</p>\n<h2>Strengths and limitations</h2>\n<p>On eight MI325X GPUs serving Qwen3-8B, <a href=\"https://arxiv.org/pdf/2612.35957v1#page=14\">Table 6</a> reports that the plan met both targets in all six capped interactive and chat cases. The uniform cap missed the output token deadline in four. For interactive traffic at 70% power the miss was only 0.1 ms. These are host measurements, unlike the <a href=\"https://arxiv.org/pdf/2612.35957v1#page=12\">64 GPU projections</a>.</p>\n<h2>What to improve</h2>\n<p>Repeat the sweep with bursty arrivals and measure tail latency when the prompt length distribution drifts away from the profile.</p>\n<h2>Connections</h2>\n<p><a href=\"../distserve/index.md\">DistServe</a> sizes distinct prompt and generation pools under latency constraints. Power-aware planning keeps that split and searches cap settings as well, since lower clocks can change which pool limits throughput.</p>\n"
+    },
+    {
+      "id": "rackrelay",
+      "short_title": "RackRelay",
+      "title": "RackRelay: Dynamic, High-Density Multi-LLM Serving on Rack-Scale GPUs",
+      "authors": [
+        "Yiming Xiang",
+        "Haiyang Shi",
+        "Jiaxin Shan",
+        "Emmett Witchel",
+        "Liguang Xie"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.32713v1",
+      "institutions": [
+        "ut-austin",
+        "bytedance"
+      ],
+      "primary_dimension": "scaling",
+      "dimensions": [
+        "scaling",
+        "scheduling",
+        "memory"
+      ],
+      "problems": [
+        "Changing model popularity",
+        "Preemption of busy engines"
+      ],
+      "featured": false,
+      "summary": "RackRelay keeps initialized engines ready and can put a busy model to sleep or move its requests to another GPU without restarting ongoing decodes.",
+      "body_html": "<h2>Why it matters</h2>\n<p>An unexpected burst for one model can arrive while another still has a handful of long answers to finish. Waiting for those answers ties up GPU memory. Destroying the engine means rebuilding the runtime and repeating work when the model wakes.</p>\n<h2>Core method</h2>\n<p>A <a href=\"https://arxiv.org/pdf/2612.32713v1#page=5\">rack manager</a> owns the weight copies. An engine leases one and can later map the weights back at the same addresses to reuse its CUDA graphs. If it must sleep, it saves unfinished decodes' KV pages in host memory and releases its GPU memory.</p>\n<p>For a move, an initialized standby on the target GPU acquires its own lease. After the source finishes its current step, the standby copies the KV pages over NVLink. The original process relays new tokens to existing clients. Partially completed prefills restart from their prompts.</p>\n<h2>Contributions</h2>\n<p>The <a href=\"https://arxiv.org/pdf/2612.32713v1#page=6\">planner</a> considers waking, sleeping and migrating engines together. It scores how many requests are likely to satisfy both latency targets over the next 16 seconds, accounting for transition costs and interference among models sharing a GPU.</p>\n<h2>Strengths and limitations</h2>\n<p>Under <a href=\"https://arxiv.org/pdf/2612.32713v1#page=8\">rotating Chutes demand</a> with 32 models on eight rack GPUs, 96.16% of requests met both targets versus 87.77% with the authors' port of Prism. With 64 models these fractions fell to 70.98% and 67.48%. Each engine occupied one GPU without tensor parallelism, leaving coordinated moves of larger models untested.</p>\n<h2>What to improve</h2>\n<p>Repeat the burst experiment with several engines migrating over shared links. Count missed streaming deadlines for displaced requests separately from first-token misses for the newly popular model.</p>\n<h2>Connections</h2>\n<p>Like <a href=\"../prism/index.md\">Prism</a>, RackRelay uses kvcached to pool GPU memory for KV pages. It <a href=\"https://arxiv.org/pdf/2612.32713v1#page=10\">extends this approach</a> beyond idle model eviction by saving active decodes before putting an engine to sleep.</p>\n<p><a href=\"../llumnix/index.md\">Llumnix</a> copies an individual request in stages as it runs. RackRelay freezes an engine and transfers all its decodes together, relying on a fast link and a prepared destination to keep that pause short.</p>\n"
+    },
+    {
+      "id": "rampmeter",
+      "short_title": "RampMeter",
+      "title": "Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving",
+      "authors": [
+        "Euijun Chung",
+        "Jae Hyung Ju",
+        "Junhyeok Park",
+        "Moinuddin Qureshi",
+        "Hyesoon Kim"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.38927v1",
+      "institutions": [
+        "georgia-tech"
+      ],
+      "primary_dimension": "memory",
+      "dimensions": [
+        "memory",
+        "scheduling"
+      ],
+      "problems": [
+        "Persistent slowdown after traffic bursts",
+        "Eviction of reusable agent prefixes"
+      ],
+      "featured": false,
+      "summary": "RampMeter delays the first call of a new session when existing sessions are likely to need the remaining KV capacity.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A burst of new agents can slow the server even after arrivals return to normal. Evicted histories have to be computed again. That keeps sessions open longer, leaving more histories competing for the same cache and causing further evictions.</p>\n<h2>Core method</h2>\n<p>The server can have a full cache both before and after a collapse. Instead of counting occupied bytes, <a href=\"https://arxiv.org/pdf/2612.38927v1#page=8\">Equation 1</a> estimates how much state each session will need from its longest observed prompt and expected growth. Running and queued sessions count in full. An idle session counts in proportion to its chance of returning within 24 hours given its idle time.</p>\n<p>If a new session would push that sum past the combined GPU and host budget, <a href=\"https://arxiv.org/pdf/2612.38927v1#page=9\">RampMeter</a> queues its first call and rechecks at each scheduling step. Calls from admitted sessions bypass the gate so they can finish and release pressure.</p>\n<h2>Contributions</h2>\n<p>The authors distinguish a queue that drains slowly from a server that keeps losing capacity to redundant prefill. Their controller acts before the cache hit rate falls, using session profiles from separate trace days.</p>\n<h2>Strengths and limitations</h2>\n<p>In an Azure Copilot replay with Qwen3-30B-A3B on one H200, a twenty-minute burst left unguarded vLLM meeting no first-token deadlines for the rest of the run. With RampMeter, attainment returned to about 90% after the burst in <a href=\"https://arxiv.org/pdf/2612.38927v1#page=10\">Figure 18</a>. The target was five times the unloaded time to first token. New sessions arriving during the burst waited a median of 2,795 seconds in the <a href=\"https://arxiv.org/pdf/2612.38927v1#page=16\">single-seed hardware run</a>.</p>\n<h2>What to improve</h2>\n<p>Cap the wait for a first call. Report the fraction of new sessions that abandon the queue alongside the recovery time for ongoing sessions.</p>\n<h2>Connections</h2>\n<p><a href=\"../mooncake/index.md\">Mooncake</a> rejects a request if predicted first-token or decoding latency exceeds its target. RampMeter instead delays new sessions to keep enough space for returning agents, protecting later calls at the expense of new arrivals.</p>\n"
+    },
+    {
+      "id": "starinfer",
+      "short_title": "StarInfer",
+      "title": "StarInfer: Pooling Memory at Rack Scale for Inference in Large Scale-Up Domains",
+      "authors": [
+        "Ziming Mao",
+        "Zhongjie Chen",
+        "Jiaxiang Yu",
+        "William X. Zheng",
+        "Yifan Qiao",
+        "Yang Zhou",
+        "Scott Shenker",
+        "Ion Stoica"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.35240v1",
+      "institutions": [
+        "uc-berkeley",
+        "uc-davis",
+        "microsoft-research",
+        "icsi"
+      ],
+      "primary_dimension": "memory",
+      "dimensions": [
+        "memory",
+        "scheduling",
+        "disaggregation"
+      ],
+      "problems": [
+        "Replicated weights",
+        "Competing cache and layer transfers"
+      ],
+      "featured": false,
+      "summary": "StarInfer frees space for cached prefixes by fetching some model layers from peer GPUs, then schedules those fetches around urgent transfers.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A request can miss its local cache even when the next GPU has the entire prompt. Much of the space that could hold that prompt is taken by identical copies of model weights.</p>\n<h2>Core method</h2>\n<p>StarInfer tracks cached pages across replicas. A worker can fetch an existing prefix from a peer and compute only the suffix. It can also <a href=\"https://arxiv.org/pdf/2612.35240v1#page=8\">leave layers on a peer</a> and fetch them into rotating buffers as earlier layers execute.</p>\n<p>Those copies can interfere. <a href=\"https://arxiv.org/pdf/2612.35240v1#page=6\">Figure 9</a> shows a weight transfer blocking a KV handoff. Splitting the weight transfer into chunks lets a more urgent copy go first. A layer must arrive before execution, while a completed prompt must reach the decoder before its next available step.</p>\n<h2>Contributions</h2>\n<p>The system connects two memory decisions. Removing resident layers makes more cache hits possible, but those hits shorten prefill and leave less computation to hide the next layer fetch.</p>\n<h2>Strengths and limitations</h2>\n<p>In the <a href=\"https://arxiv.org/pdf/2612.35240v1#page=11\">Mooncake trace experiment</a> with DeepSeek-V3.2 on 16 GB200 GPUs, StarInfer sustained about 1.7 times the throughput of vLLM with Mooncake at the same hit ratio. More hits came from local or peer GPU memory. The benefit largely disappears when the baseline already keeps the working set in GPU memory.</p>\n<h2>What to improve</h2>\n<p>Hold prefix reuse constant and inject unrelated traffic on the same links. Measure when keeping another local layer saves more time than keeping its equivalent in KV pages.</p>\n<h2>Connections</h2>\n<p><a href=\"../mooncake/index.md\">Mooncake</a> pools reusable KV state across workers. StarInfer extends the pooling decision to model layers within a rack, so a layer fetch and a prefix hit can compete for the same link.</p>\n<p><a href=\"../coordflow/index.md\">CoordFlow</a> breaks host copies into gaps between PCIe collectives. StarInfer chunks layer fetches between peer GPUs so a prompt handoff with an earlier deadline can proceed.</p>\n"
+    },
+    {
+      "id": "sublet",
+      "short_title": "Sublet",
+      "title": "Sublet: Online LLM Replica Placement over Revocable GPU Leases",
+      "authors": [
+        "Yebo Feng",
+        "Yuqiang Sun",
+        "Xiaojun Jia",
+        "Konglin Zhu",
+        "Lei Jiao",
+        "Yang Liu"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.32187v1",
+      "code_url": "https://github.com/yebof/sublet",
+      "institutions": [
+        "ntu-sg",
+        "bupt",
+        "bj-multimodal",
+        "uoregon"
+      ],
+      "primary_dimension": "scaling",
+      "dimensions": [
+        "scaling",
+        "routing"
+      ],
+      "problems": [
+        "Revocable GPU capacity",
+        "Replica replacement delays"
+      ],
+      "featured": false,
+      "summary": "Sublet decides when spare GPUs are worth renting, how much warning to buy before a recall and when to warm a replacement replica.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A service can rent an idle GPU cheaply and still lose money if the owner takes it back before the next replica is ready. Requests keep arriving during the changeover. Sending them to an on-demand service adds a cost that a comparison of hourly rents misses.</p>\n<h2>Core method</h2>\n<p>For each additional replica, <a href=\"https://arxiv.org/pdf/2612.32187v1#page=8\">Algorithm 2</a> checks whether the fallback calls it could replace would cover rent and routing. It accounts for the time needed to load the model. When a lender gives notice, the policy can start a replacement while the old replica still serves.</p>\n<p>A <a href=\"https://arxiv.org/pdf/2612.32187v1#page=7\">spending guard</a> compares proposed commitments with a safer policy that relies on leased capacity only during guaranteed windows. If a plan exceeds its allowance, the guard tries fewer purchases before switching policies. A separate routing step allocates traffic to available replicas within latency limits or uses fallback.</p>\n<h2>Contributions</h2>\n<p>The analysis separates the value of advance notice from the cost of changing sites. The linked artifact supplies a simulator, trace download scripts and checks for the theoretical results.</p>\n<h2>Strengths and limitations</h2>\n<p>Across <a href=\"https://arxiv.org/pdf/2612.32187v1#page=10\">16 simulated weeks</a> with 20 cloud clusters and four spot pools, the median overflow bill fell by 46.2% relative to sending all overflow to fallback. <a href=\"https://arxiv.org/pdf/2612.32187v1#page=11\">Including the borrowers' own capacity</a> reduced the median saving to 5.3%. The weeks rotate a single held-out series of demand and availability. The evaluation models replica performance rather than timing a live GPU deployment.</p>\n<h2>What to improve</h2>\n<p>Replay recall notices on a small cluster and measure the full distribution of replacement times under concurrent checkpoint reads. Feed those measurements back into the rental decision.</p>\n<h2>Connections</h2>\n<p><a href=\"../serverlessllm/index.md\">ServerlessLLM</a> estimates checkpoint transfer time from model size and bandwidth to select a server. Sublet <a href=\"https://arxiv.org/pdf/2612.32187v1#page=21\">combines the same transfer term</a> with startup time to decide how early a replacement must begin loading before a lease ends.</p>\n"
     },
     {
       "id": "tilekv",
@@ -4755,6 +5705,65 @@
       "featured": false,
       "summary": "UnifiedSparse keeps cold KV pages on paired prefill GPUs and fetches selected tokens over NVLink so sparse decoding can retain longer histories.",
       "body_html": "<h2>Why it matters</h2>\n<p>Sparse attention might read only a few tokens of an old page now and pick different tokens at the next step. Discarding the rest is unsafe, yet retaining every page on the decoder limits how many sessions it can serve.</p>\n<h2>Core method</h2>\n<p>A prefill GPU and a decoder share an NVLink domain. The pair keeps hot pages near the decoder and parks cold ones in spare prefill memory. The scheduler tracks both persistent decode state and the space new prompts need.</p>\n<p>A sparse selection can touch just one token in a cold page. <a href=\"https://arxiv.org/pdf/2612.15197v2#page=7\">Section 4.4</a> fetches those tokens separately and promotes a whole page only when it gets hot. Local attention can proceed while remote tokens arrive.</p>\n<h2>Contributions</h2>\n<p>The design separates the unit of allocation from the unit of transfer. Per-layer block management lets different layers keep different hot sets without requiring a full token-level page table.</p>\n<h2>Strengths and limitations</h2>\n<p>On filtered long-context AgentX coding turns with Mistral-Large-4 and 32 H20-3e GPUs, <a href=\"https://arxiv.org/pdf/2612.15197v2#page=9\">Figure 10</a> reports 1.70 times the peak goodput of host-backed HiSparse. Only output tokens from requests meeting the 30 s first-token and 25 ms inter-token targets count. Short requests and sub-agent calls were excluded, so the test leaves more predictable demand for prefill memory than a mixed pool might see.</p>\n<h2>What to improve</h2>\n<p>Interleave cold short prompts with the long sessions. Measure prefill admission stalls and decode tail gaps as the memory reservation for cold pages grows.</p>\n<h2>Connections</h2>\n<p><a href=\"../distserve/index.md\">DistServe</a> can colocate pipeline stages so the decoder pulls a completed prompt over NVLink. UnifiedSparse keeps that link busy throughout decoding, using spare prefill memory in exchange for repeated sparse reads.</p>\n"
+    },
+    {
+      "id": "wattgpuplus",
+      "short_title": "WattGPU+",
+      "title": "Estimating the Energy of LLM Inference Services on Unmeasured GPUs",
+      "authors": [
+        "Mauricio Fadel Argerich",
+        "Jonathan Fürst",
+        "Marta Patiño-Martínez"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.11374v1",
+      "code_url": "https://github.com/maufadel/wattgpuplus",
+      "institutions": [
+        "upm",
+        "zhaw"
+      ],
+      "primary_dimension": "evaluation",
+      "dimensions": [
+        "evaluation",
+        "scaling"
+      ],
+      "problems": [
+        "Unmeasured GPUs",
+        "Idle energy and replica counts"
+      ],
+      "featured": false,
+      "summary": "WattGPU+ estimates the power needed to serve a traffic trace on hardware the operator has not benchmarked.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A GPU that uses little energy per token at saturation can be expensive overnight. A lightly loaded service still pays for an idle board, and extra replicas can multiply that cost.</p>\n<h2>Core method</h2>\n<p><a href=\"https://arxiv.org/pdf/2612.11374v1#page=7\">Figure 2</a> starts with a GPU specification sheet and a model configuration. Three predictors estimate power, time between tokens and offline throughput. Analytical corrections adjust those estimates for sequence lengths, batch size and load.</p>\n<p>For each time interval the <a href=\"https://arxiv.org/pdf/2612.11374v1#page=11\">service estimator</a> rounds the required replica count up and keeps at least one GPU. It divides traffic among those replicas and estimates power at that load. Repeating this calculation across the trace gives each hardware option a total energy bill.</p>\n<h2>Contributions</h2>\n<p>The method can compare devices before a team has access to all of them. The published repository includes the measurement data used to evaluate this prediction problem.</p>\n<h2>Strengths and limitations</h2>\n<p>In <a href=\"https://arxiv.org/pdf/2612.11374v1#page=20\">Table 12</a>, withholding the target GPU gave an 11.0% median absolute percentage error for weekly energy across 91 combinations. The authors combined scaled Azure traffic with measured reference points on configurations where one GPU could handle the peak. This does not test the cost of starting extra replicas.</p>\n<h2>What to improve</h2>\n<p>Compare the estimate with metered energy during real scale changes. Include both startup time and a minimum interval before removing a replica.</p>\n<h2>Connections</h2>\n<p><a href=\"../aibrix/index.md\">AIBrix</a> uses workload profiles and device benchmarks to select a hardware mix under latency constraints. WattGPU+ estimates energy from specifications and traffic when the candidate device cannot be measured.</p>\n"
+    },
+    {
+      "id": "zipback",
+      "short_title": "ZipBack",
+      "title": "ZipBack: Agentic LLM Serving with Lossless KV Compression and Write-Back",
+      "authors": [
+        "Chanyoung Moon",
+        "Jinwoo Jeong",
+        "Jeongseob Ahn"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.34404v1",
+      "institutions": [
+        "korea-university"
+      ],
+      "primary_dimension": "memory",
+      "dimensions": [
+        "memory"
+      ],
+      "problems": [
+        "Duplicate host KV storage",
+        "Decompression interference during decoding"
+      ],
+      "featured": false,
+      "summary": "ZipBack compresses evicted BF16 cache blocks on the GPU and restores them in layer groups without changing their values.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A host cache can be full of copies of the same prefixes still resident on the GPU. Writing a prefix only when the GPU evicts it frees space for more distinct histories, but puts the cost of saving it directly in the path of the next allocation.</p>\n<h2>Core method</h2>\n<p>When an agent's prefix leaves the GPU, <a href=\"https://arxiv.org/pdf/2612.34404v1#page=6\">ZipBack</a> uses the otherwise idle GPU to compress blocks of 16 tokens. A table encodes common combinations of sign and exponent in four bits. Rare combinations get an extra byte, and all seven mantissa bits survive. Blocks that exceed their host slot go to a spare pool uncompressed.</p>\n<p>When the agent returns, a <a href=\"https://arxiv.org/pdf/2612.34404v1#page=7\">bounded GPU kernel</a> reads host memory and restores BF16 pages in one pass. Small groups of early layers let attention start quickly. Larger groups later reduce kernel launches while other requests continue decoding.</p>\n<h2>Contributions</h2>\n<p>The authors replace the host pool in SGLang HiCache and check restored blocks bit for bit. Comparing two uncompressed policies with compressed write-back separates the benefit of delayed copying from that of the codec.</p>\n<h2>Strengths and limitations</h2>\n<p>With Qwen3-14B-AWQ on two RTX A5000 GPUs, 16 concurrent SWE-bench sessions and 18 GiB of host cache, <a href=\"https://arxiv.org/pdf/2612.34404v1#page=8\">Figure 8</a> reports mean first-token times of 35.9 seconds for write-through, 7.9 for ordinary write-back and 4.8 for ZipBack. At 100 GiB and up to 28 sessions all three policies hit 97.5% of prompt tokens, leaving little recomputation to avoid.</p>\n<h2>What to improve</h2>\n<p>Repeat the replay with different models and the same host slot budget. Track the fraction of blocks that overflow into the spare pool and the effect on tail latency.</p>\n<h2>Connections</h2>\n<p><a href=\"../sglang/index.md\">SGLang</a> finds reusable prefixes in a radix tree and evicts cold leaves. ZipBack preserves the tree and saves those leaves in compressed host slots so they can survive GPU eviction.</p>\n<p><a href=\"../strata/index.md\">Strata</a> limits the thread blocks used by GPU copies to protect inference. ZipBack applies a similar limit to a kernel that also decompresses the values, and groups layers to keep the transfer fast enough.</p>\n"
     }
   ]
 }

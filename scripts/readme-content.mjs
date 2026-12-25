@@ -13,7 +13,7 @@ function escapeCell(value) {
 
 function publication(paper) {
   const venue = escapeCell(paper.venue)
-  return venue.includes(String(paper.year)) ? venue : `${venue} ${paper.year}`
+  return /\b(?:19|20|21)\d{2}\b/.test(venue) ? venue : `${venue} ${paper.year}`
 }
 
 function groupByDate(papers, length) {

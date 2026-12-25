@@ -13,11 +13,31 @@ alibaba-cloud:
   short_name: Alibaba Cloud
   initials: AliC
   accent: '#e85c00'
+amazon-services:
+  name: Amazon.com Services LLC
+  short_name: Amazon
+  initials: AMZ
+  accent: '#c35a05'
+amd:
+  name: Advanced Micro Devices, Inc.
+  short_name: AMD
+  initials: AMD
+  accent: '#255744'
 apiphany:
   name: Apiphany
   short_name: Apiphany
   initials: API
   accent: '#6f53a2'
+arizona:
+  name: University of Arizona
+  short_name: Arizona
+  initials: UA
+  accent: '#ab0520'
+baidu:
+  name: Baidu (China) Co., Ltd.
+  short_name: Baidu
+  initials: BD
+  accent: '#3348bc'
 beihang:
   name: Beihang University
   short_name: Beihang
@@ -33,6 +53,16 @@ bit:
   short_name: BIT
   initials: BIT
   accent: '#174987'
+bj-multimodal:
+  name: Beijing Key Laboratory of Multimodal Data Intelligent Perception and Governance
+  short_name: Beijing Multimodal Lab
+  initials: BJML
+  accent: '#16477b'
+bupt:
+  name: Beijing University of Posts and Telecommunications
+  short_name: BUPT
+  initials: BUPT
+  accent: '#154a97'
 bytedance:
   name: ByteDance
   short_name: ByteDance
@@ -73,6 +103,11 @@ cmu:
   short_name: CMU
   initials: CMU
   accent: '#c32849'
+csulb:
+  name: California State University, Long Beach
+  short_name: CSU Long Beach
+  initials: CSULB
+  accent: '#83600c'
 cu-boulder:
   name: University of Colorado Boulder
   short_name: CU Boulder
@@ -193,6 +228,11 @@ ibm-research:
   short_name: IBM Research
   initials: IBM
   accent: '#0f62fe'
+icsi:
+  name: International Computer Science Institute
+  short_name: ICSI
+  initials: ICSI
+  accent: '#345e89'
 ict-cas:
   name: Institute of Computing Technology, Chinese Academy of Sciences
   short_name: ICT CAS
@@ -208,11 +248,31 @@ independent:
   short_name: Independent
   initials: Ind
   accent: '#63849e'
+innoferra:
+  name: Innoferra
+  short_name: Innoferra
+  initials: INNO
+  accent: '#21775e'
 intel:
   name: Intel
   short_name: Intel
   initials: IN
   accent: '#0068b5'
+kaist:
+  name: Korea Advanced Institute of Science and Technology
+  short_name: KAIST
+  initials: KAIST
+  accent: '#004191'
+knu:
+  name: Kyungpook National University
+  short_name: Kyungpook
+  initials: KNU
+  accent: '#bb1530'
+korea-university:
+  name: Korea University
+  short_name: Korea University
+  initials: KU
+  accent: '#8b0029'
 lmsys:
   name: LMSYS
   short_name: LMSYS
@@ -348,6 +408,11 @@ sea-ai-lab:
   short_name: Sea AI Lab
   initials: SAIL
   accent: '#1375b5'
+seu:
+  name: Southeast University
+  short_name: SEU
+  initials: SEU
+  accent: '#00684b'
 shanghai-ai-lab:
   name: Shanghai Artificial Intelligence Laboratory
   short_name: Shanghai AI Lab
@@ -403,6 +468,11 @@ stevens:
   short_name: Stevens
   initials: SIT
   accent: '#a32638'
+sufe:
+  name: Shanghai University of Finance and Economics
+  short_name: SUFE
+  initials: SUFE
+  accent: '#8d2042'
 sustech:
   name: Southern University of Science and Technology
   short_name: SUSTech
@@ -443,6 +513,11 @@ uc-berkeley:
   short_name: Berkeley
   initials: UCB
   accent: '#d9a338'
+uc-davis:
+  name: University of California, Davis
+  short_name: UC Davis
+  initials: UCD
+  accent: '#022851'
 uc-irvine:
   name: University of California, Irvine
   short_name: UC Irvine
@@ -473,6 +548,21 @@ uiuc:
   short_name: UIUC
   initials: UIUC
   accent: '#ff7331'
+uoregon:
+  name: University of Oregon
+  short_name: Oregon
+  initials: UO
+  accent: '#007030'
+upenn:
+  name: University of Pennsylvania
+  short_name: Penn
+  initials: Penn
+  accent: '#011f5b'
+upm:
+  name: Universidad Politécnica de Madrid
+  short_name: UPM
+  initials: UPM
+  accent: '#185c99'
 usm:
   name: Universiti Sains Malaysia
   short_name: USM
@@ -513,6 +603,11 @@ washington:
   short_name: UW
   initials: UW
   accent: '#674495'
+waterloo:
+  name: University of Waterloo
+  short_name: Waterloo
+  initials: UW
+  accent: '#866121'
 wuhan:
   name: Wuhan University
   short_name: WHU
@@ -533,6 +628,11 @@ yonsei:
   short_name: Yonsei
   initials: YU
   accent: '#003876'
+zhaw:
+  name: Zurich University of Applied Sciences
+  short_name: ZHAW
+  initials: ZHAW
+  accent: '#095788'
 zj-bigdata:
   name: Zhejiang Key Laboratory of Big Data Intelligent Computing
   short_name: Zhejiang Big Data Lab

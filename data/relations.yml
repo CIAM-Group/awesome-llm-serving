@@ -659,3 +659,197 @@ relations:
       PELM controls heat during decoding by changing processor clocks and the work per token.
       CoolFill cannot set the clocks and instead delays queued background jobs to protect
       the speed of the next foreground prefill.
+  - from: distserve
+    to: chiplet-gpus
+    type: contrasts
+    dimension: disaggregation
+    description: >-
+      DistServe lets the decoder pull KV when ready so the sender can buffer bursts.
+      On MI300X the decoder still allocates the slots, but letting the prefill GPU push into them avoids remote reads that compete with local memory traffic.
+  - from: gimbal
+    to: moeving
+    type: contrasts
+    dimension: routing
+    description: >-
+      Gimbal estimates traffic from counts per source and expert.
+      MoEving retains per-token assignments to count just one transfer when several selected experts share a destination, at the cost of a more detailed profile.
+  - from: llumnix
+    to: portix
+    type: extends
+    dimension: scheduling
+    description: >-
+      Portix extends the Llumnix migration coordinator to hand off a request after copying only stable high-attention blocks and recent additions.
+      The receiver continues decoding while the remaining history arrives, which can change the generated tokens.
+  - from: vllm
+    to: portix
+    type: adapts
+    dimension: memory
+    description: >-
+      PagedAttention maps logical KV blocks onto scattered physical pages.
+      Portix uses that mapping to insert late blocks at their original positions between decode steps as a migrated request regains its history.
+  - from: prism
+    to: rackrelay
+    type: extends
+    dimension: scaling
+    description: >-
+      RackRelay retains the shared kvcached pool used by Prism.
+      Where Prism evicts idle models, RackRelay can also put a busy engine to sleep by saving its unfinished decodes in host memory.
+  - from: llumnix
+    to: rackrelay
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      Llumnix overlaps staged copies of one request with decoding.
+      RackRelay pauses an entire engine and moves its active decodes together, trading the overlap for a single handoff to an initialized standby over NVLink.
+  - from: symphony
+    to: mia
+    type: contrasts
+    dimension: memory
+    description: >-
+      SYMPHONY signals possible next agents from a profiled call graph.
+      MIA spends extra model work on the current tool arguments to estimate
+      when a particular session will need its cache back.
+  - from: sglang
+    to: zipback
+    type: extends
+    dimension: memory
+    description: >-
+      SGLang tracks reusable prefixes in a radix tree and evicts cold leaves.
+      ZipBack keeps that index and gives evicted leaves a compressed host
+      representation that restores their original BF16 values.
+  - from: strata
+    to: zipback
+    type: adapts
+    dimension: memory
+    description: >-
+      Strata limits the thread blocks used by KV copies to protect concurrent
+      inference. ZipBack applies that control to a fused copy and decompression
+      kernel, using layer groups to avoid many small launches.
+  - from: distserve
+    to: atrium
+    type: generalizes
+    dimension: disaggregation
+    description: >-
+      In DistServe the decoder fetches KV to continue a request after prefill.
+      Atrium makes the received copy a shared prefix that any prefill worker
+      can read on a later turn without a separate write to a shared store.
+  - from: cokv
+    to: atrium
+    type: contrasts
+    dimension: memory
+    description: >-
+      CoKV hashes pages to owners that gather and push the prefix to an
+      executor in parallel. Atrium keeps the main copy where decode receives
+      it and looks up its current location again when a later prefill reads it.
+  - from: mooncake
+    to: rampmeter
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      Mooncake rejects a request predicted to miss its latency target.
+      RampMeter holds only new sessions when the expected KV demand of
+      returning agents would exhaust the pool, trading longer waits for
+      newcomers against repeated prefill for existing sessions.
+  - from: vllm
+    to: oras
+    type: extends
+    dimension: memory
+    description: >-
+      ORAS extends the block tables and reference counts of PagedAttention
+      to retain selected pages across tool calls and expose a smaller
+      view of an agent's history to the drafting step.
+  - from: callo
+    to: oras
+    type: contrasts
+    dimension: decoding
+    description: >-
+      Callo drafts with invalidated KV until a prefill worker finishes
+      repairing an edit. ORAS drafts with a subset of valid KV and fetches
+      missing layers for verification while full restoration is still queued.
+  - from: serverlessllm
+    to: sublet
+    type: adapts
+    dimension: scaling
+    description: >-
+      ServerlessLLM uses checkpoint size and storage bandwidth to predict which server can start soonest.
+      Sublet uses the same transfer term plus engine startup to determine when a replacement must begin loading before a recall.
+  - from: sglang
+    to: caesura
+    type: extends
+    dimension: scheduling
+    description: >-
+      Caesura replaces batch construction in SGLang but keeps prefix reuse.
+      Instead of ranking by current match length alone, it also credits pages other waiting prompts could reuse and checks their first-token deadlines.
+  - from: sarathi-serve
+    to: caesura
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      Sarathi-Serve prioritizes the next unfinished prompt chunk after reserving room for decodes.
+      Caesura can defer a feasible chunk for one decode step when the slots and KV pages expected back would let more prompts finish on time.
+  - from: distserve
+    to: power-planning
+    type: extends
+    dimension: scaling
+    description: >-
+      DistServe sizes distinct prompt and generation pools under latency constraints. Power-aware planning keeps that split and searches cap settings as well, since lower clocks can change which pool limits throughput.
+  - from: adaptive-speculation
+    to: padding-aware
+    type: adapts
+    dimension: decoding
+    description: >-
+      Adaptive speculation tunes a shared draft length for each batch size. Padding-aware decoding adapts that choice to a fixed row budget and allocates different prefix lengths to requests.
+  - from: cadence
+    to: padding-aware
+    type: contrasts
+    dimension: decoding
+    description: >-
+      Cadence limits verification by the delay a protected request can afford. Padding-aware decoding limits it by spare rows in a fixed invocation, even when all requests can tolerate a longer step.
+  - from: smooth-goodput
+    to: energy-goodput
+    type: contrasts
+    dimension: evaluation
+    description: >-
+      Smooth Goodput gives partial credit when a stream falls behind a reader. This study counts no tokens from a request that misses either deadline. A small miss can therefore change the reported energy cost abruptly.
+  - from: adaptive-speculation
+    to: cadence
+    type: contrasts
+    dimension: decoding
+    description: >-
+      Adaptive speculation selects a common length from a batch size profile. Cadence can select different plans at the same batch size because it remembers which requests lost time on earlier steps.
+  - from: freetoken
+    to: moeweaver
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      FreeToken handles a missing expert by moving weights to the GPU or executing that expert on the CPU. MoEWeaver can split the projection itself and transfer a shorter intermediate, at the cost of approximating expert weights.
+  - from: lina
+    to: alcor
+    type: contrasts
+    dimension: routing
+    description: >-
+      Lina predicts popular experts and adjusts their GPU assignments after routing. Alcor leaves that slower placement decision in place and diverts selected branches to host copies before the exchange.
+  - from: aibrix
+    to: wattgpuplus
+    type: contrasts
+    dimension: scaling
+    description: >-
+      AIBrix uses workload profiles and device benchmarks to select a hardware mix under latency constraints. WattGPU+ estimates energy from specifications and traffic when the candidate device cannot be measured.
+  - from: strata
+    to: coordflow
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      Strata limits GPU resources consumed by cache transfers so inference can continue. CoordFlow controls when copies use a shared PCIe path so the next collective can proceed.
+  - from: mooncake
+    to: starinfer
+    type: generalizes
+    dimension: memory
+    description: >-
+      Mooncake pools reusable KV state across workers. StarInfer extends the pooling decision to model layers within a rack, so a layer fetch and a prefix hit can compete for the same link.
+  - from: coordflow
+    to: starinfer
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      CoordFlow breaks host copies into gaps between PCIe collectives. StarInfer chunks layer fetches between peer GPUs so a prompt handoff with an earlier deadline can proceed.
