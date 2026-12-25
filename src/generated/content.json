@@ -426,6 +426,12 @@
       "initials": "NEU",
       "accent": "#d82b31"
     },
+    "northwestern": {
+      "name": "Northwestern University",
+      "short_name": "Northwestern",
+      "initials": "NU",
+      "accent": "#4e2a84"
+    },
     "not-listed": {
       "name": "Affiliation not listed",
       "short_name": "Not listed",
@@ -1454,6 +1460,34 @@
       "type": "contrasts",
       "dimension": "memory",
       "description": "SGLang searches cached token paths for an incoming prompt. RAGCache keys its tree by ordered documents and revisits the path during retrieval, sacrificing speculative work whenever the document order changes."
+    },
+    {
+      "from": "sglang",
+      "to": "freetoken",
+      "type": "extends",
+      "dimension": "memory",
+      "description": "SGLang maps shared token prefixes to KV pages in a radix tree. FreeToken keeps that index and attaches recurrent states at likely edit boundaries, so removing a tool result can preserve a restart point for recurrent layers too."
+    },
+    {
+      "from": "specinfer",
+      "to": "pelm",
+      "type": "contrasts",
+      "dimension": "decoding",
+      "description": "SpecInfer amortizes a full target pass across a tree of drafts and corrects sampling to preserve the target distribution. PELM can stop verification at an intermediate layer to save energy but may then change the output distribution."
+    },
+    {
+      "from": "tracelab",
+      "to": "coolfill",
+      "type": "adapts",
+      "dimension": "scheduling",
+      "description": "TraceLab separates tool execution from other gaps in a coding session. CoolFill turns those wait durations into a conditional estimate of when to stop background work and let the GPU cool before a tool returns."
+    },
+    {
+      "from": "pelm",
+      "to": "coolfill",
+      "type": "contrasts",
+      "dimension": "scheduling",
+      "description": "PELM controls heat during decoding by changing processor clocks and the work per token. CoolFill cannot set the clocks and instead delays queued background jobs to protect the speed of the next foreground prefill."
     }
   ],
   "papers": [
@@ -3429,6 +3463,35 @@
       "body_html": "<h2>Why it matters</h2>\n<p>After a burst of long prompts, prefill workers can be backed up while decode workers sit idle. A fixed handoff after the prompt leaves no way for those idle workers to process part of the prompt.</p>\n<h2>Core method</h2>\n<p>Libra starts with a split at the predicted prefill boundary. <a href=\"https://www.usenix.org/system/files/nsdi26-ruan-libra.pdf#page=8\">Algorithm 1</a> estimates when each worker would finish its assigned work, including the new request. A bounded search moves the split toward a better balance. The second worker might take some prompt tokens, or the first might produce some output.</p>\n<p>Workers transfer the necessary KV blocks in chunks. Each local scheduler uses latency profiles to decide how much prompt work will fit beside active decodes without stretching the interval between tokens past its target.</p>\n<h2>Contributions</h2>\n<p>The global decision moves work between worker groups. The local decision bounds interference when a worker runs both phases. The paper tests both under mixed and changing input lengths.</p>\n<h2>Strengths and limitations</h2>\n<p>With Qwen2.5-14B on an A100 testbed, an even mix of BurstGPT and Azure Code and a 100 ms token-gap target, <a href=\"https://www.usenix.org/system/files/nsdi26-ruan-libra.pdf#page=12\">Table 3</a> reports sustainable rates of 7.4 requests per second for Libra and 5.9 for fixed phase disaggregation. The search relies on profiled costs and estimated output lengths, which may change together under a new workload.</p>\n<h2>What to improve</h2>\n<p>Replay alternating bursts of summarization and reasoning traffic. Introduce systematic output underestimates for reasoning jobs and compare handoff frequency and token-gap violations with a fixed phase boundary.</p>\n<h2>Connections</h2>\n<p><a href=\"../distserve/index.md\">DistServe</a> assigns separate workers to the prompt and generation phases. Libra lets the transfer boundary move inside either phase so a worker can help when the other side backs up.</p>\n<p>Libra preserves the arrival pattern of a 42 minute segment of <a href=\"../burstgpt/index.md\">BurstGPT</a>. Six minute goodput windows show whether adapting the partition boundary keeps up with changing prompt lengths. <a href=\"https://www.usenix.org/system/files/nsdi26-ruan-libra.pdf#page=17\">Method and evidence</a>.</p>\n"
     },
     {
+      "id": "pelm",
+      "short_title": "PELM",
+      "title": "PELM: Power Efficient On-Device LLM Inference with Speculative Decoding and Dynamic Voltage Frequency Scaling",
+      "authors": [
+        "Weisi Yang",
+        "Stephen Xia"
+      ],
+      "year": 2026,
+      "date": "2026-05-01",
+      "venue": "SenSys",
+      "paper_url": "https://arxiv.org/pdf/2609.09662v1",
+      "code_url": "https://github.com/imec-nu/PELM",
+      "institutions": [
+        "northwestern"
+      ],
+      "primary_dimension": "decoding",
+      "dimensions": [
+        "decoding",
+        "memory"
+      ],
+      "problems": [
+        "Thermal limits during decoding",
+        "Missing KV entries after early exits"
+      ],
+      "featured": false,
+      "summary": "PELM chooses processor frequencies, draft length and model depth together to keep a local text stream moving within a device's thermal limits.",
+      "body_html": "<h2>Why it matters</h2>\n<p>Lowering the clock on a hot device can slow the stream below the user's reading speed. A second way to save energy is to change how much work the model does for each accepted token. That choice can also change the answer.</p>\n<h2>Core method</h2>\n<p>Every 100 milliseconds, a <a href=\"https://arxiv.org/pdf/2609.09662v1#page=5\">learned controller</a> uses temperature, power, generation speed and recent speculation results to choose CPU and GPU frequencies. It also decides how many tokens the model's early layers should draft and how far through the model to run both drafting and verification.</p>\n<p>Suppose verification stops early for one token but needs deeper layers for the next. Those layers lack keys and values for the earlier token. <a href=\"https://arxiv.org/pdf/2609.09662v1#page=7\">Figure 4</a> shows how HQCache saves the earlier token's hidden state at its exit layer. The runtime resumes there to fill the missing entries instead of starting again at layer one.</p>\n<h2>Contributions</h2>\n<p>The controller can respond to rising temperature even when lowering frequency alone would miss the target token rate. The authors isolate the effects of clock control, self-speculation and variable verification depth in separate ablations.</p>\n<h2>Strengths and limitations</h2>\n<p>For LayerSkip LLaMA-2-13B on a Jetson AGX Orin with high cooling, both policies completed the five-task workload at batch size one. <a href=\"https://arxiv.org/pdf/2609.09662v1#page=11\">Table 5</a> shows that allowing variable verification depth cut session energy from 66,247 to 43,724 joules versus full-depth verification in ablation A1. Average task score also fell from 16.06 to 10.73. Verification depth is only a proxy for fidelity.</p>\n<h2>What to improve</h2>\n<p>Give each task a minimum acceptable score. Compare energy per correct answer with and without shallow verification at the same token rate.</p>\n<h2>Connections</h2>\n<p><a href=\"../specinfer/index.md\">SpecInfer</a> checks several continuations in one pass while preserving the full model's sampling distribution. PELM checks a sequence drafted by its own early layers. It can <a href=\"https://arxiv.org/pdf/2609.09662v1#page=4\">stop verification early</a> to save energy, which gives up that guarantee.</p>\n"
+    },
+    {
       "id": "symphony",
       "short_title": "SYMPHONY",
       "title": "SYMPHONY: Enabling Compute-Memory Disaggregation in LLM Serving Systems",
@@ -3812,6 +3875,44 @@
       "featured": false,
       "summary": "AgentSysBench links model calls, retrieval, tool execution and sandbox activity to the resources that determine session latency.",
       "body_html": "<h2>Why it matters</h2>\n<p>An agent can hold a sandbox in memory while waiting for an API, or spend more time transferring observations than decoding. Faster token generation may leave the main delay untouched.</p>\n<h2>Core method</h2>\n<p><a href=\"https://arxiv.org/pdf/2608.15127#page=5\">The measurement toolkit</a> instruments the orchestrator, proxies, sandboxes and containers. Applications that expose their internals emit operation records directly. For black box clients the framework observes interactions at the surrounding interfaces. It aligns those records with resource measurements to separate model time from external work.</p>\n<p>A configurable workload driver changes arrivals and application inputs. The same component breakdown can then be compared across placements, including the cost of moving data between services.</p>\n<h2>Contributions</h2>\n<p>The study identifies which resource limits a session under a particular placement, instead of assuming the bottleneck belongs to the language model.</p>\n<h2>Strengths and limitations</h2>\n<p>In the <a href=\"https://arxiv.org/pdf/2608.15127#page=13\">retrieval deployment example</a>, the vector database accounts for 47% of latency with colocated components. In the distributed run with ten concurrent requests, transfer reaches 67.5%. Placement and concurrency both matter here. The two percentages are not an isolated estimate of network overhead.</p>\n<h2>What to improve</h2>\n<p>Run a full placement by concurrency sweep while fixing document sizes. Report the crossover at which separating retrieval from inference slows the entire session.</p>\n<h2>Connections</h2>\n<p><a href=\"../xperf/index.md\">XPerf</a> controls the graph of model requests for a serving comparison. AgentSysBench instruments the intervening components to explain how their resource demands change the graph's execution time.</p>\n"
+    },
+    {
+      "id": "freetoken",
+      "short_title": "FreeToken",
+      "title": "FreeToken: Efficient Edge-Native MoE Serving with Bandwidth-Adaptive Execution",
+      "authors": [
+        "Shuo Yang",
+        "Xiaoze Fan",
+        "Melissa Pan",
+        "Haocheng Xi",
+        "Zhe Wang",
+        "Shanlin Sun",
+        "Kurt Keutzer",
+        "Song Han",
+        "Matei Zaharia",
+        "Chenfeng Xu",
+        "Ion Stoica"
+      ],
+      "year": 2026,
+      "date": "2026-08-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2608.16157v1",
+      "code_url": "https://github.com/FlashML-org/FreeToken",
+      "institutions": [
+        "not-listed"
+      ],
+      "primary_dimension": "memory",
+      "dimensions": [
+        "memory",
+        "scheduling"
+      ],
+      "problems": [
+        "Expert cache misses on small GPUs",
+        "Prefix edits across agent turns"
+      ],
+      "featured": false,
+      "summary": "FreeToken measures how fast a machine can move or run missing experts, then splits each decode step between GPU cache fills and CPU execution.",
+      "body_html": "<h2>Why it matters</h2>\n<p>A long prompt can activate nearly every expert in a layer. The next token might need only a handful. Streaming whole layers suits the prompt but wastes bandwidth during decoding. Leaving every missing expert on the CPU wastes an opportunity to cache it for the next token.</p>\n<h2>Core method</h2>\n<p>The host holds the complete expert pool. During prefill, two buffers let the GPU run one layer while the next layer arrives over PCIe. If the buffers do not fit, FreeToken fetches experts on demand.</p>\n<p>During decoding, the GPU checks one cache shared across layers. Copying missed experts and executing them on the CPU both consume host memory bandwidth. <a href=\"https://arxiv.org/pdf/2608.16157v1#page=7\">Equation 4</a> balances the two paths using measured rates. In the <a href=\"https://arxiv.org/pdf/2608.16157v1#page=6\">four-miss example</a>, the link can carry a quarter of the host rate. One expert moves into the GPU cache while the CPU runs the other three. The engine combines their outputs before continuing.</p>\n<h2>Contributions</h2>\n<p>The same cache slots serve both phases. As a conversation grows, the runtime can <a href=\"https://arxiv.org/pdf/2608.16157v1#page=8\">resize the expert cache</a> to make room for KV pages without reloading the host weights.</p>\n<h2>Strengths and limitations</h2>\n<p><a href=\"https://arxiv.org/pdf/2608.16157v1#page=12\">Figure 4</a> replays identical routing traces from four reasoning and agent workloads. At the RTX 5090 cache budget of 37% of the Qwen3.6-35B-A3B expert pool, the shared recency policy misses 16% of decode reads versus 41% for KTransformers' prefill-based placement. This isolates the placement policy. It does not measure how much time the CPU and GPU split saves on those misses.</p>\n<h2>What to improve</h2>\n<p>Replay the same misses while a second application competes for host memory. Compare the initial bandwidth calibration with periodic recalibration and measure how often one device waits for the other.</p>\n<h2>Connections</h2>\n<p><a href=\"../sglang/index.md\">SGLang</a> indexes reusable KV state by token prefix. FreeToken <a href=\"https://arxiv.org/pdf/2608.16157v1#page=6\">attaches recurrent checkpoints</a> to that tree at boundaries such as tool calls. When an agent edits a tool result, recurrent layers can resume from the deepest checkpoint that still matches.</p>\n"
     },
     {
       "id": "calibrate-then-route",
@@ -4312,6 +4413,36 @@
       "featured": false,
       "summary": "CoKV assigns each persistent KV page one owner so a request can run on a lightly loaded GPU while several owners restore its prefix in parallel.",
       "body_html": "<h2>Why it matters</h2>\n<p>Sibling agents often read the same long prompt before adding different instructions. Keeping them on one worker preserves the prefix but overloads its link to host memory. Sending them elsewhere can fill multiple caches with identical pages.</p>\n<h2>Core method</h2>\n<p>The controller dispatches a request according to outstanding attention work. A shared directory identifies the matching pages and their owners. Each owner brings its part of the prefix into GPU memory and pushes it across the GPU interconnect to the executing rank.</p>\n<p>The executor gathers the pages, computes the missing suffix and makes new pages available to their owners. The <a href=\"https://arxiv.org/pdf/2612.23532#page=5\">request walkthrough</a> distinguishes the temporary compute buffer from the persistent cache. The next turn can use a different executor.</p>\n<h2>Contributions</h2>\n<p>Ownership separates where a page persists from where attention runs. The evaluation holds routing fixed to test the effect of ownership, then changes routing to measure the additional benefit of load balancing.</p>\n<h2>Strengths and limitations</h2>\n<p>With GLM-5.3 prefill on eight B200 GPUs and 192 concurrent TraceLab sessions, <a href=\"https://arxiv.org/pdf/2612.23532#page=8\">Section 5.1</a> reports 45.1% lower 95th-percentile time to first token than SGLang HiCache when both use sticky routing. The client emulates decoding at 100 tokens per second, so the test does not capture interference from live decode traffic.</p>\n<h2>What to improve</h2>\n<p>Run real decodes on the same GPUs and vary the number of sibling agents per parent. Measure both first-token tails and parent completion time as interconnect contention rises.</p>\n<h2>Connections</h2>\n<p><a href=\"../sglang/index.md\">SGLang</a> finds reusable prefixes through a radix tree. CoKV makes a hit usable on another rank by locating the page owners and gathering their contributions at the executor.</p>\n<p><a href=\"../agentix/index.md\">Agentix</a> favors local state for long calls in a program. CoKV separates page ownership from computation so the worker with less attention work can run a continuation using remote pages. <a href=\"https://arxiv.org/pdf/2612.23532#page=11\">Method and evidence</a>.</p>\n"
+    },
+    {
+      "id": "coolfill",
+      "short_title": "CoolFill",
+      "title": "Harvest Early, Cool Late: Thermal-Aware LLM Co-Serving for Tool-Calling Agents on Fanless Devices",
+      "authors": [
+        "Difan Tan",
+        "Hua Wang",
+        "Changlin Wan",
+        "Ke Zhou"
+      ],
+      "year": 2026,
+      "date": "2026-12-01",
+      "venue": "arXiv",
+      "paper_url": "https://arxiv.org/pdf/2612.28004v1",
+      "institutions": [
+        "hust"
+      ],
+      "primary_dimension": "scheduling",
+      "dimensions": [
+        "scheduling",
+        "evaluation"
+      ],
+      "problems": [
+        "Thermal throttling after a tool call",
+        "Background job delay"
+      ],
+      "featured": false,
+      "summary": "CoolFill runs background jobs while a tool is busy, then reserves a cooling pause near its predicted return so the agent can process the result faster.",
+      "body_html": "<h2>Why it matters</h2>\n<p>While a coding agent waits for a test suite, its GPU can summarize documents. On a fanless laptop the heat from those summaries can slow the next foreground prompt even after the GPU is free. A pause at the start of the wait helps little if later work heats the chip again.</p>\n<h2>Core method</h2>\n<p>CoolFill uses command structure and prior waits to estimate how soon an unfinished call will return. It times the same chunk of each sufficiently long background prompt to detect slowing without reading GPU clocks. The estimated benefit of cooling decreases as the GPU idles.</p>\n<p>At each chunk boundary, <a href=\"https://arxiv.org/pdf/2612.28004v1#page=4\">Algorithm 1</a> weighs a pause against the cost of delaying queued jobs. It credits faster foreground prefill only if the tool returns during the pause. Otherwise, resuming background work could erase the benefit. When the tool returns, at most one running chunk or decode step must finish.</p>\n<h2>Contributions</h2>\n<p><a href=\"https://arxiv.org/pdf/2612.28004v1#page=3\">Figure 3</a> separates the effects of pause length and placement. The scheduler uses short guards to avoid blocking the handoff and longer pauses to protect the prefill that follows.</p>\n<h2>Strengths and limitations</h2>\n<p>In <a href=\"https://arxiv.org/pdf/2612.28004v1#page=5\">Table I</a>, the authors replayed 33 tool returns alongside 24 summaries on a fanless M4 MacBook Air with 4-bit Qwen2.5-7B. Compared with continuous backfilling, default CoolFill cut median time from tool return to first token from 6.36 to 5.14 seconds. Mean background delivery time rose from 619 to 677 seconds. The replay repeats one held-out coding session on one device.</p>\n<h2>What to improve</h2>\n<p>Replay the same waits on devices with different cooling systems. Measure whether a pause calibrated on one laptop still helps when the tool itself heats the CPU.</p>\n<h2>Connections</h2>\n<p><a href=\"../tracelab/index.md\">TraceLab</a> measures how long tools run. CoolFill <a href=\"https://arxiv.org/pdf/2612.28004v1#page=5\">uses those waits</a> to estimate the chance of a return during a proposed pause, then tests the policy on a session excluded from that estimate.</p>\n<p><a href=\"../pelm/index.md\">PELM</a> changes processor clocks and how deeply the model verifies draft tokens. CoolFill works without clock control and changes when background requests run, paying for cooling with queue delay.</p>\n"
     },
     {
       "id": "core-app",

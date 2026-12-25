@@ -627,3 +627,35 @@ relations:
     dimension: memory
     description: >-
       SGLang searches cached token paths for an incoming prompt. RAGCache keys its tree by ordered documents and revisits the path during retrieval, sacrificing speculative work whenever the document order changes.
+  - from: sglang
+    to: freetoken
+    type: extends
+    dimension: memory
+    description: >-
+      SGLang maps shared token prefixes to KV pages in a radix tree.
+      FreeToken keeps that index and attaches recurrent states at likely edit boundaries,
+      so removing a tool result can preserve a restart point for recurrent layers too.
+  - from: specinfer
+    to: pelm
+    type: contrasts
+    dimension: decoding
+    description: >-
+      SpecInfer amortizes a full target pass across a tree of drafts and corrects sampling
+      to preserve the target distribution. PELM can stop verification at an intermediate
+      layer to save energy but may then change the output distribution.
+  - from: tracelab
+    to: coolfill
+    type: adapts
+    dimension: scheduling
+    description: >-
+      TraceLab separates tool execution from other gaps in a coding session.
+      CoolFill turns those wait durations into a conditional estimate of when to stop
+      background work and let the GPU cool before a tool returns.
+  - from: pelm
+    to: coolfill
+    type: contrasts
+    dimension: scheduling
+    description: >-
+      PELM controls heat during decoding by changing processor clocks and the work per token.
+      CoolFill cannot set the clocks and instead delays queued background jobs to protect
+      the speed of the next foreground prefill.

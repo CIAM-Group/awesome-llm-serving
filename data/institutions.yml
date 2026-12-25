@@ -283,6 +283,11 @@ northeastern:
   short_name: Northeastern
   initials: NEU
   accent: '#d82b31'
+northwestern:
+  name: Northwestern University
+  short_name: Northwestern
+  initials: NU
+  accent: '#4e2a84'
 not-listed:
   name: Affiliation not listed
   short_name: Not listed
